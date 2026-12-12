@@ -52,6 +52,16 @@ export const sources = {
     monde +
       'idees/article/2024/06/21/la-preference-nationale-pronee-par-le-rn-une-posture-anticonstitutionnelle_6242155_3232.html',
   ],
+  parisien: [
+    'Le Parisien',
+    '4 octobre 2013 · Propos rapportés de janvier 2011',
+    'https://www.leparisien.fr/archives/marine-le-pen-a-mal-a-son-extreme-droite-04-10-2013-3194823.php',
+  ],
+  lille: [
+    'Rassemblement national',
+    '11 mars 2018 · Discours de Marine Le Pen au congrès de Lille',
+    'https://rassemblementnational.fr/discours/discours-de-marine-le-pen-au-congres-du-front-national-a-lille',
+  ],
   nom: [
     'Le Monde',
     '1ᵉʳ juin 2018 · Le nouveau nom du FN',
@@ -92,7 +102,11 @@ export const sources = {
     monde +
       'politique/article/2022/11/04/propos-a-teneur-raciste-a-l-assemblee-la-strategie-de-dediabolisation-du-rn-mise-a-mal_6148455_823448.html',
   ],
-  vote: ['Assemblée nationale', '19 décembre 2023 · Scrutin 3213', 'https://questions.assemblee-nationale.fr/dyn/16/scrutins/3213'],
+  vote: [
+    'Assemblée nationale',
+    '19 décembre 2023 · Scrutin 3213',
+    'https://questions.assemblee-nationale.fr/dyn/16/scrutins/3213',
+  ],
   suite: [
     'Ministère de la Justice',
     'Rapport 2024 · Mineurs non accompagnés, p. 31',
@@ -144,6 +158,12 @@ export interface Fact {
   theme?: string
   vote?: string[]
 }
+export const heritage = {
+  first: 'Moi, j’assume tout l’héritage du Front national.',
+  last: 'Son histoire, c’est un tout, alors je prends tout !',
+  lille:
+    'Ce nom « Front National » est porteur d’une histoire épique et glorieuse que personne ne doit renier',
+}
 export const facts: Fact[] = [
   {
     id: 'fondation',
@@ -190,6 +210,29 @@ export const facts: Fact[] = [
     ],
   },
   {
+    id: 'heritage',
+    date: 'Janvier 2011 — mars 2018',
+    sections: [0, 3],
+    person: 'Marine Le Pen · Présidente du FN',
+    title: 'Marine Le Pen et l’héritage',
+    emphasis: 'du Front national',
+    refs: ['parisien', 'lille', 'nom', 'honneur'],
+    blocks: [
+      [
+        'Janvier 2011 · La succession à la tête du FN',
+        `« ${heritage.first} ${heritage.last} » Le Parisien cite ces mots dans un article du 4 octobre 2013 et les situe au moment où Marine Le Pen prend la présidence du FN. Nous n’avons pas retrouvé l’enregistrement original qui permettrait de préciser le jour et les circonstances de cette déclaration.`,
+      ],
+      [
+        '11 mars 2018 · Le choix du nom',
+        `« ${heritage.lille} […] » Au congrès de Lille, Marine Le Pen poursuit la même phrase en expliquant que le nom du FN constitue pour beaucoup de Français un « frein psychologique » à l’adhésion ou au vote. Elle souhaite garder la flamme du parti et soumettre le nouveau nom aux adhérents. Le texte de ce discours est publié par le RN.`,
+      ],
+      [
+        '1ᵉʳ juin 2018 · Le résultat du vote',
+        'Marine Le Pen annonce que le Front national devient le Rassemblement national. Les deux déclarations sur l’héritage précèdent cette annonce. Elles éclairent la façon dont elle présente l’histoire du parti, sans établir qu’elle approuve chacun des propos de son père. Le parti l’avait exclu en 2015.',
+      ],
+    ],
+  },
+  {
     id: 'chambres-a-gaz',
     date: '27 mars 2018',
     sections: [4, 3, 0],
@@ -219,7 +262,7 @@ export const facts: Fact[] = [
     sections: [0],
     title: 'Le Front national devient',
     emphasis: 'Rassemblement national',
-    refs: ['nom', 'honneur', 'doctrine'],
+    refs: ['nom', 'lille', 'honneur', 'doctrine'],
     blocks: [
       [
         'Un changement voté',

@@ -1,0 +1,24 @@
+---
+import { sources, heritage } from './data/archive'
+---
+
+<figure class="heritage">
+  <figcaption class="meta">
+    Marine Le Pen <span>2011 — 2018</span>
+  </figcaption>
+  <div>
+    <blockquote cite={sources.parisien[2]}>
+      « {heritage.first} <em>{heritage.last}</em> »
+    </blockquote>
+    <a href={sources.parisien[2]}>
+      Janvier 2011 · Propos rapportés par <cite>Le Parisien</cite> ↗
+    </a>
+  </div>
+  <div>
+    <blockquote cite={sources.lille[2]}>« {heritage.lille} […] »</blockquote>
+    <a href={sources.lille[2]}>11 mars 2018 · Discours de Lille sur le site du RN ↗</a>
+  </div>
+  <a class="context" href="/faits/heritage/">
+    Lire les citations en contexte <span>→</span>
+  </a>
+</figure>
