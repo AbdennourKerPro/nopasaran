@@ -115,11 +115,21 @@ const nav = [...chapters, ['methode', 'Méthode'], ['sources', 'Sources']]
           el,
           text: fold(el.innerText + ' ' + el.dataset.item),
         }))
+        const topics = document.querySelectorAll<HTMLButtonElement>('[data-topic]')
+        let topic = ''
+        for (const button of topics)
+          button.onclick = () => {
+            topic = button.dataset.topic || ''
+            for (const other of topics) other.setAttribute('aria-pressed', String(other === button))
+            filter()
+          }
         function filter() {
           const words = fold(field!.value).trim().split(' ')
           let n = 0
           for (const { el, text } of items) {
-            el.hidden = !words.every((w) => text.includes(w))
+            el.hidden =
+              Boolean(topic && !el.dataset.topics?.split(' ').includes(topic)) ||
+              !words.every((w) => text.includes(w))
             if (!el.hidden) n++
           }
           document.querySelector('#count')!.textContent = n

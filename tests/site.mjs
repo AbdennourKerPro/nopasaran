@@ -34,12 +34,23 @@ try {
           .evaluateAll((as) => as.map((a) => a.pathname).filter((x) => x)))
           if (!pages.includes(a) && (await page.locator('a[href="' + a + '"]').count())) failures.add(a)
         if (
-          ['/', '/faits/logement/', '/sources/', '/recherche/', '/elus/', '/synthese/'].includes(path)
+          [
+            '/',
+            '/faits/logement/',
+            '/sources/',
+            '/recherche/',
+            '/elus/',
+            '/synthese/',
+            '/racisme-antisemitisme/',
+            '/faits/cadres-rn/',
+          ].includes(path)
         ) {
           const { violations } = await new AxeBuilder({ page }).analyze()
           for (const v of violations) failures.add(v.id + ' ' + v.nodes[0].target)
         }
       }
+      if (process.env.SHOTS && width === 1360 && path === '/racisme-antisemitisme/')
+        await page.screenshot({ path: '/tmp/np-enquetes.png' })
       if (process.env.SHOTS && ['/', '/faits/logement/'].includes(path))
         await page.screenshot({
           path: '/tmp/np' + width + (path === '/' ? 'home' : 'fact') + '.png',
@@ -47,10 +58,20 @@ try {
         })
     }
   }
+  await page.goto(base + '/racisme-antisemitisme/')
+  for (const button of await page.locator('[data-topic]').all()) {
+    await button.click()
+    assert.ok((await page.locator('.entry:visible').count()) > 0)
+  }
+  await page.getByRole('button', { name: 'Facebook', exact: true }).click()
+  await page.fill('input', 'magnier')
+  assert.equal(await page.locator('.entry:visible').count(), 1)
+  await page.click('.entry:visible')
+  assert.equal(page.url(), base + '/faits/administrateurs-facebook/')
   await page.goto(base + '/')
   await page.click('#menu')
   await page.click('nav a[href="/elus/"]')
-  await page.fill('input', 'gironde')
+  await page.fill('input', 'fournas gironde')
   assert.equal(await page.locator('.entry:visible').count(), 1)
   await page.click('.entry:visible')
   await page.click('.block button >> nth=0')

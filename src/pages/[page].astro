@@ -1,7 +1,8 @@
 ---
 import Layout from '../Layout.astro'
+import Reperes from '../Reperes.astro'
 import Filter from '../Filter.astro'
-import { chapters, facts, sources, link, title } from '../data/archive'
+import { chapters, facts, sources, link, title, subjects } from '../data/archive'
 export function getStaticPaths() {
   return [
     ...chapters,
@@ -26,7 +27,17 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     <h1>{label}</h1>
     <p>{desc}</p>
   </section>
-  {page !== 'racisme-antisemitisme' && <Filter />}
+  {(index === 3 || index === 4) && <Reperes />}
+  <Filter />
+  {index === 4 && (
+    <div class="topics" role="group" aria-label="Filtrer les fiches par sujet">
+      {['Tout', ...Object.keys(subjects)].map((topic, i) => (
+        <button data-topic={i === 0 ? '' : topic} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {topic}
+        </button>
+      ))}
+    </div>
+  )}
   {page === 'sources'
     ? Object.entries(sources).map(([key, [name, detail, url]]) => (
         <div
@@ -54,6 +65,7 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     : list.map((f) => (
         <a
           class="entry"
+          data-topics={f.topics?.join(' ')}
           data-item={[
             f.blocks.flat(),
             f.theme,

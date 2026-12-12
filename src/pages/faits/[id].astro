@@ -6,9 +6,13 @@ export function getStaticPaths() {
   return facts.map((f) => ({ params: { id: f.id }, props: { f } }))
 }
 const { f } = Astro.props
+const score = (x: typeof f) =>
+  x.refs.filter((r) => f.refs.includes(r)).length * 5 +
+  (x.theme === f.theme ? 3 : 0) +
+  (x.topics?.filter((t) => f.topics?.includes(t)).length || 0)
 const related = facts
   .filter((x) => x.id !== f.id && x.sections.some((s) => f.sections.includes(s)))
-  .reverse()
+  .sort((a, b) => score(b) - score(a))
   .slice(0, 2)
 ---
 
@@ -22,6 +26,7 @@ const related = facts
           </a>
         ))}
       </div>
+      {f.theme && <span class="subject">{f.theme}</span>}
       <h1>
         {f.title} <em>{f.emphasis}</em>
       </h1>

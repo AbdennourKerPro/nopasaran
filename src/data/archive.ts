@@ -1,3 +1,4 @@
+import { documents, enquetes } from './enquetes'
 export const chapters = [
   [
     'histoire',
@@ -21,12 +22,12 @@ export const chapters = [
     'elus',
     'Élus',
     'Que s’est-il passé à l’Assemblée le 4 novembre 2022 ?',
-    'Des responsables du FN et du RN, leurs propos, leurs explications et la réaction de leur parti. Les fonctions indiquées sont celles de la période étudiée.',
+    'Élus, candidats et cadres du FN et du RN ou de listes alliées. Chaque fiche précise leur rôle et les suites connues. Les fonctions indiquées sont celles de la période étudiée.',
   ],
   [
     'racisme-antisemitisme',
     'Racisme et antisémitisme',
-    'Quels propos ont donné lieu à une condamnation ?',
+    'Que révèlent les enquêtes sur les groupes Facebook ?',
     'Distinguer ce que rapportent les témoins, ce que sanctionne une assemblée et ce que retient un tribunal.',
   ],
 ]
@@ -34,6 +35,7 @@ const monde = 'https://www.lemonde.fr/'
 const an = 'https://www.assemblee-nationale.fr/dyn/'
 const seance = an + '16/comptes-rendus/seance/session-ordinaire-de-2022-2023/seance-du-'
 export const sources = {
+  ...documents,
   archives: [
     'Le Monde',
     '28 février 1973 · Archives',
@@ -156,6 +158,7 @@ export interface Fact {
   blocks: [string, string][]
   person?: string
   theme?: string
+  topics?: string[]
   vote?: string[]
 }
 export const heritage = {
@@ -165,6 +168,7 @@ export const heritage = {
     'Ce nom « Front National » est porteur d’une histoire épique et glorieuse que personne ne doit renier',
 }
 export const facts: Fact[] = [
+  ...enquetes,
   {
     id: 'fondation',
     date: '5 octobre 1972',
@@ -422,7 +426,7 @@ export const facts: Fact[] = [
     person: 'Daniel Grenon · Député de l’Yonne, élu sous l’étiquette RN en 2024',
     title: 'Les propos de Daniel Grenon',
     emphasis: 'sur les binationaux',
-    refs: ['grenon', 'appel'],
+    refs: ['grenon', 'appel', 'binationaux'],
     blocks: [
       [
         'En campagne dans l’Yonne',
@@ -461,5 +465,84 @@ export const facts: Fact[] = [
     ],
   },
 ]
+// One story can belong to several subjects. These are navigation labels, not legal findings.
+export const subjects: Record<string, string[]> = {
+  Chiffres: ['cadres-rn', 'instances-rn', 'facebook-rn', 'legislatives-2024', 'municipales-2026'],
+  Racisme: [
+    'cadres-rn',
+    'instances-rn',
+    'facebook-rn',
+    'direction-2027',
+    'barjols',
+    'france-avec-bardella',
+    'administrateurs-facebook',
+    'resistance-patriote',
+    'sanchez',
+    'lioret',
+    'parmentier',
+    'legislatives-2024',
+    'municipales-2026',
+    'macullo',
+    'pugnac',
+    'chudeau',
+    'odoul',
+    'jacobelli',
+    'musulmans',
+    'grenon',
+    'fournas',
+  ],
+  Facebook: [
+    'barjols',
+    'facebook-rn',
+    'direction-2027',
+    'france-avec-bardella',
+    'administrateurs-facebook',
+    'resistance-patriote',
+    'sanchez',
+    'lioret',
+    'pugnac',
+    'bardella-messenger',
+  ],
+  Antisémitisme: [
+    'barjols',
+    'bardella-messenger',
+    'chambres-a-gaz',
+    'jalkh',
+    'gollnisch',
+    'gnaedig',
+    'parmentier',
+    'france-avec-bardella',
+    'resistance-patriote',
+    'daoudi',
+    'macullo',
+    'perpignan',
+    'cadres-rn',
+  ],
+  Justice: [
+    'barjols',
+    'grenon',
+    'jacobelli',
+    'chambres-a-gaz',
+    'sanchez',
+    'gollnisch',
+    'jalkh',
+    'musulmans',
+    'bardella-messenger',
+    'direction-2027',
+    'france-avec-bardella',
+    'administrateurs-facebook',
+  ],
+  Candidatures: [
+    'legislatives-2024',
+    'municipales-2026',
+    'macullo',
+    'gnaedig',
+    'pugnac',
+    'daoudi',
+    'chudeau',
+    'grenon',
+  ],
+}
+for (const f of facts) f.topics = Object.keys(subjects).filter((topic) => subjects[topic].includes(f.id))
 export const link = (f: Fact) => '/faits/' + f.id + '/'
 export const title = (f: Fact) => f.title + ' ' + f.emphasis

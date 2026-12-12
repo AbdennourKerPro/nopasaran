@@ -726,3 +726,36 @@ aside a:hover {
     font-size: clamp(24px, 6.6vw, 32px);
   }
 }
+.enquetes-heading {
+  margin: 64px 0 30px;
+  font: clamp(28px, 3vw, 40px)/1.15 var(--head);
+  letter-spacing: -0.04em;
+}
+.subject {
+  display: block;
+  font-weight: bold;
+  margin-top: 24px;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -12px 0 32px;
+}
+.topics button {
+  border: 1px solid;
+  padding: 10px 14px;
+  font-weight: bold;
+}
+.topics [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.entry,
+.source,
+.lead,
+aside,
+.related {
+  overflow-wrap: anywhere;
+}
