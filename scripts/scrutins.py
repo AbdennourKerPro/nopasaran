@@ -21,6 +21,24 @@ def counts(row):
     return [int(row[k]) for k in ('pour', 'contre', 'abstentions')]
 
 
+def marine_le_pen(vote):
+    # Identifiant stable de la députée, y compris en cas de changement de mandat.
+    labels = {'pours': 'pour', 'contres': 'contre', 'abstentions': 'abstention',
+              'nonVotants': 'non-votante'}
+    found = []
+    for group in vote['ventilationVotes']['organe']['groupes']['groupe']:
+        for key, names in group['vote']['decompteNominatif'].items():
+            if not names:
+                continue
+            voters = names['votant']
+            for elector in voters if isinstance(voters, list) else [voters]:
+                if elector['acteurRef'] == 'PA720614':
+                    suffix = ' par délégation' if elector.get('parDelegation') == 'true' else ''
+                    found.append(labels[key] + suffix)
+    assert len(found) <= 1
+    return found[0] if found else 'aucun vote enregistré'
+
+
 results = {}
 for leg, path in zip(selection, sys.argv[1:], strict=True):
     with zipfile.ZipFile(path) as archive:
@@ -32,5 +50,6 @@ for leg, path in zip(selection, sys.argv[1:], strict=True):
             assert total == list(map(sum, zip(*rows.values())))
             results[f'v{leg}_{num}'] = dict(leg=leg, num=num, date=vote['dateScrutin'],
                                            result=vote['sort']['code'], text=vote['titre'],
+                                           marine=marine_le_pen(vote),
                                            rows=[rows[k] for k in groups[leg]] + [total])
 print(json.dumps(results, ensure_ascii=False, indent=2))

@@ -14,16 +14,17 @@ const { votes } = Astro.props
     ouvre la liste nominative.
   </p>
   {votes.map(([key, label]) => {
-    const { leg, rows, result } = scrutins[key]
+    const { leg, rows, result, marine } = scrutins[key]
     const groups =
       leg === 16
         ? ['RN', 'Les Républicains', 'Renaissance', 'Assemblée']
         : ['RN', 'Droite républicaine', 'Ensemble pour la République', 'Assemblée']
     return (
-      <table>
+      <table id={key}>
         <caption>
           <a href={voteSources[key][2]}>{voteSources[key][1]} ↗</a>
           <strong>{label}</strong>Scrutin {result}
+          <span class="personal">Marine Le Pen · {marine}</span>
         </caption>
         <thead>
           <tr>
@@ -53,6 +54,11 @@ const { votes } = Astro.props
   </button>
 </section>
 <style>
+  .personal {
+    display: block;
+    font-weight: bold;
+    margin-top: 8px;
+  }
   .results {
     grid-column: 1;
     min-width: 0;
@@ -60,7 +66,11 @@ const { votes } = Astro.props
   .results p {
     font-size: 17px;
   }
+  table:target caption {
+    background: var(--gold);
+  }
   table {
+    scroll-margin-top: 16px;
     width: 100%;
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;

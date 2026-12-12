@@ -39,6 +39,9 @@ try {
             '/faits/logement/',
             '/sources/',
             '/votes/',
+            '/programme/',
+            '/marine-le-pen/',
+            '/faits/marine-fournee/',
             '/faits/mayotte/',
             '/recherche/',
             '/elus/',
@@ -73,6 +76,19 @@ try {
         })
     }
   }
+  await page.goto(base + '/programme/')
+  assert.equal(await page.locator('.entry').count(), 11)
+  await page.getByRole('button', { name: 'Emploi', exact: true }).click()
+  assert.equal(await page.locator('.entry:visible').count(), 2)
+  await page.fill('input', '1932')
+  assert.equal(await page.locator('.entry:visible').count(), 1)
+  await page.click('.dossier')
+  assert.equal(page.url(), base + '/marine-le-pen/#textes')
+  assert.equal(await page.locator('#scrutins a[href*="#v"]').count(), 21)
+  await page.click('a[href$="#v17_697"]')
+  assert.equal(await page.locator('table:target .personal').innerText(), 'Marine Le Pen · pour')
+  await page.goto(base + '/faits/octobre-1961/')
+  assert.match(await page.locator('.personal').innerText(), /aucun vote enregistré/)
   await page.goto(base + '/votes/')
   assert.equal(await page.locator('.tally').count(), 21)
   await page.getByRole('button', { name: 'Droits sociaux' }).click()

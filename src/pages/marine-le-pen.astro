@@ -1,0 +1,187 @@
+---
+import Layout from '../Layout.astro'
+import { facts, title, link } from '../data/archive'
+import { mesures } from '../data/parcours'
+import scrutins from '../data/scrutins.json'
+const sections = [
+  {
+    id: 'direction',
+    name: 'Du service juridique à la présidence',
+    intro:
+      'En 1998, elle participe à la lutte contre Bruno Mégret. En 2007, elle dirige la stratégie de campagne de son père. En 2011, elle lui succède à la tête du Front national.',
+    ids: ['marine-le-pen', 'heritage', 'changement-de-nom'],
+  },
+  {
+    id: 'reponses',
+    name: 'Quand défend-elle son père ?',
+    intro:
+      'Pour chaque affaire, lire les propos de Jean-Marie Le Pen, la réponse de sa fille et les suites publiques ou judiciaires. Leur désaccord sur un mot peut aller de pair avec une défense de ses intentions.',
+    ids: ['marine-detail', 'marine-ebola', 'marine-fournee', 'chambres-a-gaz'],
+  },
+  {
+    id: 'paroles',
+    name: 'Ses propres déclarations',
+    intro:
+      'À Lyon en 2010 et pendant la présidentielle de 2017, Marine Le Pen invoque l’Occupation dans deux débats distincts. Dans le premier, elle fait une comparaison. Dans le second, elle défend une conception de la responsabilité de la France.',
+    ids: ['marine-prieres', 'marine-vel-hiv'],
+  },
+  {
+    id: 'textes',
+    name: 'Les textes qu’elle signe',
+    intro:
+      'En janvier 2024, elle dépose avec son groupe la proposition constitutionnelle n° 2120. Ses quatre premiers articles touchent à l’emploi, à la vie familiale, à l’asile et à la nationalité. Voici ce que chacun permettrait de changer.',
+    ids: mesures.map((f) => f.id),
+  },
+  {
+    id: 'groupe',
+    name: 'Face aux propos de ses élus',
+    intro:
+      'Comment réagit-elle lorsque des élus du RN sont mis en cause ? Les réponses vont du désaveu public au soutien, en passant par la défense du droit à changer d’avis.',
+    ids: ['chudeau', 'parmentier', 'bardella-messenger'],
+  },
+]
+const subjects: Record<string, string> = {
+  'aide-medicale': 'Aide médicale de l’État',
+  'tests-discrimination': 'Tests de discrimination',
+  accord: 'Accord franco-algérien',
+  souverainete: 'Primauté de la Constitution',
+  immigration: 'Loi immigration',
+  'octobre-1961': '17 octobre 1961',
+  expulsion: 'Expulsion obligatoire',
+  mayotte: 'Droit du sol à Mayotte',
+  'antisemitisme-universite': 'Antisémitisme à l’université',
+  retention: 'Rétention administrative',
+}
+const votes = facts
+  .flatMap((f) => (f.vote || []).map(([key, label]) => ({ f, key, label, ...scrutins[key] })))
+  .sort((a, b) => a.date.localeCompare(b.date))
+---
+
+<Layout
+  title="Marine Le Pen, du FN au RN"
+  description="Ses fonctions au FN, ses réponses aux propos de son père, ses propositions et ses votes nominatifs à l’Assemblée."
+>
+  <section class="heading">
+    <div class="meta">Dossier / 1998 — 2026</div>
+    <h1>
+      Marine Le Pen, <em>du FN au RN</em>
+    </h1>
+    <p>
+      Qu’a-t-elle défendu chez son père ? Quand l’a-t-elle désavoué ? Pour suivre son parcours politique,
+      on peut comparer ses déclarations, les textes qu’elle signe et ses votes.
+    </p>
+    <div class="jump">
+      {[...sections, { id: 'scrutins', name: 'Ses votes' }].map(({ id, name }) => (
+        <a class="under" href={'#' + id}>
+          {name} ↓
+        </a>
+      ))}
+    </div>
+  </section>
+  {sections.map(({ id, name, intro, ids }, i) => (
+    <section class="chapter" id={id}>
+      <div>
+        <small>0{i + 1}</small>
+        <h2>{name}</h2>
+        <p>{intro}</p>
+      </div>
+      <div>
+        {ids.map((slug) => {
+          const f = facts.find((item) => item.id === slug)!
+          return (
+            <a href={link(f)}>
+              <small>{f.date}</small>
+              {title(f)} →
+            </a>
+          )
+        })}
+      </div>
+    </section>
+  ))}
+  <section class="chapter" id="scrutins">
+    <div>
+      <small>06</small>
+      <h2>Ses votes</h2>
+      <p>
+        Sur {votes.length} scrutins sélectionnés,{' '}
+        {votes.filter((v) => v.marine !== 'aucun vote enregistré').length} portent un vote au nom de
+        Marine Le Pen. Chaque lien mène au détail par groupe et au relevé nominatif.
+      </p>
+      <p>
+        Le sens du vote porte sur le texte indiqué. Voter contre la suppression d’un article revient à
+        vouloir le conserver.
+      </p>
+      <a class="under" href="/methode/">
+        Lire la méthode →
+      </a>
+    </div>
+    <div>
+      {votes.map((v) => (
+        <a href={link(v.f) + '#' + v.key}>
+          <small>
+            {v.date.split('-').reverse().join('/')} · N° {v.num} · {v.marine}
+          </small>
+          {subjects[v.f.id] ?? v.f.theme} · {v.label} →
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+<style>
+  .heading h1 {
+    margin-top: 20px;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 30px;
+  }
+  .chapter {
+    border-top: 3px solid;
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    gap: 8%;
+    padding: 28px 0 52px;
+    scroll-margin-top: 16px;
+  }
+  h2 {
+    font: clamp(26px, 3vw, 42px)/1.07 var(--head);
+    letter-spacing: -0.045em;
+  }
+  small {
+    display: block;
+    color: var(--red);
+    margin-bottom: 8px;
+    line-height: 1.55;
+  }
+  p {
+    margin: 18px 0;
+    font: 20px/1.45 var(--serif);
+  }
+  .chapter div + div a {
+    display: block;
+    font: bold 22px/1.24 var(--serif);
+    padding-bottom: 18px;
+  }
+  .chapter div + div a + a {
+    border-top: 1px solid;
+    padding-top: 18px;
+  }
+  a:hover {
+    color: var(--red);
+  }
+  @media (max-width: 800px) {
+    .chapter {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+    .chapter div + div a {
+      font-size: 20px;
+    }
+    .jump {
+      display: grid;
+    }
+  }
+</style>

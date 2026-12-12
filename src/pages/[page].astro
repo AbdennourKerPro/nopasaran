@@ -18,6 +18,7 @@ export function getStaticPaths() {
 }
 const { page } = Astro.params
 const { label, desc, index } = Astro.props
+const byTheme = index === 1 || index === 2
 const list = facts.filter((f) => index >= chapters.length || f.sections.includes(index))
 if (page === 'elus') list.sort((a, b) => a.person!.localeCompare(b.person!, 'fr'))
 if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare(b.theme!, 'fr'))
@@ -28,11 +29,29 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     <h1>{label}</h1>
     <p>{desc}</p>
   </section>
+  {index < chapters.length && (
+    <a
+      class="dossier"
+      href={'/marine-le-pen/#' + ['direction', 'textes', 'scrutins', 'direction', 'reponses'][index]}
+    >
+      <b>Dossier · Marine Le Pen</b>{' '}
+      {
+        [
+          'De la campagne de son père à la présidence du FN',
+          'Les textes qu’elle a signés',
+          'Ses votes à l’Assemblée',
+          'Ses responsabilités dans le parti',
+          'Quand défend-elle son père ?',
+        ][index]
+      }{' '}
+      →
+    </a>
+  )}
   {(index === 3 || index === 4) && <Reperes />}
   <Filter />
-  {(index === 4 || index === 2) && (
+  {(index === 4 || byTheme) && (
     <div class="topics" role="group" aria-label="Filtrer les fiches par sujet">
-      {['Tout', ...(index === 2 ? new Set(list.map((f) => f.theme!)) : Object.keys(subjects))].map(
+      {['Tout', ...(byTheme ? new Set(list.map((f) => f.theme!)) : Object.keys(subjects))].map(
         (topic, i) => (
           <button
             data-topic={i === 0 ? '' : topic.replaceAll(' ', '-')}
@@ -71,12 +90,18 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     : list.map((f) => (
         <a
           class="entry"
-          data-topics={index === 2 ? f.theme?.replaceAll(' ', '-') : f.topics?.join(' ')}
+          data-topics={byTheme ? f.theme?.replaceAll(' ', '-') : f.topics?.join(' ')}
           data-item={[
             f.blocks.flat(),
             f.theme,
             f.person,
-            f.vote?.map(([id, label]) => [scrutins[id].num, scrutins[id].text, label]),
+            f.vote?.map(([id, label]) => [
+              scrutins[id].num,
+              scrutins[id].text,
+              label,
+              'Marine Le Pen',
+              scrutins[id].marine,
+            ]),
             ...f.sections.map((i) => chapters[i][1]),
           ].join(' ')}
           href={link(f)}
@@ -84,7 +109,7 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
           <div>
             <small>{f.date}</small>
             <div>
-              {page === 'racisme-antisemitisme' || index === 2
+              {page === 'racisme-antisemitisme' || byTheme
                 ? f.theme
                 : f.person || chapters[f.sections[0]][1]}
             </div>
@@ -119,6 +144,21 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
 </Layout>
 
 <style>
+  .dossier {
+    display: block;
+    padding: 15px 0;
+    border-block: 1px solid;
+    margin: -10px 0 32px;
+    font: 20px/1.45 var(--serif);
+  }
+  .dossier b {
+    font: bold 16px Arial;
+    color: var(--red);
+    margin-right: 12px;
+  }
+  .dossier:hover {
+    text-decoration: underline;
+  }
   .tally {
     display: block;
     font-size: 16px;

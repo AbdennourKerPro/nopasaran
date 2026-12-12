@@ -167,7 +167,7 @@ const dossiers: Vote[] = [
     blocks: [
       [
         'Le choix du RN avant le compromis',
-        'À Mayotte, « le droit du sol entraîne un appel d’air », affirme Yoann Gillet. Pour le député RN, la possibilité de devenir français inciterait des étrangers à venir y avoir des enfants. Il propose de supprimer cette voie d’accès à la nationalité sur l’île. Estelle Youssouffa défend un amendement identique. Leurs textes réunissent 119 voix, dont 99 du RN. Aucun député de la Droite républicaine ne vote pour.',
+        'À Mayotte, « le droit du sol entraîne un appel d’air », affirme Yoann Gillet. Pour le député RN, la possibilité de devenir français inciterait des étrangers à venir y avoir des enfants. Il propose de supprimer cette voie d’accès à la nationalité sur l’île. Estelle Youssouffa défend un amendement identique. Leurs textes réunissent 119 voix, dont 99 du RN. Marine Le Pen vote pour la suppression, puis pour le compromis du 8 avril. Aucun député de la Droite républicaine ne vote pour.',
       ],
       [
         'Ce qui change pour deux enfants nés le même jour',
@@ -234,7 +234,7 @@ const dossiers: Vote[] = [
     blocks: [
       [
         'La condamnation soumise au vote',
-        'Le 17 octobre 1961, des familles algériennes manifestent à Paris contre le couvre-feu qui les vise. En 2024, l’Assemblée condamne la répression meurtrière menée sous l’autorité du préfet Maurice Papon et rend hommage aux victimes. Sur 82 votants, 67 approuvent la résolution, 4 s’abstiennent et 11 s’y opposent. Ces onze députés sont tous membres du groupe RN.',
+        'Le 17 octobre 1961, des familles algériennes manifestent à Paris contre le couvre-feu qui les vise. En 2024, l’Assemblée condamne la répression meurtrière menée sous l’autorité du préfet Maurice Papon et rend hommage aux victimes. Sur 82 votants, 67 approuvent la résolution, 4 s’abstiennent et 11 s’y opposent. Ces onze députés sont tous membres du groupe RN. Marine Le Pen ne figure pas parmi eux.',
       ],
       [
         'La justification de Frank Giletti',
@@ -376,7 +376,7 @@ Ces accusations concernent Alger en 1957. Le vote de 2024 porte sur la répressi
     blocks: [
       [
         'Ce que le juge aurait dû écarter',
-        'Marine Le Pen propose d’imposer à tout juge de laisser inappliquée une règle internationale ou une décision de justice internationale qui remettrait en cause la Constitution. Le texte prévoit aussi que les citoyens puissent invoquer en justice une atteinte aux principes de la souveraineté nationale. Les 25 votes favorables viennent tous du RN.',
+        'Marine Le Pen propose d’imposer à tout juge de laisser inappliquée une règle internationale ou une décision de justice internationale qui remettrait en cause la Constitution. Le texte prévoit aussi que les citoyens puissent invoquer en justice une atteinte aux principes de la souveraineté nationale. Les 25 votes favorables viennent tous du RN. Marine Le Pen a signé cet amendement. Le relevé du scrutin n° 3193 ne lui attribue aucun vote.',
       ],
       [
         '1998 · Un principe déjà reconnu',
@@ -413,7 +413,7 @@ Ces accusations concernent Alger en 1957. Le vote de 2024 porte sur la répressi
       ],
       [
         'Une opposition à chaque étape',
-        'Les trois articles recueillent respectivement 30, 30 et 33 voix RN contre, sans voix RN pour. Sur l’article 3, les 33 voix RN et les 11 voix LR représentent la totalité de l’opposition. Sur l’ensemble, le refus est plus large. Seuls 31 des 81 votes contre viennent du RN.',
+        'Les trois articles recueillent respectivement 30, 30 et 33 voix RN contre, sans voix RN pour. Sur l’article 3, les 33 voix RN et les 11 voix LR représentent la totalité de l’opposition. Sur l’ensemble, le refus est plus large. Seuls 31 des 81 votes contre viennent du RN. Marine Le Pen vote contre chacun des trois articles. Aucun vote à son nom ne figure dans le scrutin sur l’ensemble.',
       ],
       [
         'Ce qu’on peut en conclure',
@@ -436,7 +436,7 @@ Ces accusations concernent Alger en 1957. Le vote de 2024 porte sur la répressi
     blocks: [
       [
         'Un dispositif de signalement anonyme',
-        'La loi du 31 juillet 2025 confie à la mission « égalité et diversité » des établissements concernés un dispositif qui protège l’anonymat des victimes et des témoins. Il couvre les faits d’antisémitisme, de racisme, de discrimination, de violence et de haine. Le 2 juillet, le groupe RN apporte 117 voix au compromis, sans vote contre ni abstention.',
+        'La loi du 31 juillet 2025 confie à la mission « égalité et diversité » des établissements concernés un dispositif qui protège l’anonymat des victimes et des témoins. Il couvre les faits d’antisémitisme, de racisme, de discrimination, de violence et de haine. Le 2 juillet, le groupe RN apporte 117 voix au compromis, dont celle de Marine Le Pen, sans vote contre ni abstention.',
       ],
       [
         'Deux lectures, le même soutien',

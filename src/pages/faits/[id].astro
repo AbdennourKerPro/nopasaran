@@ -85,8 +85,24 @@ const related = facts
   </article>
   <section class="related">
     <h2>À lire aussi</h2>
+    {(f.vote ||
+      f.person?.startsWith('Marine Le Pen') ||
+      f.refs.includes('constitutionRN') ||
+      f.person?.startsWith('Jean-Marie Le Pen')) && (
+      <a class="series" href={f.vote ? '/marine-le-pen/#scrutins' : '/marine-le-pen/'}>
+        Dossier · Marine Le Pen, du FN au RN →
+      </a>
+    )}
     {related.map((x) => (
       <a href={link(x)}>{title(x)} →</a>
     ))}
   </section>
 </Layout>
+
+<style>
+  .related .series {
+    grid-column: 1/-1;
+    color: var(--red);
+    font: bold 17px Arial;
+  }
+</style>

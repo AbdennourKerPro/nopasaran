@@ -1,3 +1,4 @@
+import { pieces, mesures, parcours } from './parcours'
 import { votes, voteSources, type Ballot } from './votes'
 import { documents, enquetes } from './enquetes'
 export const chapters = [
@@ -10,8 +11,8 @@ export const chapters = [
   [
     'programme',
     'Programme',
-    'Qui aurait droit aux allocations familiales ?',
-    'Lire les conditions une à une. Nationalité, durée de travail et durée de résidence ne désignent pas les mêmes personnes.',
+    'À mérite égal, qui aurait la priorité à l’embauche ?',
+    'Emploi, logement, famille, asile et nationalité. Onze fiches comparent les propositions du FN et du RN, les textes déposés par Marine Le Pen et les droits en jeu.',
   ],
   [
     'votes',
@@ -36,6 +37,7 @@ const monde = 'https://www.lemonde.fr/'
 const an = 'https://www.assemblee-nationale.fr/dyn/'
 const seance = an + '16/comptes-rendus/seance/session-ordinaire-de-2022-2023/seance-du-'
 export const sources = {
+  ...pieces,
   ...documents,
   ...voteSources,
   archives: [
@@ -183,13 +185,16 @@ export const facts: Fact[] = [
       ],
     ],
   },
+  ...parcours,
+  ...mesures,
   {
     id: 'preference',
+    theme: 'Droits sociaux',
     date: '1985',
     sections: [0, 1],
     title: 'Du FN au RN, la nationalité reste',
     emphasis: 'un critère d’accès aux aides sociales',
-    refs: ['preference', 'rn', 'apl'],
+    refs: ['preference', 'rn', 'apl', 'constitutionRN', 'marseille1991'],
     blocks: [
       [
         'Le principe revendiqué',
@@ -197,7 +202,7 @@ export const facts: Fact[] = [
       ],
       [
         'Comment comparer les textes',
-        'En 2024, le programme du RN donne à cette idée un contenu précis en proposant de réserver les allocations familiales aux Français. En 2026, ses députés invoquent encore la priorité nationale à propos du logement étudiant.',
+        'En 1991, Bruno Mégret propose au FN de réserver les allocations familiales aux familles françaises. En janvier 2024, Marine Le Pen dépose un texte constitutionnel qui permettrait de réserver des prestations de solidarité aux nationaux. En juin, le programme du RN donne à cette idée un contenu précis en proposant de réserver les allocations familiales aux Français. En 2026, ses députés invoquent encore la priorité nationale à propos du logement étudiant.',
       ],
       [
         'Une différence de taille',
@@ -212,12 +217,16 @@ export const facts: Fact[] = [
     person: 'Marine Le Pen · Présidente du FN',
     title: 'Marine Le Pen dit assumer',
     emphasis: '« tout l’héritage du Front national »',
-    refs: ['parisien', 'lille', 'nom', 'honneur'],
+    refs: ['parisien', 'lille', 'nom', 'honneur', 'detail09', 'bruel14', 'exclu15'],
     openingSource: 'parisien',
     blocks: [
       [
         'Janvier 2011 · La succession à la tête du FN',
         `« ${heritage.first} ${heritage.last} » Le Parisien cite ces mots dans un article du 4 octobre 2013 et les situe au moment où Marine Le Pen prend la présidence du FN. Nous n’avons pas retrouvé l’enregistrement original qui permettrait de préciser le jour et les circonstances de cette déclaration.`,
+      ],
+      [
+        'Ce qu’elle défend chez son père',
+        'En 2009, Marine Le Pen récuse le mot « détail » tout en affirmant que son père n’a jamais nié les faits de la guerre. En 2014, elle lui reproche de ne pas avoir anticipé la réaction au mot « fournée » et conteste l’interprétation antisémite de ses propos. En août 2015, le bureau exécutif du parti qu’elle préside exclut Jean-Marie Le Pen.',
       ],
       [
         '11 mars 2018 · Le choix du nom',
@@ -237,7 +246,7 @@ export const facts: Fact[] = [
     theme: 'Antisémitisme et négationnisme',
     title: 'Jean-Marie Le Pen condamné pour avoir qualifié',
     emphasis: 'les chambres à gaz de « détail »',
-    refs: ['cour', 'identite', 'honneur'],
+    refs: ['cour', 'identite', 'honneur', 'detail09', 'pereFille'],
     openingSource: 'cour',
     blocks: [
       [
@@ -247,6 +256,10 @@ export const facts: Fact[] = [
       [
         'La décision définitive',
         'La chambre criminelle rejette son pourvoi. Elle retient que la minimisation outrancière du rôle des chambres à gaz dans l’extermination peut constituer une contestation de crime contre l’humanité. L’amende de 30 000 euros est confirmée.',
+      ],
+      [
+        'Comment Marine Le Pen a défendu son père',
+        'Le 27 mars 2009 sur France 5, Marine Le Pen refuse le mot « détail » mais explique que son père chercherait à mettre toutes les victimes de la guerre sur le même plan. Après la répétition de ses propos en avril 2015, elle exprime publiquement son désaccord sur la forme et sur le fond.',
       ],
       [
         'Qui a été condamné ?',
@@ -327,16 +340,17 @@ export const facts: Fact[] = [
   },
   {
     id: 'allocations',
+    theme: 'Famille',
     date: 'Juin 2024',
     sections: [1],
     title: 'Le RN propose de réserver',
     emphasis: 'les allocations familiales aux Français',
-    refs: ['rn', 'droit'],
+    refs: ['rn', 'droit', 'constitutionRN'],
     openingSource: 'rn',
     blocks: [
       [
         'La proposition écrite du RN',
-        '« Réserver les allocations familiales aux Français » figure dans le programme des législatives de juin 2024. Le parti envisage un référendum constitutionnel si nécessaire.',
+        '« Réserver les allocations familiales aux Français » figure dans le programme des législatives de juin 2024. Le parti envisage un référendum constitutionnel si nécessaire. Dès janvier, les motifs de la proposition n° 2120 signée par Marine Le Pen citent ces allocations comme exemple de prestations que la loi pourrait réserver aux Français.',
       ],
       [
         'Qui serait concerné ?',
@@ -350,16 +364,21 @@ export const facts: Fact[] = [
   },
   {
     id: 'rsa',
+    theme: 'Droits sociaux',
     date: 'Juin 2024',
     sections: [1],
     title: 'Le RN propose d’exiger cinq ans de travail',
     emphasis: 'pour accéder au RSA',
-    refs: ['rn'],
+    refs: ['rn', 'constitutionRN', 'marseille1991'],
     openingSource: 'rn',
     blocks: [
       [
         'La condition prévue dans le programme',
         'Dans son chapitre sur l’immigration, le RN propose de « conditionner à 5 années de travail en France » l’accès aux prestations sociales non contributives. Il cite explicitement le RSA.',
+      ],
+      [
+        '1991 et 2024 · Deux formes de restriction',
+        'En 1991, le plan présenté au FN à Marseille envisage d’exclure les immigrés du revenu minimum d’insertion (RMI). En 2024, la proposition constitutionnelle de Marine Le Pen permet de fixer des conditions de travail. Le programme législatif retient cinq années pour le RSA. Une personne étrangère pourrait donc, dans cette seconde hypothèse, finir par remplir la condition.',
       ],
       [
         'Travail et résidence',
@@ -398,6 +417,7 @@ export const facts: Fact[] = [
   },
   {
     id: 'logement',
+    theme: 'Logement',
     date: '19 octobre 2026',
     sections: [1],
     title: 'Aides au logement étudiant.',
@@ -424,6 +444,8 @@ export const facts: Fact[] = [
 export const subjects: Record<string, string[]> = {
   Chiffres: ['cadres-rn', 'instances-rn', 'facebook-rn', 'legislatives-2024', 'municipales-2026'],
   Racisme: [
+    'marine-ebola',
+    'marine-prieres',
     'cadres-rn',
     'instances-rn',
     'facebook-rn',
@@ -459,6 +481,9 @@ export const subjects: Record<string, string[]> = {
     'bardella-messenger',
   ],
   Antisémitisme: [
+    'marine-detail',
+    'marine-fournee',
+    'marine-vel-hiv',
     'barjols',
     'bardella-messenger',
     'chambres-a-gaz',
@@ -474,6 +499,9 @@ export const subjects: Record<string, string[]> = {
     'cadres-rn',
   ],
   Justice: [
+    'marine-detail',
+    'marine-fournee',
+    'marine-prieres',
     'barjols',
     'grenon',
     'jacobelli',
