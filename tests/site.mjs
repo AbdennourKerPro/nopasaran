@@ -43,11 +43,24 @@ try {
             '/synthese/',
             '/racisme-antisemitisme/',
             '/faits/cadres-rn/',
+            '/faits/facebook-rn/',
           ].includes(path)
         ) {
           const { violations } = await new AxeBuilder({ page }).analyze()
           for (const v of violations) failures.add(v.id + ' ' + v.nodes[0].target)
         }
+      }
+      if (path.startsWith('/faits/')) {
+        const evidence = page.locator('#partie-1 .evidence')
+        const url = await evidence.getAttribute('href')
+        assert.ok(
+          (
+            await page.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+          ).includes(url),
+          path,
+        )
+        if (process.env.SHOTS && path === '/faits/facebook-rn/')
+          await page.screenshot({ path: '/tmp/np-fb-' + width + '.png' })
       }
       if (process.env.SHOTS && width === 1360 && path === '/racisme-antisemitisme/')
         await page.screenshot({ path: '/tmp/np-enquetes.png' })

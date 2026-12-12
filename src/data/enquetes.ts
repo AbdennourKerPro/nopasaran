@@ -254,21 +254,21 @@ export const enquetes: Fact[] = [
     date: '12 octobre 2026',
     sections: [4],
     theme: 'Chiffres et méthode',
-    title: '127 personnes sur 230',
-    emphasis: 'Que compte Bon Pote ?',
+    title: '55,2 % des cadres et parlementaires RN cités',
+    emphasis: 'dans l’enquête de Bon Pote sur le racisme et l’antisémitisme',
     refs: ['comptage', 'baseBP'],
     blocks: [
       [
-        'Qui est dans les 230 ?',
-        'Bon Pote a examiné les membres de cinq instances nationales du RN ainsi que ses députés, sénateurs et eurodéputés. Le média a recherché, pour chaque personne, des articles et des décisions de justice. Il retient 127 noms. La base publique consultée le 12 décembre affiche bien 127 notices.',
+        'Des motifs très différents',
+        'Bon Pote retient 127 personnes sur les 230 étudiées, soit 55,2 %. Le média inclut les propos personnels, l’appartenance à des groupes Facebook et le maintien de collaborateurs mis en cause. Ce chiffre ne mesure pas la part des élus ayant tenu eux-mêmes des propos racistes ou antisémites.',
       ],
       [
         'Un écart dans le calcul',
         'L’article indique 57 %. Or 127 divisé par 230 donne 55,2 % à une décimale. Nous publions les effectifs et notre calcul. Les deux nombres ne permettent pas de retrouver le pourcentage annoncé par le média.',
       ],
       [
-        'Quatre raisons différentes de figurer dans la liste',
-        'Les auteurs incluent notamment des propos personnels, des liens avec des organisations, la présence dans certains groupes Facebook et le maintien de collaborateurs mis en cause. Pour Marine Le Pen, la notice cite sa position sur l’héritage du FN. Pour Julien Sanchez, il existe une décision judiciaire sur la modération de son mur Facebook.',
+        'Qui est compté ?',
+        'Bon Pote a examiné les membres de cinq instances nationales et les parlementaires français et européens du RN. La base publique affiche 127 notices. Celle de Marine Le Pen cite sa position sur l’héritage du FN. Celle de Julien Sanchez concerne la modération de son mur Facebook, une affaire jugée par les tribunaux.',
       ],
       [
         'Que peut-on en conclure ?',
@@ -281,13 +281,13 @@ export const enquetes: Fact[] = [
     date: '12 octobre 2026',
     sections: [4],
     theme: 'Chiffres et méthode',
-    title: 'Du bureau exécutif',
-    emphasis: 'aux groupes parlementaires',
+    title: '8 des 11 membres du bureau exécutif du RN',
+    emphasis: 'cités dans l’enquête sur le racisme et l’antisémitisme',
     refs: ['comptage', 'baseBP'],
     blocks: [
       [
-        'Les instances dirigeantes',
-        'Dans son enquête, Bon Pote retient 8 personnes sur 11 au bureau exécutif, 35 sur 47 au bureau national et 72 sur 123 au conseil national. Une personne peut exercer plusieurs fonctions.',
+        'Les dirigeants concernés',
+        'Bon Pote cite aussi 35 des 47 membres du bureau national et 72 des 123 membres du conseil national. Son enquête sur le racisme et l’antisémitisme inclut les liens indirects. Une même personne peut siéger dans plusieurs instances.',
       ],
       [
         'Qui choisit et qui sanctionne ?',
@@ -304,17 +304,18 @@ export const enquetes: Fact[] = [
     date: '18 juin 2025',
     sections: [4],
     theme: 'Groupes Facebook',
-    title: '34 députés sur 123',
-    emphasis: 'dans quatre groupes Facebook',
+    title: '27,6 % des députés RN et apparentés',
+    emphasis: 'inscrits dans des groupes Facebook aux messages racistes',
     refs: ['quatre', 'bilan', 'pole'],
+    openingSource: 'pole',
     blocks: [
       [
-        'Le décompte des Jours',
-        'Les Jours identifie 34 députés RN ou apparentés parmi les membres de quatre groupes privés où circulent des messages racistes ou antisémites. Cela représente 27,6 % des 123 élus étudiés. Deux députés de l’UDR sont comptés séparément.',
+        'Les messages publiés par des membres',
+        '« Les Arabes dehors » et « la France est dirigée par les juifs sionistes ». Le Parisien avec l’AFP rapporte ces deux messages publiés dans « La France avec Jordan Bardella ». Les Jours ne les attribue pas aux députés inscrits.',
       ],
       [
-        'Quel rôle dans le groupe ?',
-        'Les journalistes distinguent des administrateurs, des élus qui relaient leur activité politique et de simples membres. Au 18 juin, ils précisent ne connaître aucun propos illicite publié dans ces espaces par les 36 parlementaires. Une inscription ne prouve pas qu’un élu a lu ou approuvé un commentaire.',
+        '34 députés sur 123',
+        'En juin 2025, Les Jours identifie 34 des 123 députés RN et apparentés dans quatre groupes privés, soit 27,6 %. Deux députés UDR sont comptés séparément. Certains élus administraient un groupe, d’autres relayaient leur activité ou figuraient simplement parmi les inscrits. Le journal ne rapporte aucun propos illicite de ces élus dans ces groupes.',
       ],
       [
         'La consigne du groupe parlementaire',
@@ -331,13 +332,14 @@ export const enquetes: Fact[] = [
     date: '18 décembre 2024',
     sections: [4],
     theme: 'Groupes Facebook',
-    title: '« Direction 2027 »',
-    emphasis: 'les députés inscrits',
+    title: '15 députés RN repérés dans « Direction 2027 »,',
+    emphasis: 'où des membres appellent à la violence',
     refs: ['direction', 'retraits', 'plainte11', 'retro', 'bilan'],
+    openingSource: 'direction',
     blocks: [
       [
-        'Un groupe de soutien privé',
-        'Les Jours repère quinze députés RN dans un groupe de quelque 6 500 membres créé en 2015, sans affiliation officielle établie. Le journal y relève notamment des injures déshumanisantes visant des personnes noires.',
+        'Ce qu’un membre a écrit',
+        '« Les chasseurs aiment tuer ? Qu’ils aillent faire des battues dans les cités ! » Les Jours relève 64 mentions « J’aime » sous ce message. Le journal ne l’attribue à aucun des quinze députés identifiés en décembre 2024.',
       ],
       [
         'Onze publient, quatre restent silencieux',
@@ -358,13 +360,13 @@ export const enquetes: Fact[] = [
     date: '10 janvier 2025',
     sections: [4],
     theme: 'Groupes Facebook',
-    title: 'Les Barjols',
-    emphasis: 'sept cadres dans le groupe Facebook',
+    title: 'Sept cadres RN repérés',
+    emphasis: 'dans le groupe Facebook des Barjols',
     refs: ['barjols', 'renvoi'],
     blocks: [
       [
-        'Le groupe en ligne',
-        'Les Jours rapporte la présence de sept cadres du RN, dont un député, dans le groupe privé des Barjols. La rédaction y relève des contenus racistes et antisémites. Elle décrit un espace utilisé par ce mouvement d’ultradroite à partir de 2017.',
+        'Un député parmi les sept cadres',
+        'Les Jours documente des publications racistes et antisémites dans cet espace privé utilisé par le groupuscule d’ultradroite à partir de 2017. Le journal y relève les comptes de sept cadres RN, dont un député.',
       ],
       [
         'Les limites de l’identification',
@@ -381,17 +383,18 @@ export const enquetes: Fact[] = [
     date: '2 juin 2025',
     sections: [4],
     theme: 'Groupes Facebook',
-    title: '« La France avec Jordan Bardella »',
-    emphasis: 'neuf députés membres',
+    title: 'Neuf députés RN inscrits dans un groupe',
+    emphasis: 'visé par une enquête sur des messages racistes',
     refs: ['neuf', 'pole'],
+    openingSource: 'pole',
     blocks: [
       [
-        'Un règlement et sa mise en œuvre',
-        'Les Jours décrit un groupe privé d’environ 11 500 membres. Le règlement y interdit les attaques discriminatoires. Les journalistes rapportent pourtant des appels à la violence et des messages antisémites, là où certains désaccords politiques entraînent une exclusion rapide.',
+        'Les messages signalés',
+        'Des membres de « La France avec Jordan Bardella » réclament « Les Arabes dehors » et affirment que « la France est dirigée par les juifs sionistes », rapporte l’AFP. En août 2025, le parquet annonce des investigations pour identifier les auteurs. Ces propos ne sont pas attribués aux neuf députés.',
       ],
       [
-        'Ce que les journalistes ont observé',
-        'Neuf députés RN figurent parmi les inscrits. Le journal n’a observé aucune réaction de leur part aux messages en cause. L’enquête ne permet pas de reconstituer ce qu’affichait le fil de chaque personne.',
+        'Neuf députés parmi 11 500 membres',
+        'Les Jours relève neuf députés RN dans ce groupe dont le règlement interdit les attaques discriminatoires. Les journalistes rapportent que des désaccords politiques entraînaient parfois une exclusion rapide, tandis que des messages racistes restaient visibles.',
       ],
       [
         'Les auteurs recherchés',
@@ -405,17 +408,18 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'David Magnier et Nicolas Dragon · Députés RN de l’Oise et de l’Aisne',
     theme: 'Groupes Facebook',
-    title: 'Qui administrait le groupe',
-    emphasis: '« Jordan Bardella » ?',
+    title: 'Quatre députés RN et UDR administraient',
+    emphasis: 'un groupe Facebook où des appels au meurtre restaient en ligne',
     refs: ['bardellagroupe', 'administrateurs', 'plainte79'],
+    openingSource: 'bardellagroupe',
     blocks: [
       [
-        'Quatre parlementaires administrateurs',
-        'Le Monde cite deux députés RN, David Magnier et Nicolas Dragon, ainsi que deux députés UDR, Alexandre Allegret-Pilot et Charles Alloncle, parmi les administrateurs d’un groupe d’environ 84 000 membres. Ce groupe est distinct de « La France avec Jordan Bardella ».',
+        'Près de cent commentaires en huit jours',
+        'Du 1ᵉʳ au 8 juin 2025, Les Jours relève près de cent commentaires racistes ou appels à la haine et au meurtre dans le groupe « Jordan Bardella ». Selon le journal, ils restent sans modération jusqu’à sa prise de contact. Les propos sont ceux de membres du groupe.',
       ],
       [
-        'Ce qui est documenté',
-        'Après la finale de la Ligue des champions, des appels à la violence et des messages racistes restent visibles plusieurs jours selon Les Jours et Le Monde. Le statut d’administrateur indique une fonction de modération. Il ne permet pas d’attribuer les commentaires aux quatre élus.',
+        'Deux députés RN, deux députés UDR',
+        'Le Monde cite David Magnier et Nicolas Dragon pour le RN, Alexandre Allegret-Pilot et Charles Alloncle pour l’UDR. Le groupe comptait environ 84 000 membres. Administrer cet espace ne signifie pas avoir rédigé les commentaires.',
       ],
       [
         'Le statut officiel est contesté',
@@ -432,17 +436,18 @@ export const enquetes: Fact[] = [
     date: '7 janvier 2026',
     sections: [4],
     theme: 'Groupes Facebook',
-    title: '« Résistance patriote »',
-    emphasis: 'six parlementaires signalés',
+    title: 'Six parlementaires RN inscrits dans « Résistance patriote »,',
+    emphasis: 'où circulent des injures racistes et antisémites',
     refs: ['resistance', 'quatre'],
+    openingSource: 'resistance',
     blocks: [
       [
-        'Une enquête postérieure au bilan de 2025',
-        'En janvier 2026, Les Jours identifie six parlementaires RN, députés nationaux et européens confondus, dans un autre groupe privé, qui rassemble alors plus de 23 600 comptes.',
+        'Les propos rapportés par Les Jours',
+        '« En 2027, on les balance tous à la mer », écrit un membre. Le journal relève aussi des insultes visant les musulmans et les personnes noires, et une injure antisémite contre Raphaël Glucksmann. Il n’attribue pas ces propos aux six parlementaires.',
       ],
       [
-        'Les messages décrits',
-        'Le journal relève des appels à la violence, des insultes visant les musulmans et les personnes noires, ainsi qu’une injure antisémite contre l’eurodéputé Raphaël Glucksmann. Il indique que le groupe avait changé de nom en février 2025.',
+        'Plus de 23 600 comptes',
+        'En janvier 2026, Les Jours repère six députés et eurodéputés RN dans ce groupe privé. Selon le journal, le groupe a changé de nom en février 2025 et demande aux nouveaux membres ce qu’ils pensent de l’islam.',
       ],
       [
         'Pourquoi ne pas ajouter six à 34 ?',
@@ -456,13 +461,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Justice et modération',
     person: 'Julien Sanchez · Élu local FN et candidat aux législatives',
-    title: 'Julien Sanchez et les commentaires',
-    emphasis: 'laissés sur son mur Facebook',
+    title: 'Julien Sanchez condamné pour avoir tardé à retirer',
+    emphasis: 'des commentaires antimusulmans sur Facebook',
     refs: ['sanchez', 'mur'],
+    openingSource: 'mur',
     blocks: [
       [
-        'Qui a écrit les commentaires ?',
-        'Lors d’une campagne électorale à Nîmes, des tiers publient sur le mur Facebook public de Julien Sanchez des messages associant notamment les musulmans à la délinquance. La procédure porte sur son retard à les supprimer.',
+        'Les commentaires laissés en ligne',
+        'Sur le mur public de Julien Sanchez, un internaute associe les musulmans au trafic de drogue et à l’insécurité à Nîmes. D’autres messages visent les mosquées et les commerces de kebabs. Les auteurs sont des tiers. La justice reproche à l’élu de ne pas les avoir retirés assez vite.',
       ],
       [
         'Les juridictions françaises',
@@ -480,21 +486,21 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'René Lioret · Député RN de la Côte-d’Or',
     theme: 'Publications personnelles',
-    title: 'René Lioret',
-    emphasis: 'ses propres publications',
+    title: 'Les Jours relève des publications racistes',
+    emphasis: 'sur le compte Facebook du député RN René Lioret',
     refs: ['lioret', 'liste', 'quatre'],
     blocks: [
       [
-        'Deux objets d’enquête',
-        'Les Jours identifie le député dans l’un des groupes Facebook étudiés en juin 2025. Le lendemain de son bilan collectif, le journal consacre une enquête distincte aux publications personnelles de l’élu, qu’il qualifie notamment de racistes et xénophobes.',
+        'Ce que les journalistes lui attribuent',
+        'StreetPress relève en 2024 des messages sur l’islam et les adolescents issus de l’immigration. En juin 2025, Les Jours qualifie de racistes et xénophobes plusieurs publications personnelles de l’élu. Les extraits disponibles ne permettent pas d’en reproduire le texte intégral.',
       ],
       [
-        'La chronologie',
-        'Lors des législatives de 2024, StreetPress avait déjà relevé sur Twitter des messages sur l’islam et les adolescents issus de l’immigration. René Lioret, élu régional en 2021, devient député en 2024.',
+        'Du conseil régional à l’Assemblée',
+        'Élu régional en Bourgogne-Franche-Comté en 2021, René Lioret devient député en 2024. Les Jours relève aussi sa présence dans l’un des quatre groupes Facebook étudiés en juin 2025.',
       ],
       [
-        'La limite des extraits disponibles',
-        'La qualification des messages est celle des rédactions citées. Nous n’avons pas pu vérifier la totalité des publications originales ni une réponse détaillée de René Lioret. Rien ici ne lui attribue les messages d’autres membres du groupe.',
+        'Deux enquêtes distinctes',
+        'L’enquête sur ses propres écrits est publiée le lendemain du bilan sur les groupes Facebook. Rien ne permet de lui attribuer les propos d’autres membres. Nous n’avons pas pu vérifier de réponse détaillée de René Lioret à ces publications.',
       ],
     ],
   },
@@ -504,13 +510,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'Caroline Parmentier · Vice-présidente du groupe RN à l’Assemblée',
     theme: 'Antisémitisme et racisme',
-    title: 'Caroline Parmentier',
-    emphasis: 'les archives de Présent',
+    title: 'La députée RN Caroline Parmentier dénonçait',
+    emphasis: 'un « lobby juif » dans Présent',
     refs: ['present', 'defense'],
+    openingSource: 'present',
     blocks: [
       [
-        'Des écrits antérieurs au mandat',
-        'Mediapart a examiné les écrits de Caroline Parmentier dans Présent, journal dont elle a été rédactrice en chef. Le Monde relève notamment l’évocation d’un « lobby juif » et une comparaison de supporters de l’équipe de France à des babouins.',
+        'Les mots publiés dans Présent',
+        '« Lobby juif », « supporters babouins »… Mediapart relève ces expressions dans les écrits de Caroline Parmentier, alors journaliste à Présent. Interrogée par la rédaction en juin 2025, elle maintient ses écrits.',
       ],
       [
         'De la presse au parti',
@@ -528,13 +535,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'Jordan Bardella · Président du RN en 2026',
     theme: 'Antisémitisme · Attribution contestée',
-    title: 'Les messages de 2013',
-    emphasis: 'attribués à Jordan Bardella',
+    title: 'Des messages antisémites attribués à Jordan Bardella.',
+    emphasis: 'Il dément et porte plainte',
     refs: ['messenger', 'archiveMeta', 'faux', 'reactions'],
+    openingSource: 'messenger',
     blocks: [
       [
-        'Une attribution contestée',
-        'Mediapart puis Le Monde attribuent à Jordan Bardella des messages privés de 2013 reprenant des stéréotypes antisémites sur la finance. Il conteste en être l’auteur et dénonce des faux. Cette affaire est indépendante des groupes Facebook portant son nom.',
+        'Les mots que Jordan Bardella conteste',
+        '« Les sionistes sont à la tête des banques, tout est lié », lit-on dans une conversation Messenger de 2013 publiée par Le Monde. Le journal attribue ce message à Jordan Bardella. Il conteste en être l’auteur et dénonce des faux. Cette conversation privée est distincte des groupes Facebook portant son nom.',
       ],
       [
         'Sur quoi repose l’enquête ?',
@@ -555,13 +563,13 @@ export const enquetes: Fact[] = [
     date: 'Juin — juillet 2024',
     sections: [4],
     theme: 'Chiffres et méthode',
-    title: '45, 109 ou 21 ?',
-    emphasis: 'Trois enquêtes sur les législatives',
+    title: 'Législatives de 2024.',
+    emphasis: 'Mediapart relève 45 candidatures RN dans son enquête sur le racisme',
     refs: ['profils', 'liste', 'deputes', 'calvados'],
     blocks: [
       [
-        '45 profils examinés en juin',
-        'Le 21 juin, Mediapart annonce avoir repéré 45 candidatures problématiques sur les réseaux sociaux, dans une enquête consacrée au racisme. Le titre mentionne plus de 40 candidats. Il ne donne pas un pourcentage des cadres du parti.',
+        '45 profils sur les réseaux sociaux',
+        'Le 21 juin, avant le premier tour, Mediapart signale 45 profils de candidats RN dans une enquête sur les publications racistes. Le titre évoque « plus de 40 candidats ». Le chiffre désigne des personnes, pas un pourcentage des cadres du RN.',
       ],
       [
         '109 candidats dans une liste plus large',
@@ -582,13 +590,13 @@ export const enquetes: Fact[] = [
     date: 'Mars 2026',
     sections: [4],
     theme: 'Chiffres et méthode',
-    title: 'Les municipales de 2026',
-    emphasis: 'et la sélection des listes',
+    title: 'Municipales de 2026.',
+    emphasis: 'StreetPress épingle plus de 250 candidats du RN et de ses alliés',
     refs: ['carte', 'filtre', 'belfort'],
     blocks: [
       [
-        'Ce que montre la carte',
-        'StreetPress répertorie plus de 250 candidatures sur les listes du RN et de ses alliés, dont l’UDR. La carte rassemble des faits différents, parmi lesquels des propos racistes ou homophobes, des violences et des passages dans des formations radicales.',
+        'Ce que recense la carte',
+        'Propos racistes ou homophobes, violences, engagement dans des groupes radicaux… StreetPress réunit des motifs différents et inclut les alliés du RN, dont l’UDR. Le chiffre concerne des candidats avant le scrutin.',
       ],
       [
         'Le contrôle des candidatures',
@@ -606,13 +614,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Investitures municipales',
     person: 'Quentin Macullo · Candidat RN à Belfort et assistant parlementaire',
-    title: 'À Belfort, un décompte',
-    emphasis: 'fondé sur les prénoms',
+    title: 'Quentin Macullo trie les prénoms par origine.',
+    emphasis: 'Le RN lui retire son investiture à Belfort',
     refs: ['belfort', 'investitures'],
+    openingSource: 'belfort',
     blocks: [
       [
-        'Une publication de 2022',
-        'Selon TF1 Info, Quentin Macullo classe 18 des 25 prénoms d’un bulletin municipal de naissances comme étant « à consonance étrangère ». Il souligne qu’il a laissé de côté deux prénoms dont il relève l’origine hébraïque.',
+        'Le message de Quentin Macullo',
+        '« Je n’ai même pas comptabilisé Élie et Samuel d’origine hébraïque », écrit Quentin Macullo en 2022. Selon TF1 Info, il classe 18 prénoms sur les 25 du bulletin municipal de Belfort comme étant « à consonance étrangère ».',
       ],
       [
         'Le problème du calcul',
@@ -630,17 +639,18 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Publications personnelles',
     person: 'Fernand Beauvillain · Tête de liste RN à Pugnac',
-    title: 'À Pugnac, les publications',
-    emphasis: 'du candidat sur Facebook',
+    title: 'À Pugnac, Les Jours relève des publications racistes',
+    emphasis: 'du candidat RN Fernand Beauvillain',
     refs: ['pugnac', 'carte'],
+    openingSource: 'pugnac',
     blocks: [
       [
-        'Des messages de 2022 à 2025',
-        'Les Jours rapporte que Fernand Beauvillain a publié sur Facebook des plaisanteries visant des footballeurs noirs et des personnes arabes. Le journal les qualifie de racistes. Il rapporte aussi des réactions à des messages écrits par d’autres internautes.',
+        'Les personnes visées',
+        'Entre 2022 et 2025, Fernand Beauvillain publie sur Facebook des plaisanteries visant des footballeurs noirs et des personnes arabes, selon Les Jours. Le candidat invoque son « droit à la légèreté ».',
       ],
       [
-        'La réponse du candidat',
-        'Selon le journal, le candidat invoque son « droit à la légèreté ». La rédaction distingue les publications qu’elle lui attribue des messages de tiers auxquels le compte a réagi.',
+        'Publications et réactions',
+        'Les journalistes distinguent les plaisanteries qu’ils attribuent au candidat des messages de tiers auxquels son compte a réagi. Ils signalent notamment des mentions « J’aime » sur des appels à la haine.',
       ],
       [
         'Le mandat en question',
@@ -654,17 +664,17 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Antisémitisme et négationnisme',
     person: 'Laurent Gnaedig · Candidat RN dans le Haut-Rhin',
-    title: 'Laurent Gnaedig revient',
-    emphasis: 'sur les propos du fondateur',
+    title: 'Pour Laurent Gnaedig, le « détail » de Jean-Marie Le Pen n’est pas antisémite.',
+    emphasis: 'Le RN l’exclut malgré ses excuses',
     refs: ['excuses', 'investitures', 'cour'],
     blocks: [
       [
-        'Sur BFM Alsace',
-        'Interrogé entre les deux tours sur la formule de Jean-Marie Le Pen réduisant les chambres à gaz à un détail, Laurent Gnaedig déclare ne pas y voir une marque d’antisémitisme.',
+        'La déclaration sur BFM Alsace',
+        'Le 3 juillet 2024, Laurent Gnaedig refuse de qualifier d’antisémite la formule de Jean-Marie Le Pen sur les chambres à gaz. Le candidat RN présente ses excuses le soir même.',
       ],
       [
-        'Des excuses le soir même',
-        'Les Dernières Nouvelles d’Alsace rapportent la diffusion d’un communiqué d’excuses dans la soirée. Selon le bilan du Monde, le parti exclut le candidat environ deux mois plus tard.',
+        'Des excuses puis une exclusion',
+        'Les Dernières Nouvelles d’Alsace rapportent la diffusion du communiqué le soir du 3 juillet. Selon le bilan du Monde, le parti exclut le candidat environ deux mois plus tard.',
       ],
       [
         'Deux responsabilités distinctes',
@@ -678,13 +688,13 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Symboles nazis',
     person: 'Ludivine Daoudi · Candidate RN dans le Calvados',
-    title: 'Une photographie',
-    emphasis: 'et un retrait dans le Calvados',
+    title: 'Photo avec une casquette ornée d’une croix gammée.',
+    emphasis: 'Le RN retire son investiture à Ludivine Daoudi',
     refs: ['calvados', 'carte'],
     blocks: [
       [
-        'Le cliché',
-        'Après le premier tour des législatives, une photographie montre Ludivine Daoudi coiffée d’une casquette de la Luftwaffe ornée d’une croix gammée. Le Monde rapporte que le parti situe la scène sur une brocante.',
+        'Ce que montre la photo',
+        'Entre les deux tours des législatives de 2024, un cliché de la candidate du Calvados circule. Elle y porte une casquette de la Luftwaffe ornée d’une croix gammée. Selon l’explication du RN rapportée par Le Monde, la scène se déroule sur une brocante.',
       ],
       [
         'Le second tour',
@@ -702,13 +712,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'Roger Chudeau · Député RN sortant de Loir-et-Cher',
     theme: 'Discrimination et nationalité',
-    title: 'Roger Chudeau et les ministres',
-    emphasis: 'ayant deux nationalités',
+    title: 'Le député RN Roger Chudeau veut interdire',
+    emphasis: 'les postes de ministre aux binationaux',
     refs: ['chudeau', 'binationaux'],
+    openingSource: 'chudeau',
     blocks: [
       [
-        'Le cas de Najat Vallaud-Belkacem',
-        'Sur BFMTV, Roger Chudeau soutient que les ministres devraient être exclusivement français. Il vise l’ancienne ministre franco-marocaine de l’éducation nationale et invoque un risque de double loyauté.',
+        'Les propos sur BFMTV',
+        '« Les postes ministériels doivent être détenus par des Franco-Français, point final », déclare Roger Chudeau. Il cite Najat Vallaud-Belkacem, ancienne ministre franco-marocaine de l’éducation nationale, et invoque un risque de double loyauté.',
       ],
       [
         'Le désaveu de Marine Le Pen',
@@ -726,13 +737,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Religion et discrimination',
     person: 'Julien Odoul · Président du groupe RN en Bourgogne-Franche-Comté',
-    title: 'Au conseil régional, Julien Odoul',
-    emphasis: 'demande le retrait d’un voile',
+    title: 'Julien Odoul demande qu’une mère retire son voile.',
+    emphasis: 'La présidente du conseil régional refuse',
     refs: ['odoul', 'sortie'],
+    openingSource: 'odoul',
     blocks: [
       [
-        'La demande de Julien Odoul',
-        'Une mère accompagnant une classe de Belfort assiste à la séance dans le public. Julien Odoul demande à la présidente du conseil régional de lui faire retirer son voile. Il invoque la laïcité et le règlement de l’assemblée.',
+        'La demande filmée',
+        '« Au nom de nos principes laïcs », Julien Odoul demande à la présidente du conseil régional de faire retirer son voile à une mère venue accompagner une classe de Belfort. Elle assiste à la séance dans le public.',
       ],
       [
         'Le refus de la présidente',
@@ -750,13 +762,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     person: 'Laurent Jacobelli · Député RN de Moselle',
     theme: 'Justice · Relaxe partielle',
-    title: 'Jacobelli et Belhaddad',
-    emphasis: 'ce que le tribunal a retenu',
+    title: 'Laurent Jacobelli condamné pour outrage et diffamation,',
+    emphasis: 'relaxé pour injure liée à l’origine',
     refs: ['moselle', 'jacobelli', 'baseBP'],
+    openingSource: 'jacobelli',
     blocks: [
       [
-        'Une altercation filmée',
-        'À Hayange en octobre 2023, Laurent Jacobelli interpelle le député Belkhir Belhaddad et emploie le mot « racaille ». Devant le tribunal, il conteste toute intention discriminatoire.',
+        'L’altercation filmée à Hayange',
+        '« Racaille ». C’est le terme employé par Laurent Jacobelli à l’adresse du député Belkhir Belhaddad en octobre 2023. Devant le tribunal, l’élu RN conteste toute intention discriminatoire.',
       ],
       [
         'Une relaxe sur l’origine',
@@ -774,13 +787,14 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Justice · Cassation sans renvoi',
     person: 'Bruno Gollnisch · Député européen FN',
-    title: 'Bruno Gollnisch',
-    emphasis: 'la condamnation annulée',
+    title: 'Propos sur les chambres à gaz.',
+    emphasis: 'La condamnation de Bruno Gollnisch annulée sans renvoi',
     refs: ['annulation', 'gollnisch', 'baseBP'],
+    openingSource: 'annulation',
     blocks: [
       [
-        'Le point de départ',
-        'En 2004, en conférence de presse à Lyon, Bruno Gollnisch évoque la possibilité de débattre du nombre de victimes et du fonctionnement des chambres à gaz. Poursuivi pour contestation de crimes contre l’humanité, il affirme à son procès en reconnaître l’existence.',
+        'Les propos examinés',
+        '« Moi, je ne nie pas les chambres à gaz homicides mais la discussion doit rester libre », déclare Bruno Gollnisch en 2004 à Lyon, selon les propos reproduits dans l’arrêt. À son procès, il réfute toute intention négationniste.',
       ],
       [
         'La décision qui change le dossier',
@@ -798,17 +812,18 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Justice · Provocation à la discrimination',
     person: 'Jean-Marie Le Pen · Président du FN',
-    title: 'Les propos sur les musulmans',
-    emphasis: 'devant les juges européens',
+    title: 'Jean-Marie Le Pen condamné deux fois',
+    emphasis: 'pour ses propos sur les musulmans',
     refs: ['strasbourg', 'rivarol', 'musulmans'],
+    openingSource: 'strasbourg',
     blocks: [
       [
-        'Deux déclarations distinctes',
-        'En 2005, la cour d’appel de Paris confirme une amende de 10 000 euros pour des propos publiés en 2003 dans Le Monde. Jean-Marie Le Pen y présentait l’augmentation du nombre de musulmans comme une menace pour le reste de la population.',
+        'Les déclarations en cause',
+        'Jean-Marie Le Pen affirme qu’avec « 25 millions de musulmans chez nous, les Français raseront les murs ». La Cour européenne des droits de l’homme cite ce passage de Rivarol, dans lequel il revient sur une première amende de 10 000 euros confirmée en 2005.',
       ],
       [
-        'Un deuxième entretien',
-        'Dans Rivarol, il revient sur cette condamnation en évoquant la réaction des Français si les musulmans étaient plus nombreux. Une nouvelle amende de 10 000 euros est prononcée en appel en 2008. Le pourvoi est rejeté en février 2009.',
+        'Deux amendes de 10 000 euros',
+        'La première condamnation concerne des propos publiés en 2003 dans Le Monde. Pour l’entretien accordé à Rivarol, la cour d’appel prononce une nouvelle amende de 10 000 euros en 2008. La Cour de cassation rejette le pourvoi en février 2009.',
       ],
       [
         'La défense et la décision européenne',
@@ -822,17 +837,17 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Justice et liberté de la presse',
     person: 'Jean-François Jalkh · Eurodéputé et vice-président du FN en 2017',
-    title: 'Jean-François Jalkh',
-    emphasis: 'une citation en débat',
+    title: 'Jean-François Jalkh renonce à diriger le FN',
+    emphasis: 'après la republication de propos sur les chambres à gaz',
     refs: ['jalkh', 'diffamation'],
     blocks: [
       [
-        'L’intérim du FN en 2017',
-        'Entre les deux tours de la présidentielle, Jean-François Jalkh renonce à assurer l’intérim à la tête du parti. Un journaliste vient de remettre en circulation un extrait d’un entretien de 2000 sur les chambres à gaz, publié dans une revue universitaire.',
+        'Le passage contesté',
+        'En avril 2017, un journaliste republie un extrait d’entretien de 2000 portant sur l’usage du Zyklon B dans les chambres à gaz. Jean-François Jalkh y rapportait les propos d’un tiers. Il renonce à assurer l’intérim de Marine Le Pen entre les deux tours de la présidentielle.',
       ],
       [
-        'Le désaccord sur la citation',
-        'Le passage litigieux concernait le Zyklon B. La question dans la procédure en diffamation était de savoir si le journaliste pouvait reprendre l’extrait alors que l’interviewé rapportait lui-même les propos d’un tiers. Le texte intégral permet de comprendre cette objection.',
+        'Le procès en diffamation',
+        'Le journaliste pouvait-il reproduire l’extrait d’une revue universitaire sans vérifier à qui revenait la phrase litigieuse ? En appel, les juges avaient retenu une faute civile. Le journaliste a contesté cette décision.',
       ],
       [
         'Ce que tranche la Cour de cassation',
@@ -846,17 +861,18 @@ export const enquetes: Fact[] = [
     sections: [3, 4],
     theme: 'Symboles nazis',
     person: 'Charles Ifssah-Becuwe · Ancien conseiller de la majorité municipale à Perpignan',
-    title: 'À Perpignan, un tatouage',
-    emphasis: 'reprenant la devise de la SS',
+    title: 'Un ancien élu de Perpignan arbore la devise de la SS.',
+    emphasis: 'La mairie annonce la fin de son contrat',
     refs: ['perpignan'],
+    openingSource: 'perpignan',
     blocks: [
       [
-        'Le parcours municipal',
-        'Selon Le Monde, Charles Ifssah-Becuwe figurait sur la liste conduite par Louis Aliot en 2020. Il siège au conseil municipal de 2023 à 2026 puis rejoint les services administratifs de la ville.',
+        'Le tatouage photographié',
+        '« Mon honneur s’appelle fidélité ». Cette traduction française de la devise de la SS apparaît sur le bras de Charles Ifssah-Becuwe, ancien conseiller de la majorité de Louis Aliot devenu agent municipal. Reflets.info publie le cliché le 8 juin 2026, rapporte Le Monde.',
       ],
       [
-        'La photographie',
-        'En juin 2026, Reflets.info publie une photo du bras de l’agent. Le Monde identifie le texte tatoué comme la traduction française de la devise de la SS. La photographie est rendue publique après la fin de son mandat.',
+        'Du conseil municipal aux services de la ville',
+        'Charles Ifssah-Becuwe figurait sur la liste conduite par Louis Aliot en 2020. Il siège au conseil municipal de 2023 à 2026 puis rejoint les services administratifs de la ville. La photographie est rendue publique après la fin de son mandat.',
       ],
       [
         'La réponse de la municipalité',

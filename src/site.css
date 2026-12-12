@@ -759,3 +759,30 @@ aside,
 .related {
   overflow-wrap: anywhere;
 }
+.lead h1.long {
+  font-size: clamp(38px, 3.55vw, 49px);
+  line-height: 1.07;
+}
+.lead h1 em {
+  line-height: 1.07;
+}
+.evidence {
+  display: block;
+  width: fit-content;
+  font:
+    bold 15px/1.45 Arial,
+    sans-serif;
+  color: var(--red);
+  margin: 14px 0 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry h2,
+.related a {
+  text-wrap: pretty;
+}
+@media (max-width: 899px) {
+  .lead h1.long {
+    font-size: clamp(26px, 7.3vw, 42px);
+  }
+}

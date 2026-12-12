@@ -6,6 +6,7 @@ export function getStaticPaths() {
   return facts.map((f) => ({ params: { id: f.id }, props: { f } }))
 }
 const { f } = Astro.props
+const opening = sources[f.openingSource ?? f.refs[0]]
 const score = (x: typeof f) =>
   x.refs.filter((r) => f.refs.includes(r)).length * 5 +
   (x.theme === f.theme ? 3 : 0) +
@@ -27,7 +28,7 @@ const related = facts
         ))}
       </div>
       {f.theme && <span class="subject">{f.theme}</span>}
-      <h1>
+      <h1 class:list={{ long: title(f).length > 75 }}>
         {f.title} <em>{f.emphasis}</em>
       </h1>
       <small>
@@ -38,6 +39,11 @@ const related = facts
       <section id={'partie-' + (i + 1)} class="block">
         <h2>{heading}</h2>
         <p>{text}</p>
+        {i === 0 && (
+          <a class="evidence" href={opening[2]}>
+            {opening[0]} · {opening[1]} ↗
+          </a>
+        )}
         <button aria-live="polite" data-copy={'partie-' + (i + 1)}>
           Copier le lien du passage
         </button>

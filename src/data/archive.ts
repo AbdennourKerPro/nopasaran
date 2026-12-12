@@ -155,6 +155,7 @@ export interface Fact {
   title: string
   emphasis: string
   refs: Ref[]
+  openingSource?: Ref
   blocks: [string, string][]
   person?: string
   theme?: string
@@ -173,13 +174,13 @@ export const facts: Fact[] = [
     id: 'fondation',
     date: '5 octobre 1972',
     sections: [0],
-    title: 'Le Front national',
-    emphasis: 'et Ordre nouveau',
+    title: 'Ordre nouveau lance le projet',
+    emphasis: 'qui donnera naissance au Front national',
     refs: ['archives', 'ordre'],
     blocks: [
       [
-        'Un projet électoral',
-        'En 1972, le mouvement nationaliste Ordre nouveau cherche à rassembler plusieurs courants de l’extrême droite pour les législatives de 1973. Le Front national naît le 5 octobre. Jean-Marie Le Pen en prend la présidence.',
+        'Les origines du FN',
+        'En 1972, Ordre nouveau veut réunir les courants de l’extrême droite pour les législatives de 1973. Le 5 octobre, le Front national voit le jour avec Jean-Marie Le Pen à sa tête.',
       ],
       [
         'Deux regards sur la fondation',
@@ -195,13 +196,13 @@ export const facts: Fact[] = [
     id: 'preference',
     date: '1985',
     sections: [0, 1],
-    title: 'Des « Français d’abord »',
-    emphasis: 'à la priorité nationale',
+    title: 'Du FN au RN, la nationalité reste',
+    emphasis: 'un critère d’accès aux aides sociales',
     refs: ['preference', 'rn', 'apl'],
     blocks: [
       [
-        'Une formule de campagne devenue titre',
-        'Jean-Marie Le Pen publie Les Français d’abord en 1985. La formule place la nationalité au premier rang pour décider à qui donner la priorité.',
+        'Le principe revendiqué',
+        '« Les Français d’abord » est le titre d’un livre de Jean-Marie Le Pen publié en 1985. Près de quarante ans plus tard, le programme du RN propose de donner la priorité aux Français jusque dans le versement des allocations familiales.',
       ],
       [
         'Comment comparer les textes',
@@ -218,9 +219,10 @@ export const facts: Fact[] = [
     date: 'Janvier 2011 — mars 2018',
     sections: [0, 3],
     person: 'Marine Le Pen · Présidente du FN',
-    title: 'Marine Le Pen et l’héritage',
-    emphasis: 'du Front national',
+    title: 'Marine Le Pen dit assumer',
+    emphasis: '« tout l’héritage du Front national »',
     refs: ['parisien', 'lille', 'nom', 'honneur'],
+    openingSource: 'parisien',
     blocks: [
       [
         'Janvier 2011 · La succession à la tête du FN',
@@ -242,13 +244,14 @@ export const facts: Fact[] = [
     sections: [4, 3, 0],
     person: 'Jean-Marie Le Pen · Fondateur du FN',
     theme: 'Antisémitisme et négationnisme',
-    title: 'Les chambres à gaz',
-    emphasis: 'qualifiées de « détail »',
+    title: 'Jean-Marie Le Pen condamné pour avoir qualifié',
+    emphasis: 'les chambres à gaz de « détail »',
     refs: ['cour', 'identite', 'honneur'],
+    openingSource: 'cour',
     blocks: [
       [
-        'Les propos en cause',
-        'En 2015, Jean-Marie Le Pen réitère sa présentation des chambres à gaz comme un « détail » de l’histoire de la guerre. La défense soutient notamment qu’il n’a pas nié leur existence.',
+        'Les mots qui ont conduit à la condamnation',
+        'En 2015, Jean-Marie Le Pen parle des chambres à gaz comme d’un « détail de l’histoire de la guerre ». Sa défense soutient qu’il n’en a pas nié l’existence. Les juges retiennent la minimisation de leur rôle dans l’extermination.',
       ],
       [
         'La décision définitive',
@@ -264,13 +267,14 @@ export const facts: Fact[] = [
     id: 'changement-de-nom',
     date: '1ᵉʳ juin 2018',
     sections: [0],
-    title: 'Le Front national devient',
-    emphasis: 'Rassemblement national',
+    title: 'En 2018, le FN change de nom',
+    emphasis: 'et garde la flamme',
     refs: ['nom', 'lille', 'honneur', 'doctrine'],
+    openingSource: 'lille',
     blocks: [
       [
-        'Un changement voté',
-        'Marine Le Pen annonce le résultat de la consultation des adhérents. Le Front national adopte le nom de Rassemblement national.',
+        'Ce que Marine Le Pen veut conserver',
+        '« Nous garderons donc notre flamme stylisée », annonce Marine Le Pen à Lille le 11 mars. Le 1ᵉʳ juin, elle annonce le résultat de la consultation des adhérents. Le Front national devient le Rassemblement national.',
       ],
       [
         'Une rupture avec le fondateur',
@@ -288,17 +292,18 @@ export const facts: Fact[] = [
     sections: [3, 4],
     person: 'Grégoire de Fournas · Député RN de la Gironde',
     theme: 'Racisme et débat parlementaire',
-    title: 'Une interpellation',
-    emphasis: 'dans l’hémicycle',
+    title: '« Qu’il retourne en Afrique ! »',
+    emphasis: 'L’Assemblée exclut temporairement Grégoire de Fournas',
     refs: ['sanction', 'seance', 'reponse'],
+    openingSource: 'seance',
     blocks: [
       [
-        'La phrase consignée',
-        'Le 3 novembre, Carlos Martens Bilongo évoque les 234 rescapés à bord de l’Ocean Viking. Le compte rendu attribue à Grégoire de Fournas l’interruption « Qu’il retourne en Afrique ! »',
+        'L’interruption du 3 novembre 2022',
+        '« Qu’il retourne en Afrique ! » lance le député RN pendant que Carlos Martens Bilongo évoque les 234 rescapés de l’Ocean Viking. Grégoire de Fournas affirme qu’il parlait du bateau.',
       ],
       [
-        'La cible de la phrase est contestée',
-        'Grégoire de Fournas dit avoir parlé du bateau. Carlos Martens Bilongo dénonce le racisme des propos et conteste aussi qu’ils puissent être acceptables s’ils visent les personnes secourues.',
+        'La réponse de Carlos Martens Bilongo',
+        'Carlos Martens Bilongo dénonce le racisme des propos et demande en quoi ils auraient été plus acceptables s’ils visaient les personnes secourues.',
       ],
       [
         'Le motif de la sanction',
@@ -311,17 +316,17 @@ export const facts: Fact[] = [
     date: '19 décembre 2023',
     sections: [2],
     vote: ['3213', '88', '349', '186'],
-    title: 'Loi immigration',
-    emphasis: '88 voix RN pour',
+    title: '88 députés RN votent',
+    emphasis: 'pour le projet de loi immigration de 2023',
     refs: ['vote', 'suite'],
     blocks: [
       [
-        'Le texte du scrutin',
-        'Les députés se prononcent sur l’ensemble du compromis élaboré en commission mixte paritaire. Le groupe RN apporte 88 voix à son adoption.',
+        'Le vote du 19 décembre',
+        'L’Assemblée adopte le compromis sur l’immigration par 349 voix contre 186. Les 88 députés RN qui votent pour se prononcent sur l’ensemble du texte issu de la commission mixte paritaire.',
       ],
       [
-        'Une majorité plus large',
-        'Le texte obtient 349 voix pour et 186 contre. Parmi les soutiens figurent aussi 62 députés du groupe Les Républicains. Un vote commun ne suffit pas à classer un parti.',
+        'Qui a voté avec le RN ?',
+        'Parmi les soutiens figurent aussi 62 députés du groupe Les Républicains. Le scrutin porte sur un compromis global. Il ne révèle pas la position de chaque député sur chacun des articles.',
       ],
       [
         'Après le vote',
@@ -333,13 +338,13 @@ export const facts: Fact[] = [
     id: 'classement',
     date: '11 mars 2024',
     sections: [0],
-    title: 'Le classement du RN',
-    emphasis: 'au Conseil d’État',
+    title: 'Le RN conteste son classement à l’extrême droite.',
+    emphasis: 'Le Conseil d’État rejette son recours',
     refs: ['ce'],
     blocks: [
       [
-        'La demande du parti',
-        'Le RN demande l’annulation de la partie de la circulaire électorale qui le rattache au bloc « extrême droite » pour les sénatoriales de 2023. Il conteste ce choix du ministère de l’Intérieur.',
+        'La décision du 11 mars 2024',
+        'Pour les sénatoriales de 2023, le ministère de l’Intérieur a rattaché le RN au bloc « extrême droite ». Le parti a demandé l’annulation de cette partie de la circulaire électorale. Le classement reste en vigueur pour ce scrutin.',
       ],
       [
         'Le point 5',
@@ -355,13 +360,14 @@ export const facts: Fact[] = [
     id: 'allocations',
     date: 'Juin 2024',
     sections: [1],
-    title: 'Les allocations familiales',
-    emphasis: 'réservées aux Français ?',
+    title: 'Le RN propose de réserver',
+    emphasis: 'les allocations familiales aux Français',
     refs: ['rn', 'droit'],
+    openingSource: 'rn',
     blocks: [
       [
-        'Le programme législatif',
-        'Le RN propose de « réserver les allocations familiales aux Français ». Le document envisage un référendum constitutionnel si nécessaire.',
+        'La proposition écrite du RN',
+        '« Réserver les allocations familiales aux Français » figure dans le programme des législatives de juin 2024. Le parti envisage un référendum constitutionnel si nécessaire.',
       ],
       [
         'Qui serait concerné ?',
@@ -377,13 +383,14 @@ export const facts: Fact[] = [
     id: 'rsa',
     date: 'Juin 2024',
     sections: [1],
-    title: 'Cinq ans de travail',
+    title: 'Le RN propose d’exiger cinq ans de travail',
     emphasis: 'pour accéder au RSA',
     refs: ['rn'],
+    openingSource: 'rn',
     blocks: [
       [
-        'Une condition distincte',
-        'Dans le passage sur l’immigration, le programme du RN propose de conditionner l’accès aux prestations non contributives, dont le RSA, à cinq années de travail en France.',
+        'La condition prévue dans le programme',
+        'Dans son chapitre sur l’immigration, le RN propose de « conditionner à 5 années de travail en France » l’accès aux prestations sociales non contributives. Il cite explicitement le RSA.',
       ],
       [
         'Travail et résidence',
@@ -400,17 +407,17 @@ export const facts: Fact[] = [
     date: '30 octobre 2025',
     sections: [2],
     vote: ['3260', '122', '185', '184'],
-    title: 'L’accord franco-algérien',
-    emphasis: 'à une voix près',
+    title: '122 députés RN demandent la dénonciation',
+    emphasis: 'de l’accord franco-algérien',
     refs: ['accord'],
     blocks: [
       [
-        'Le texte',
-        'Une proposition de résolution demande la dénonciation des accords franco-algériens du 27 décembre 1968. Elle est présentée sur le fondement de l’article 34-1 de la Constitution.',
+        'Une voix d’écart',
+        'Par 185 voix contre 184, l’Assemblée adopte une résolution demandant la dénonciation de l’accord du 27 décembre 1968. Elle exprime une position politique sans mettre fin à l’accord.',
       ],
       [
-        'Le résultat',
-        '122 députés RN votent pour. L’Assemblée adopte la résolution par 185 voix contre 184. Les suffrages du groupe représentent près des deux tiers des voix favorables.',
+        'Le poids du groupe RN',
+        'Avec 122 des 185 suffrages favorables, le groupe RN apporte près des deux tiers des voix pour cette résolution présentée sur le fondement de l’article 34-1 de la Constitution.',
       ],
       [
         'La limite du vote',
@@ -424,13 +431,14 @@ export const facts: Fact[] = [
     sections: [3, 4],
     theme: 'Racisme et origine',
     person: 'Daniel Grenon · Député de l’Yonne, élu sous l’étiquette RN en 2024',
-    title: 'Les propos de Daniel Grenon',
-    emphasis: 'sur les binationaux',
+    title: 'Propos sur les binationaux maghrébins.',
+    emphasis: 'Daniel Grenon condamné en appel pour injure discriminatoire',
     refs: ['grenon', 'appel', 'binationaux'],
+    openingSource: 'binationaux',
     blocks: [
       [
-        'En campagne dans l’Yonne',
-        'Pendant les législatives de 2024, Daniel Grenon met en cause la place de binationaux d’origine maghrébine dans les hautes fonctions. À l’audience, il conteste avoir voulu viser uniquement les Franco-Maghrébins. Le Monde rapporte son exclusion du RN.',
+        'Les propos enregistrés',
+        '« Des Maghrébins sont arrivés au pouvoir en 2016, ces gens-là n’ont pas leur place dans les hauts lieux », déclare Daniel Grenon pendant les législatives de 2024, selon l’enregistrement cité par Le Monde. Il conteste avoir visé les seuls Franco-Maghrébins. Le RN l’a ensuite exclu.',
       ],
       [
         'Deux qualifications différentes',
@@ -446,17 +454,18 @@ export const facts: Fact[] = [
     id: 'logement',
     date: '19 octobre 2026',
     sections: [1],
-    title: 'La « priorité nationale »',
-    emphasis: 'dans les aides au logement',
+    title: 'Aides au logement étudiant.',
+    emphasis: 'Le RN défend la « priorité nationale »',
     refs: ['apl'],
+    openingSource: 'apl',
     blocks: [
       [
-        'Le texte proposé',
-        '« Supprimer cet article. » L’article 78 du projet de loi de finances pour 2027 visait à restreindre l’accès aux aides au logement de certains étudiants selon les revenus familiaux.',
+        'Deux conditions selon la nationalité',
+        'Dans les motifs de l’amendement II-528, les députés RN proposent de réserver les aides aux étudiants français ou à ceux qui justifient d’une durée minimale de résidence régulière en France. Seuls les seconds auraient à prouver cette durée.',
       ],
       [
-        'La position défendue dans les motifs',
-        'Jean-Philippe Tanguy et les membres du groupe RN critiquent le seuil de revenus choisi. Ils suggèrent de réserver les aides aux étudiants français ou justifiant d’une durée minimale de résidence régulière en France. Ils ne précisent pas cette durée.',
+        'Le texte soumis au vote',
+        '« Supprimer cet article. » C’est tout le dispositif proposé par Jean-Philippe Tanguy et son groupe. L’article 78 du projet de loi de finances pour 2027 visait à restreindre les aides de certains étudiants selon les revenus familiaux. Le RN conteste ce seuil et évoque une autre condition dans les motifs, sans en préciser la durée.',
       ],
       [
         'Ce que l’on peut en conclure',
