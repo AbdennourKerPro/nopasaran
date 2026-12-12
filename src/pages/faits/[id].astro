@@ -1,5 +1,6 @@
 ---
 import Layout from '../../Layout.astro'
+import Scrutins from '../../Scrutins.astro'
 import Paper from '../../Paper.astro'
 import { facts, sources, chapters, title, link } from '../../data/archive'
 export function getStaticPaths() {
@@ -34,22 +35,32 @@ const related = facts
       <small>
         {f.date} &nbsp; / &nbsp; {f.person || sources[f.refs[0]][0]}
       </small>
+      {f.vote && (
+        <div>
+          <a class="under" href="#scrutins">
+            Voir les résultats par groupe ↓
+          </a>
+        </div>
+      )}
     </div>
     {f.blocks.map(([heading, text], i) => (
-      <section id={'partie-' + (i + 1)} class="block">
-        <h2>{heading}</h2>
-        <p>{text}</p>
-        {i === 0 && (
-          <a class="evidence" href={opening[2]}>
-            {opening[0]} · {opening[1]} ↗
-          </a>
-        )}
-        <button aria-live="polite" data-copy={'partie-' + (i + 1)}>
-          Copier le lien du passage
-        </button>
-      </section>
+      <>
+        <section id={'partie-' + (i + 1)} class="block">
+          <h2>{heading}</h2>
+          <p>{text}</p>
+          {i === 0 && (
+            <a class="evidence" href={opening[2]}>
+              {opening[0]} · {opening[1]} ↗
+            </a>
+          )}
+          <button aria-live="polite" data-copy={'partie-' + (i + 1)}>
+            Copier le lien du passage
+          </button>
+        </section>
+        {i === 0 && f.vote && <Scrutins votes={f.vote} />}
+      </>
     ))}
-    <aside>
+    <aside class:list={{ ballots: !!f.vote }}>
       <h2 class="meta">Documents cités</h2>
       {f.id === 'logement' && <Paper />}
       {f.refs.map((k) => (

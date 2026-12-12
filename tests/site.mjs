@@ -38,6 +38,8 @@ try {
             '/',
             '/faits/logement/',
             '/sources/',
+            '/votes/',
+            '/faits/mayotte/',
             '/recherche/',
             '/elus/',
             '/synthese/',
@@ -71,6 +73,17 @@ try {
         })
     }
   }
+  await page.goto(base + '/votes/')
+  assert.equal(await page.locator('.tally').count(), 21)
+  await page.getByRole('button', { name: 'Droits sociaux' }).click()
+  assert.equal(await page.locator('.entry:visible').count(), 2)
+  await page.fill('input', '3213')
+  await page.click('.entry:visible')
+  assert.equal(await page.locator('#scrutins table').count(), 3)
+  assert.deepEqual(
+    await page.locator('#scrutins table:last-of-type tbody tr:first-child td').allTextContents(),
+    ['88', '0', '0'],
+  )
   await page.goto(base + '/racisme-antisemitisme/')
   for (const button of await page.locator('[data-topic]').all()) {
     await button.click()

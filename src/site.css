@@ -581,6 +581,9 @@ aside a:hover {
   .toc.meta span {
     display: none;
   }
+  aside.ballots {
+    grid-row: auto;
+  }
   aside {
     grid-column: 1;
     grid-row: 3;

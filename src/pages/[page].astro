@@ -1,4 +1,5 @@
 ---
+import scrutins from '../data/scrutins.json'
 import Layout from '../Layout.astro'
 import Reperes from '../Reperes.astro'
 import Filter from '../Filter.astro'
@@ -29,13 +30,18 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
   </section>
   {(index === 3 || index === 4) && <Reperes />}
   <Filter />
-  {index === 4 && (
+  {(index === 4 || index === 2) && (
     <div class="topics" role="group" aria-label="Filtrer les fiches par sujet">
-      {['Tout', ...Object.keys(subjects)].map((topic, i) => (
-        <button data-topic={i === 0 ? '' : topic} aria-pressed={i === 0 ? 'true' : 'false'}>
-          {topic}
-        </button>
-      ))}
+      {['Tout', ...(index === 2 ? new Set(list.map((f) => f.theme!)) : Object.keys(subjects))].map(
+        (topic, i) => (
+          <button
+            data-topic={i === 0 ? '' : topic.replaceAll(' ', '-')}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {topic}
+          </button>
+        ),
+      )}
     </div>
   )}
   {page === 'sources'
@@ -65,12 +71,12 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     : list.map((f) => (
         <a
           class="entry"
-          data-topics={f.topics?.join(' ')}
+          data-topics={index === 2 ? f.theme?.replaceAll(' ', '-') : f.topics?.join(' ')}
           data-item={[
             f.blocks.flat(),
             f.theme,
             f.person,
-            f.vote,
+            f.vote?.map(([id, label]) => [scrutins[id].num, scrutins[id].text, label]),
             ...f.sections.map((i) => chapters[i][1]),
           ].join(' ')}
           href={link(f)}
@@ -78,16 +84,30 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
           <div>
             <small>{f.date}</small>
             <div>
-              {page === 'racisme-antisemitisme' ? f.theme : f.person || chapters[f.sections[0]][1]}
+              {page === 'racisme-antisemitisme' || index === 2
+                ? f.theme
+                : f.person || chapters[f.sections[0]][1]}
             </div>
           </div>
           <div>
             <h2>{title(f)}</h2>
             {f.vote ? (
               <p>
-                Scrutin {f.vote[0]} · {f.vote[1]} voix RN pour
-                <br />
-                Assemblée &nbsp; {f.vote[2]} pour / {f.vote[3]} contre
+                {f.vote.map(([key, label]) => {
+                  const { num, rows, result } = scrutins[key]
+                  const [yes, no, abst] = rows[0]
+                  return (
+                    <span class="tally">
+                      <b>
+                        N° {num} · RN {yes ? yes + ' pour' : ''}
+                        {yes && no ? ' / ' : ''}
+                        {no ? no + ' contre' : ''}
+                        {abst ? ' · ' + abst + ' abst.' : ''}
+                      </b>{' '}
+                      {label} · Scrutin {result}
+                    </span>
+                  )
+                })}
               </p>
             ) : (
               <p>{f.blocks[0][1]}</p>
@@ -97,3 +117,16 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
         </a>
       ))}
 </Layout>
+
+<style>
+  .tally {
+    display: block;
+    font-size: 16px;
+    line-height: 1.45;
+    margin-top: 7px;
+  }
+  .tally b {
+    color: var(--red);
+    margin-right: 6px;
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import scrutins from './data/scrutins.json'
+import { voteSources, type Ballot } from './data/votes'
+interface Props {
+  votes: [Ballot, string][]
+}
+const { votes } = Astro.props
+---
+
+<section class="block results" id="scrutins">
+  <h2>Le détail des votes</h2>
+  <p>
+    Trois groupes en regard du total de l’Assemblée, tous groupes et non-inscrits compris. Chaque numéro
+    ouvre la liste nominative.
+  </p>
+  {votes.map(([key, label]) => {
+    const { leg, rows, result } = scrutins[key]
+    const groups =
+      leg === 16
+        ? ['RN', 'Les Républicains', 'Renaissance', 'Assemblée']
+        : ['RN', 'Droite républicaine', 'Ensemble pour la République', 'Assemblée']
+    return (
+      <table>
+        <caption>
+          <a href={voteSources[key][2]}>{voteSources[key][1]} ↗</a>
+          <strong>{label}</strong>Scrutin {result}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Groupe</th>
+            <th scope="col">Pour</th>
+            <th scope="col">Contre</th>
+            <th scope="col">
+              <abbr title="Abstentions">Abst.</abbr>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr>
+              <th scope="row">{groups[i]}</th>
+              {row.map((n) => (
+                <td>{n}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  })}
+  <button data-copy="scrutins" aria-live="polite">
+    Copier le lien des résultats
+  </button>
+</section>
+<style>
+  .results {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .results p {
+    font-size: 17px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    margin: 26px 0 12px;
+    text-align: right;
+  }
+  caption {
+    text-align: left;
+    border-top: 3px solid;
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  caption a {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    line-height: 1.55;
+  }
+  strong {
+    display: block;
+    font: bold 21px/1.2 var(--serif);
+    margin: 7px 0 4px;
+  }
+  th,
+  td {
+    padding: 9px 6px;
+    border-bottom: 1px solid #13182a45;
+  }
+  th:first-child {
+    text-align: left;
+    width: 48%;
+  }
+  td {
+    width: 17%;
+  }
+  tbody tr:first-child {
+    background: var(--gold);
+    font-weight: bold;
+  }
+  tbody tr:last-child {
+    border-top: 2px solid;
+    font-weight: bold;
+  }
+  @media (max-width: 540px) {
+    table {
+      font-size: 14px;
+    }
+    th,
+    td {
+      padding: 8px 3px;
+    }
+    th:first-child {
+      width: 40%;
+    }
+  }
+</style>

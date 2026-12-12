@@ -1,3 +1,4 @@
+import { votes, voteSources, type Ballot } from './votes'
 import { documents, enquetes } from './enquetes'
 export const chapters = [
   [
@@ -15,8 +16,8 @@ export const chapters = [
   [
     'votes',
     'Votes',
-    'Comment les députés RN ont-ils voté ?',
-    'Deux scrutins sur l’immigration. Les résultats portent sur le texte indiqué, à l’étape indiquée.',
+    'Sur quels votes le RN se distingue-t-il ?',
+    '21 scrutins à l’Assemblée nationale, de 2023 à 2026. Quand le RN vote-t-il seul ? Quand la droite ou le centre le rejoignent-ils ?',
   ],
   [
     'elus',
@@ -36,6 +37,7 @@ const an = 'https://www.assemblee-nationale.fr/dyn/'
 const seance = an + '16/comptes-rendus/seance/session-ordinaire-de-2022-2023/seance-du-'
 export const sources = {
   ...documents,
+  ...voteSources,
   archives: [
     'Le Monde',
     '28 février 1973 · Archives',
@@ -104,16 +106,6 @@ export const sources = {
     monde +
       'politique/article/2022/11/04/propos-a-teneur-raciste-a-l-assemblee-la-strategie-de-dediabolisation-du-rn-mise-a-mal_6148455_823448.html',
   ],
-  vote: [
-    'Assemblée nationale',
-    '19 décembre 2023 · Scrutin 3213',
-    'https://questions.assemblee-nationale.fr/dyn/16/scrutins/3213',
-  ],
-  suite: [
-    'Ministère de la Justice',
-    'Rapport 2024 · Mineurs non accompagnés, p. 31',
-    'https://www.vie-publique.fr/files/rapport/pdf/300564_0.pdf#page=31',
-  ],
   ce: [
     'Conseil d’État',
     '11 mars 2024 · Décision 488378, § 5',
@@ -140,7 +132,6 @@ export const sources = {
     '16 avril 2026 · Arrêt d’appel rapporté',
     'https://www.politrust.fr/affaires/propos-racistes-tenus-en-juin-2024-et-condamnation-pour-discours-discriminatoire-d44e0b30',
   ],
-  accord: ['Assemblée nationale', '30 octobre 2025 · Scrutin 3260', an + '17/scrutins/3260'],
   apl: [
     'Assemblée nationale',
     '19 octobre 2026 · Amendement II-528, p. 1–2',
@@ -160,7 +151,7 @@ export interface Fact {
   person?: string
   theme?: string
   topics?: string[]
-  vote?: string[]
+  vote?: [Ballot, string][]
 }
 export const heritage = {
   first: 'Moi, j’assume tout l’héritage du Front national.',
@@ -311,29 +302,7 @@ export const facts: Fact[] = [
       ],
     ],
   },
-  {
-    id: 'immigration',
-    date: '19 décembre 2023',
-    sections: [2],
-    vote: ['3213', '88', '349', '186'],
-    title: '88 députés RN votent',
-    emphasis: 'pour le projet de loi immigration de 2023',
-    refs: ['vote', 'suite'],
-    blocks: [
-      [
-        'Le vote du 19 décembre',
-        'L’Assemblée adopte le compromis sur l’immigration par 349 voix contre 186. Les 88 députés RN qui votent pour se prononcent sur l’ensemble du texte issu de la commission mixte paritaire.',
-      ],
-      [
-        'Qui a voté avec le RN ?',
-        'Parmi les soutiens figurent aussi 62 députés du groupe Les Républicains. Le scrutin porte sur un compromis global. Il ne révèle pas la position de chaque député sur chacun des articles.',
-      ],
-      [
-        'Après le vote',
-        'Le Conseil constitutionnel censure ensuite plusieurs dispositions pour des raisons de procédure. Le scrutin renseigne sur le texte soutenu ce soir-là. Pour connaître les règles entrées en vigueur, il faut consulter la loi promulguée.',
-      ],
-    ],
-  },
+  ...votes,
   {
     id: 'classement',
     date: '11 mars 2024',
@@ -399,29 +368,6 @@ export const facts: Fact[] = [
       [
         'Ce qui manque',
         'Le passage ne précise ni la totalité des situations visées, ni les périodes assimilées à du travail, ni les dérogations. Il ne suffit donc pas pour chiffrer les personnes qui perdraient un droit.',
-      ],
-    ],
-  },
-  {
-    id: 'accord',
-    date: '30 octobre 2025',
-    sections: [2],
-    vote: ['3260', '122', '185', '184'],
-    title: '122 députés RN demandent la dénonciation',
-    emphasis: 'de l’accord franco-algérien',
-    refs: ['accord'],
-    blocks: [
-      [
-        'Une voix d’écart',
-        'Par 185 voix contre 184, l’Assemblée adopte une résolution demandant la dénonciation de l’accord du 27 décembre 1968. Elle exprime une position politique sans mettre fin à l’accord.',
-      ],
-      [
-        'Le poids du groupe RN',
-        'Avec 122 des 185 suffrages favorables, le groupe RN apporte près des deux tiers des voix pour cette résolution présentée sur le fondement de l’article 34-1 de la Constitution.',
-      ],
-      [
-        'La limite du vote',
-        'La résolution exprime une position de l’Assemblée. Son adoption ne met pas par elle-même fin à l’accord international.',
       ],
     ],
   },
