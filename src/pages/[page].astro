@@ -1,7 +1,6 @@
 ---
 import scrutins from '../data/scrutins.json'
 import Layout from '../Layout.astro'
-import Reperes from '../Reperes.astro'
 import Filter from '../Filter.astro'
 import { chapters, facts, sources, link, title, subjects } from '../data/archive'
 export function getStaticPaths() {
@@ -29,26 +28,8 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
     <h1>{label}</h1>
     <p>{desc}</p>
   </section>
-  {index < chapters.length && (
-    <a
-      class="dossier"
-      href={'/marine-le-pen/#' + ['direction', 'textes', 'scrutins', 'direction', 'reponses'][index]}
-    >
-      <b>Dossier · Marine Le Pen</b>{' '}
-      {
-        [
-          'De la campagne de son père à la présidence du FN',
-          'Les textes qu’elle a signés',
-          'Ses votes à l’Assemblée',
-          'Ses responsabilités dans le parti',
-          'Quand défend-elle son père ?',
-        ][index]
-      }{' '}
-      →
-    </a>
-  )}
-  {(index === 3 || index === 4) && <Reperes />}
   <Filter />
+
   {(index === 4 || byTheme) && (
     <div class="topics" role="group" aria-label="Filtrer les fiches par sujet">
       {['Tout', ...(byTheme ? new Set(list.map((f) => f.theme!)) : Object.keys(subjects))].map(
@@ -135,20 +116,50 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
                 })}
               </p>
             ) : (
-              <p>{f.blocks[0][1]}</p>
+              <p class="excerpt">{f.blocks[0][1]}</p>
             )}
           </div>
           <i>→</i>
         </a>
       ))}
+  {index < chapters.length && (
+    <a
+      class="dossier"
+      href={'/marine-le-pen/#' + ['direction', 'textes', 'scrutins', 'direction', 'reponses'][index]}
+    >
+      <b>Dossier · Marine Le Pen</b>{' '}
+      {
+        [
+          'De la campagne de son père à la présidence du FN',
+          'Les textes qu’elle a signés',
+          'Ses votes à l’Assemblée',
+          'Ses responsabilités dans le parti',
+          'Quand défend-elle son père ?',
+        ][index]
+      }{' '}
+      →
+    </a>
+  )}
 </Layout>
 
 <style>
+  .excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @media (max-width: 680px) {
+    .excerpt {
+      display: none;
+    }
+  }
+
   .dossier {
     display: block;
     padding: 15px 0;
     border-block: 1px solid;
-    margin: -10px 0 32px;
+    margin: 32px 0;
     font: 20px/1.45 var(--serif);
   }
   .dossier b {

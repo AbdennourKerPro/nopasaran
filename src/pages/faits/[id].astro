@@ -1,4 +1,5 @@
 ---
+import { lecture } from '../../data/lecture'
 import Layout from '../../Layout.astro'
 import Scrutins from '../../Scrutins.astro'
 import Paper from '../../Paper.astro'
@@ -7,10 +8,12 @@ export function getStaticPaths() {
   return facts.map((f) => ({ params: { id: f.id }, props: { f } }))
 }
 const { f } = Astro.props
+const step = lecture.findIndex(([id]) => id === f.id)
+const next = lecture[step + 1]
 const opening = sources[f.openingSource ?? f.refs[0]]
 const score = (x: typeof f) =>
   x.refs.filter((r) => f.refs.includes(r)).length * 5 +
-  (x.theme === f.theme ? 3 : 0) +
+  (f.theme && x.theme === f.theme ? 3 : 0) +
   (x.topics?.filter((t) => f.topics?.includes(t)).length || 0)
 const related = facts
   .filter((x) => x.id !== f.id && x.sections.some((s) => f.sections.includes(s)))
@@ -28,6 +31,12 @@ const related = facts
           </a>
         ))}
       </div>
+      {step >= 0 && (
+        <a class="progress" href="/#parcours">
+          Parcours · Étape {step + 1} sur {lecture.length}{' '}
+          <span style={'width:' + ((step + 1) * 100) / lecture.length + '%'}></span>
+        </a>
+      )}
       {f.theme && <span class="subject">{f.theme}</span>}
       <h1 class:list={{ long: title(f).length > 75 }}>
         {f.title} <em>{f.emphasis}</em>
@@ -35,6 +44,9 @@ const related = facts
       <small>
         {f.date} &nbsp; / &nbsp; {f.person || sources[f.refs[0]][0]}
       </small>
+      <a class="docs under" href="#documents">
+        Documents cités ({f.refs.length}) ↓
+      </a>
       {f.vote && (
         <div>
           <a class="under" href="#scrutins">
@@ -62,7 +74,7 @@ const related = facts
         {i === 0 && f.vote && <Scrutins votes={f.vote} />}
       </>
     ))}
-    <aside class:list={{ ballots: !!f.vote }}>
+    <aside id="documents">
       <h2 class="meta">Documents cités</h2>
       {f.id === 'logement' && <Paper />}
       {f.refs.map((k) => (
@@ -83,6 +95,14 @@ const related = facts
       <small>Mis à jour le 12 déc. 2026</small>
     </div>
   </article>
+  {step >= 0 && (
+    <a class="continue" href={next ? '/faits/' + next[0] + '/' : '/synthese/'}>
+      <small>
+        {next ? 'Étape 0' + (step + 2) + ' / 06 · ' + next[1] : 'Fin du parcours · La synthèse'}
+      </small>
+      <strong>{next?.[2] ?? 'Que retenir de ces six étapes ?'} →</strong>
+    </a>
+  )}
   <section class="related">
     <h2>À lire aussi</h2>
     {(f.vote ||
@@ -100,6 +120,40 @@ const related = facts
 </Layout>
 
 <style>
+  .docs {
+    display: inline-block;
+    margin: 12px 0 0 12px;
+    font-size: 15px;
+  }
+  .progress {
+    display: block;
+    position: relative;
+    font-weight: bold;
+    margin: 24px 0;
+    padding-bottom: 10px;
+    border-bottom: 4px solid #13182a20;
+  }
+  .progress span {
+    position: absolute;
+    height: 4px;
+    bottom: -4px;
+    left: 0;
+    background: var(--red);
+  }
+  .continue {
+    display: block;
+    padding: 24px;
+    background: var(--gold);
+  }
+  .continue small {
+    color: var(--ink);
+  }
+  .continue strong {
+    display: block;
+    margin-top: 8px;
+    font: 600 clamp(23px, 3vw, 36px)/1.15 var(--serif);
+  }
+
   .related .series {
     grid-column: 1/-1;
     color: var(--red);

@@ -5,31 +5,31 @@ export const chapters = [
   [
     'histoire',
     'Histoire',
-    'Qui a fondé le Front national en 1972 ?',
+    'Ordre nouveau, les fondateurs et le changement de nom',
     'Du projet d’Ordre nouveau au changement de nom, suivre ce que le parti conserve et ce qu’il abandonne.',
   ],
   [
     'programme',
     'Programme',
-    'À mérite égal, qui aurait la priorité à l’embauche ?',
+    'Emploi, logement, famille, nationalité et asile',
     'Emploi, logement, famille, asile et nationalité. Onze fiches comparent les propositions du FN et du RN, les textes déposés par Marine Le Pen et les droits en jeu.',
   ],
   [
     'votes',
     'Votes',
-    'Sur quels votes le RN se distingue-t-il ?',
+    '21 scrutins, les résultats par groupe et les votes de Marine Le Pen',
     '21 scrutins à l’Assemblée nationale, de 2023 à 2026. Quand le RN vote-t-il seul ? Quand la droite ou le centre le rejoignent-ils ?',
   ],
   [
     'elus',
     'Élus',
-    'Que s’est-il passé à l’Assemblée le 4 novembre 2022 ?',
+    'Les personnes, leurs déclarations et les réactions du parti',
     'Élus, candidats et cadres du FN et du RN ou de listes alliées. Chaque fiche précise leur rôle et les suites connues. Les fonctions indiquées sont celles de la période étudiée.',
   ],
   [
     'racisme-antisemitisme',
     'Racisme et antisémitisme',
-    'Que révèlent les enquêtes sur les groupes Facebook ?',
+    'Enquêtes collectives, groupes Facebook et décisions de justice',
     'Distinguer ce que rapportent les témoins, ce que sanctionne une assemblée et ce que retient un tribunal.',
   ],
 ]

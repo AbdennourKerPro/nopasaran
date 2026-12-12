@@ -76,11 +76,22 @@ try {
         })
     }
   }
+  await page.goto(base + '/')
+  await page.click('.intro .cta')
+  for (let i = 1; i <= 6; i++) {
+    assert.match(await page.locator('.progress').innerText(), new RegExp(i + ' sur 6'))
+    await page.click('.continue')
+  }
+  assert.equal(page.url(), base + '/synthese/')
   await page.goto(base + '/programme/')
   assert.equal(await page.locator('.entry').count(), 11)
   await page.getByRole('button', { name: 'Emploi', exact: true }).click()
   assert.equal(await page.locator('.entry:visible').count(), 2)
   await page.fill('input', '1932')
+  assert.equal(await page.locator('.entry:visible').count(), 1)
+  await page.click('.entry:visible')
+  await page.goBack()
+  assert.equal(await page.inputValue('#query'), '1932')
   assert.equal(await page.locator('.entry:visible').count(), 1)
   await page.click('.dossier')
   assert.equal(page.url(), base + '/marine-le-pen/#textes')

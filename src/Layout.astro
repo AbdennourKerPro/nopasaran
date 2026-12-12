@@ -13,7 +13,12 @@ const {
   title,
   description = 'Une enquête sur le Rassemblement national à partir de ses programmes, des votes et des archives.',
 } = Astro.props
-const nav = [...chapters, ['methode', 'Méthode'], ['sources', 'Sources']]
+const nav = [
+  ['synthese', 'Synthèse'],
+  ...chapters,
+  ['marine-le-pen', 'Marine Le Pen'],
+  ['sources', 'Sources'],
+]
 ---
 
 <!doctype html>
@@ -116,7 +121,11 @@ const nav = [...chapters, ['methode', 'Méthode'], ['sources', 'Sources']]
           text: fold(el.innerText + ' ' + el.dataset.item),
         }))
         const topics = document.querySelectorAll<HTMLButtonElement>('[data-topic]')
-        let topic = ''
+        const url = new URL(location.href)
+        const requested = url.searchParams.get('theme')
+        let topic = Array.from(topics).find((b) => b.dataset.topic === requested)?.dataset.topic || ''
+        field.value = url.searchParams.get('q') || ''
+        for (const b of topics) b.setAttribute('aria-pressed', String(b.dataset.topic === topic))
         for (const button of topics)
           button.onclick = () => {
             topic = button.dataset.topic || ''
@@ -124,6 +133,15 @@ const nav = [...chapters, ['methode', 'Méthode'], ['sources', 'Sources']]
             filter()
           }
         function filter() {
+          const current = new URL(location.href)
+          for (const [key, value] of [
+            ['theme', topic],
+            ['q', field!.value],
+          ]) {
+            if (value) current.searchParams.set(key, value)
+            else current.searchParams.delete(key)
+          }
+          if (current.href !== location.href) history.replaceState(history.state, '', current)
           const words = fold(field!.value).trim().split(' ')
           let n = 0
           for (const { el, text } of items) {

@@ -2,7 +2,8 @@
 import Layout from '../Layout.astro'
 import Reperes from '../Reperes.astro'
 import Heritage from '../Heritage.astro'
-import { chapters } from '../data/archive'
+import { lecture } from '../data/lecture'
+import { chapters, facts } from '../data/archive'
 ---
 
 <Layout title="Pourquoi le RN reste un parti d’extrême droite">
@@ -17,39 +18,58 @@ import { chapters } from '../data/archive'
         <br /> <em>d’extrême droite</em>
       </h1>
       <p>
-        Du Front national au Rassemblement national, que reste-t-il des idées fondatrices dans les textes
-        et les votes du parti ?
+        Des archives du Front national aux votes du RN, six questions pour suivre ce qui a changé et ce
+        qui demeure.
       </p>
       <div class="actions">
-        <a href="/synthese/" class="cta">
-          Lire la synthèse <span>→</span>
+        <a href="/faits/fondation/" class="cta">
+          Commencer l’enquête <span>→</span>
         </a>
-        <a class="under" href="/sources/">
-          Parcourir les sources
+        <a class="under" href="/synthese/">
+          Lire la synthèse
         </a>
       </div>
     </div>
     <Heritage />
   </section>
-  <section class="contents" aria-label="Sommaire">
-    <div class="toc meta">
-      <h2>Les chapitres</h2>
-      <span>Questions de départ</span>
+  <section id="parcours">
+    <div class="meta">
+      <h2>Le parcours en six étapes</h2>
+      <a class="under" href="#chapitres">
+        Tous les thèmes ↓
+      </a>
     </div>
-    {chapters.map(([slug, label, question], i) => (
+    <div class="steps">
+      {lecture.map(([id, label, question], i) => (
+        <a href={'/faits/' + id + '/'}>
+          <small>{label}</small>
+          <strong>{question}</strong>
+          <span>0{i + 1} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <a class="focus" href="/marine-le-pen/">
+    <small>Grand dossier</small>
+    <strong>Marine Le Pen, du FN au RN</strong>
+    <span>Ses responsabilités, ses propos et ses votes →</span>
+  </a>
+  <section id="chapitres" class="contents" aria-label="Sommaire">
+    <div class="toc meta">
+      <h2>Explorer par thème</h2>
+      <span>Dans ce chapitre</span>
+    </div>
+    {chapters.map(([slug, label, subjects], i) => (
       <a class="toc" href={'/' + slug + '/'}>
         <b>
           <small>0{i + 1}</small>
-          {label}
+          {label} <sup>{facts.filter((f) => f.sections.includes(i)).length}</sup>
         </b>
-        <span>{question}</span>
+        <span>{subjects}</span>
         <i>→</i>
       </a>
     ))}
   </section>
-  <a class="under" href="/marine-le-pen/">
-    Dossier · Marine Le Pen, de la campagne de son père à ses propres votes →
-  </a>
   <h2 class="enquetes-heading">
     Racisme et antisémitisme <em>en deux enquêtes</em>
   </h2>
@@ -57,17 +77,95 @@ import { chapters } from '../data/archive'
   <a class="under" href="/racisme-antisemitisme/">
     Explorer le dossier complet →
   </a>
-  <section class="compare">
-    <h2>
-      Un principe, <em>deux formulations</em>
-    </h2>
-    <a href="/faits/allocations/">
-      <small>Juin 2024 · Allocations familiales</small>
-      <p>Le programme propose de réserver la prestation aux Français.</p>
-    </a>
-    <a href="/faits/logement/">
-      <small>Octobre 2026 · Aides étudiantes</small>
-      <p>Les députés évoquent aussi la possibilité de justifier d’une durée de résidence régulière.</p>
-    </a>
-  </section>
 </Layout>
+<style>
+  #parcours {
+    border-top: 4px solid;
+    padding-top: 16px;
+  }
+  #parcours .meta {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  #parcours h2 {
+    font: inherit;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 3%;
+    margin-top: 16px;
+  }
+  .steps a {
+    border-top: 1px solid;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .steps strong {
+    font: 600 clamp(23px, 2.1vw, 30px)/1.13 var(--serif);
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+  .steps span {
+    margin-top: auto;
+    font: 18px var(--head);
+  }
+  .steps a:hover,
+  .focus:hover {
+    color: var(--red);
+    text-decoration: none;
+  }
+  .focus {
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    margin: 12px 0 52px;
+  }
+  .focus small {
+    color: inherit;
+  }
+  .focus strong {
+    font: clamp(22px, 2.1vw, 30px)/1.15 var(--head);
+    letter-spacing: -0.04em;
+  }
+  .focus span {
+    font: 19px/1.3 var(--serif);
+  }
+  sup {
+    font: 13px monospace;
+    margin-left: 9px;
+  }
+  @media (max-width: 899px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .focus {
+      display: grid;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 570px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps a {
+      padding: 16px 0;
+      gap: 7px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+    .steps span {
+      grid-row: 1;
+      grid-column: 2;
+      font-size: 14px;
+    }
+    .steps strong {
+      grid-column: 1/-1;
+    }
+  }
+</style>

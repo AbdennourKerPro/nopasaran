@@ -97,11 +97,11 @@ footer {
   text-decoration: none;
 }
 nav {
-  gap: clamp(16px, 2.1vw, 32px);
+  gap: clamp(14px, 1.55vw, 26px);
   font-size: clamp(14px, 1.14vw, 16px);
 }
-nav a:nth-last-child(2) {
-  margin-left: 2vw;
+nav a {
+  white-space: nowrap;
 }
 nav a:hover,
 [aria-current],
@@ -459,9 +459,7 @@ aside a:hover {
   nav {
     gap: 14px;
   }
-  nav a:nth-last-child(2) {
-    margin: 0;
-  }
+
   .brand {
     font-size: 21px;
   }
@@ -500,6 +498,8 @@ aside a:hover {
     right: 0;
     background: var(--paper);
     border-block: 2px solid;
+    max-height: 75vh;
+    overflow: auto;
     box-shadow: 0 18px 24px #13182a20;
     padding: 14px 0;
     font-size: 18px;
@@ -581,12 +581,10 @@ aside a:hover {
   .toc.meta span {
     display: none;
   }
-  aside.ballots {
-    grid-row: auto;
-  }
   aside {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: auto;
+    order: 1;
     padding: 22px;
     margin-top: 24px;
   }
