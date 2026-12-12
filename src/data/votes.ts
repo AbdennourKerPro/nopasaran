@@ -2,6 +2,26 @@ import type { Fact } from './archive'
 import scrutins from './scrutins.json'
 export type Ballot = keyof typeof scrutins
 export const voteSources = {
+  alger85: [
+    'Le Monde',
+    '13 février 1985 · Les témoignages recueillis par Libération',
+    'https://www.lemonde.fr/archives/article/1985/02/13/m-le-pen-est-accuse-d-avoir-torture-en-algerie_2749811_1819218.html',
+  ],
+  alger02: [
+    'Le Monde',
+    '3 juin 2002 · L’enquête de Florence Beaugé à Alger',
+    'https://www.lemonde.fr/archives/article/2002/06/03/quatre-nouveaux-temoins-accusent-jean-marie-le-pen-de-torture_278520_1819218.html',
+  ],
+  alger18: [
+    'Le Monde',
+    '21 février 2018 · Le démenti de Jean-Marie Le Pen',
+    'https://www.lemonde.fr/politique/article/2018/02/21/torture-en-algerie-jean-marie-le-pen-dement-une-nouvelle-fois_5260134_823448.html',
+  ],
+  alger05: [
+    'Cour de cassation',
+    '27 septembre 2005 · Diffamation, pourvoi n° 04-85.956',
+    'https://www.legifrance.gouv.fr/juri/id/JURITEXT000007607564',
+  ],
   marseille1991: [
     'Le Monde',
     '19 novembre 1991 · Les cinquante mesures présentées à Marseille par le FN',
@@ -210,7 +230,7 @@ const dossiers: Vote[] = [
     title: 'Les 11 voix contre la condamnation du massacre du 17 octobre 1961',
     emphasis: 'viennent toutes du RN',
     vote: [['v16_3623', 'Résolution sur le massacre des Algériens à Paris']],
-    refs: ['octobre', 'giletti', 'holeindre'],
+    refs: ['octobre', 'giletti', 'holeindre', 'alger85', 'alger02', 'alger18', 'alger05'],
     blocks: [
       [
         'La condamnation soumise au vote',
@@ -222,7 +242,13 @@ const dossiers: Vote[] = [
       ],
       [
         'L’Algérie française dans l’histoire du FN',
-        'Roger Holeindre, ancien de l’Organisation armée secrète (OAS), participe au lancement du Front national en 1972. Il fonde en 1985 le Cercle national des combattants, qui rassemble les anciens combattants du parti. Cette filiation aide à comprendre la place des mémoires de la guerre d’Algérie au FN. En 2024, le lien observable est la priorité que Giletti donne aux violences du FLN pour refuser une condamnation de la répression française.',
+        `En 1972, Roger Holeindre, ancien de l’Organisation armée secrète (OAS), participe au lancement du Front national aux côtés de Jean-Marie Le Pen, son premier président. En 1985, Holeindre fonde le Cercle national des combattants, qui rassemble les anciens combattants du parti.
+
+Le rôle de Jean-Marie Le Pen pendant la bataille d’Alger a fait l’objet de plusieurs enquêtes. En 1984, Le Canard enchaîné l’accuse d’avoir participé à des actes de torture. En 1985, des Algériens racontent à Libération que Le Pen, alors lieutenant au 1ᵉʳ régiment étranger de parachutistes, a supervisé les sévices qu’ils ont subis pendant des interrogatoires. Certains l’accusent d’y avoir pris part. En juin 2002, Florence Beaugé publie dans Le Monde quatre nouveaux témoignages qui le mettent en cause, notamment pour des tortures pratiquées au domicile de familles algériennes en 1957.
+
+Jean-Marie Le Pen a nié avoir torturé et a poursuivi Le Monde en diffamation. Le 27 septembre 2005, la Cour de cassation a rejeté son pourvoi. Les juges ont retenu la bonne foi des journalistes. Cette décision ne constitue pas une condamnation de Jean-Marie Le Pen pour torture.
+
+Ces accusations concernent Alger en 1957. Le vote de 2024 porte sur la répression à Paris en 1961. Le lien entre les deux épisodes tient à la mémoire de la guerre d’Algérie au sein du parti. Pour justifier le refus du RN de condamner la répression policière, Frank Giletti insiste notamment sur les violences du FLN.`,
       ],
       [
         'Ce que le décompte permet de dire',

@@ -47,7 +47,9 @@ const related = facts
       <>
         <section id={'partie-' + (i + 1)} class="block">
           <h2>{heading}</h2>
-          <p>{text}</p>
+          {text.split('\n\n').map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
           {i === 0 && (
             <a class="evidence" href={opening[2]}>
               {opening[0]} · {opening[1]} ↗
