@@ -1,0 +1,2 @@
+# Revue documentaire
+Mode lecture. Références validées dans conception/ à 1360 et 390 px. Emblème 06, oiseau en réserve sur disque vermillon, trois bandes encre. Grille 1232 px, manchette Archivo Black et Source Serif 4 Italic, textes Source Serif 4, cotes IBM Plex Mono. Papier #f6f3eb, encre #13182a, rouge #c5381e et marqueur #ffdd66. Filets francs, pas de carrousel. Sur mobile, document après le premier constat.

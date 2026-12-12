@@ -1,0 +1,69 @@
+---
+import Layout from '../Layout.astro'
+import Paper from '../Paper.astro'
+import { chapters } from '../data/archive'
+---
+
+<Layout title="Pourquoi le RN reste un parti d’extrême droite">
+  <section class="hero">
+    <div class="intro">
+      <div class="meta">
+        Enquête &nbsp; / &nbsp; Politique française <span>1972 — 2026</span>
+      </div>
+      <h1>
+        Pourquoi le RN
+        <br /> reste un parti
+        <br /> <em>d’extrême droite</em>
+      </h1>
+      <p>
+        Du Front national au Rassemblement national, que reste-t-il des idées fondatrices dans les textes
+        et les votes du parti ?
+      </p>
+      <div class="actions">
+        <a href="/synthese/" class="cta">
+          Lire la synthèse <span>→</span>
+        </a>
+        <a class="under" href="/sources/">
+          Parcourir les sources
+        </a>
+      </div>
+    </div>
+    <a class="feature" href="/faits/logement/">
+      <div class="meta">À la loupe &nbsp; / &nbsp; Logement étudiant</div>
+      <Paper />
+      <div class="caption">
+        <strong>Où figure la « priorité nationale » ?</strong>
+        <span>Dans les motifs. Le texte de l’amendement demande de supprimer l’article 78.</span>
+      </div>
+    </a>
+  </section>
+  <section class="contents" aria-label="Sommaire">
+    <div class="toc meta">
+      <h2>Les chapitres</h2>
+      <span>Questions de départ</span>
+    </div>
+    {chapters.map(([slug, label, question], i) => (
+      <a class="toc" href={'/' + slug + '/'}>
+        <b>
+          <small>0{i + 1}</small>
+          {label}
+        </b>
+        <span>{question}</span>
+        <i>→</i>
+      </a>
+    ))}
+  </section>
+  <section class="compare">
+    <h2>
+      Un principe, <em>deux formulations</em>
+    </h2>
+    <a href="/faits/allocations/">
+      <small>Juin 2024 · Allocations familiales</small>
+      <p>Le programme propose de réserver la prestation aux Français.</p>
+    </a>
+    <a href="/faits/logement/">
+      <small>Octobre 2026 · Aides étudiantes</small>
+      <p>Les députés évoquent aussi la possibilité de justifier d’une durée de résidence régulière.</p>
+    </a>
+  </section>
+</Layout>

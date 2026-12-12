@@ -1,0 +1,134 @@
+---
+import { chapters } from './data/archive'
+import '@fontsource/archivo-black/latin.css'
+import '@fontsource/ibm-plex-mono/latin-600.css'
+import '@fontsource-variable/source-serif-4/index.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
+import './site.css'
+interface Props {
+  title: string
+  description?: string
+}
+const {
+  title,
+  description = 'Une enquête sur le Rassemblement national à partir de ses programmes, des votes et des archives.',
+} = Astro.props
+const nav = [...chapters, ['methode', 'Méthode'], ['sources', 'Sources']]
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — No Pasarán</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="No Pasarán" />
+    <link rel="icon" href="/oiseau.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#lecture">
+      Aller au contenu
+    </a>
+    <header>
+      <a class="brand" href="/">
+        <img src="/oiseau.svg" width="46" height="46" alt="" />
+        No Pasarán
+      </a>
+      <button id="menu" aria-controls="nav" aria-expanded="false">
+        Menu
+      </button>
+      <nav id="nav">
+        {nav.map(([url, label]) => (
+          <a
+            href={'/' + url + '/'}
+            aria-current={Astro.url.pathname === '/' + url + '/' ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a class="search" href="/recherche/" aria-label="Rechercher">
+        <svg
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15L22 22" />
+        </svg>
+      </a>
+    </header>
+    <main id="lecture">
+      <slot />
+    </main>
+    <footer>
+      <a href="/" class="brand">
+        <img src="/oiseau.svg" alt="" width="34" height="34" />
+        No Pasarán
+      </a>
+      <a href="/synthese/">Synthèse</a>
+      <a href="/sources/">Sources</a>
+      <a href="/methode/">Méthode</a>
+      <a href="/rectifications/">Rectifications</a>
+      <a href="#lecture">Haut de page ↑</a>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!
+      function toggle(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open))
+      }
+      menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false)
+          menu.focus()
+        }
+      })
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+        button.onclick = async () => {
+          const url = new URL(location.href)
+          url.hash = button.dataset.copy || ''
+          try {
+            await navigator.clipboard.writeText(url.href)
+            button.textContent = 'Lien copié'
+          } catch {
+            window.prompt('Copier ce lien', url.href)
+          }
+        }
+      })
+      const field = document.querySelector<HTMLInputElement>('#query')
+      if (field) {
+        const fold = (s: string) =>
+          s
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
+            .replace(/[^a-z0-9]+/g, ' ')
+        const items = Array.from(document.querySelectorAll<HTMLElement>('[data-item]')).map((el) => ({
+          el,
+          text: fold(el.innerText + ' ' + el.dataset.item),
+        }))
+        function filter() {
+          const words = fold(field!.value).trim().split(' ')
+          let n = 0
+          for (const { el, text } of items) {
+            el.hidden = !words.every((w) => text.includes(w))
+            if (!el.hidden) n++
+          }
+          document.querySelector('#count')!.textContent = n
+            ? n + ' résultat' + (n > 1 ? 's' : '')
+            : 'Aucun résultat. Essayez un autre mot.'
+        }
+        field.oninput = filter
+        filter()
+      }
+    </script>
+  </body>
+</html>

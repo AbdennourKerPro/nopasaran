@@ -1,0 +1,87 @@
+---
+import Layout from '../Layout.astro'
+import Filter from '../Filter.astro'
+import { chapters, facts, sources, link, title } from '../data/archive'
+export function getStaticPaths() {
+  return [
+    ...chapters,
+    ['recherche', 'Rechercher', '', 'Rechercher dans le texte intégral des fiches.'],
+    [
+      'sources',
+      'Sources',
+      '',
+      'Tous les documents cités dans les fiches. Certains articles de presse sont réservés aux abonnés.',
+    ],
+  ].map(([page, label, , desc], index) => ({ params: { page }, props: { label, desc, index } }))
+}
+const { page } = Astro.params
+const { label, desc, index } = Astro.props
+const list = facts.filter((f) => index >= chapters.length || f.sections.includes(index))
+if (page === 'elus') list.sort((a, b) => a.person!.localeCompare(b.person!, 'fr'))
+if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare(b.theme!, 'fr'))
+---
+
+<Layout title={label} description={desc}>
+  <section class="heading">
+    <h1>{label}</h1>
+    <p>{desc}</p>
+  </section>
+  {page !== 'racisme-antisemitisme' && <Filter />}
+  {page === 'sources'
+    ? Object.entries(sources).map(([key, [name, detail, url]]) => (
+        <div
+          class="source"
+          id={key}
+          data-item={facts
+            .filter((f) => f.refs.some((r) => r === key))
+            .map(title)
+            .join(' ')}
+        >
+          <a href={url}>
+            {name} ↗<span>{detail}</span>
+          </a>
+          <div>
+            {facts
+              .filter((f) => f.refs.some((r) => r === key))
+              .map((f) => (
+                <a class="under" href={link(f)}>
+                  {title(f)}
+                </a>
+              ))}
+          </div>
+        </div>
+      ))
+    : list.map((f) => (
+        <a
+          class="entry"
+          data-item={[
+            f.blocks.flat(),
+            f.theme,
+            f.person,
+            f.vote,
+            ...f.sections.map((i) => chapters[i][1]),
+          ].join(' ')}
+          href={link(f)}
+        >
+          <div>
+            <small>{f.date}</small>
+            <div>
+              {page === 'racisme-antisemitisme' ? f.theme : f.person || chapters[f.sections[0]][1]}
+            </div>
+          </div>
+          <div>
+            <h2>{title(f)}</h2>
+            {f.vote ? (
+              <p>
+                Scrutin {f.vote[0]} · {f.vote[1]} voix RN pour
+                <br />
+                Assemblée &nbsp; {f.vote[2]} pour / {f.vote[3]} contre
+              </p>
+            ) : (
+              <p>{f.blocks[0][1]}</p>
+            )}
+          </div>
+          <i>→</i>
+        </a>
+      ))}
+</Layout>

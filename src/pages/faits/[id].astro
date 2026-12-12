@@ -1,0 +1,68 @@
+---
+import Layout from '../../Layout.astro'
+import Paper from '../../Paper.astro'
+import { facts, sources, chapters, title, link } from '../../data/archive'
+export function getStaticPaths() {
+  return facts.map((f) => ({ params: { id: f.id }, props: { f } }))
+}
+const { f } = Astro.props
+const related = facts
+  .filter((x) => x.id !== f.id && x.sections.some((s) => f.sections.includes(s)))
+  .reverse()
+  .slice(0, 2)
+---
+
+<Layout title={title(f)} description={f.blocks[0][1]}>
+  <article class="detail">
+    <div class="lead">
+      <div class="meta">
+        {f.sections.map((i) => (
+          <a href={'/' + chapters[i][0] + '/'}>
+            0{i + 1} / {chapters[i][1]}
+          </a>
+        ))}
+      </div>
+      <h1>
+        {f.title} <em>{f.emphasis}</em>
+      </h1>
+      <small>
+        {f.date} &nbsp; / &nbsp; {f.person || sources[f.refs[0]][0]}
+      </small>
+    </div>
+    {f.blocks.map(([heading, text], i) => (
+      <section id={'partie-' + (i + 1)} class="block">
+        <h2>{heading}</h2>
+        <p>{text}</p>
+        <button aria-live="polite" data-copy={'partie-' + (i + 1)}>
+          Copier le lien du passage
+        </button>
+      </section>
+    ))}
+    <aside>
+      <h2 class="meta">Documents cités</h2>
+      {f.id === 'logement' && <Paper />}
+      {f.refs.map((k) => (
+        <a href={sources[k][2]}>
+          {sources[k][0]} ↗<span>{sources[k][1]}</span>
+        </a>
+      ))}
+      {f.id === 'logement' && (
+        <a class="cta" href={sources.apl[2]}>
+          Ouvrir le PDF original ↗
+        </a>
+      )}
+    </aside>
+    <div class="actions">
+      <button class="cta" aria-live="polite" data-copy="">
+        Copier le lien de la fiche
+      </button>
+      <small>Mis à jour le 12 déc. 2026</small>
+    </div>
+  </article>
+  <section class="related">
+    <h2>À lire aussi</h2>
+    {related.map((x) => (
+      <a href={link(x)}>{title(x)} →</a>
+    ))}
+  </section>
+</Layout>

@@ -1,0 +1,65 @@
+import { chromium } from 'playwright'
+import { AxeBuilder } from '@axe-core/playwright'
+import { readdirSync, existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const pages = readdirSync('dist', { recursive: true })
+  .filter((x) => x.endsWith('index.html'))
+  .map((x) => '/' + x.slice(0, -10))
+const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+try {
+  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
+  const page = await ctx.newPage()
+  const base = 'https://test.invalid'
+  const failures = new Set()
+  page.on('pageerror', (err) => failures.add(err.message))
+  await ctx.route('**/*', (route) => {
+    const url = new URL(route.request().url())
+    const path = 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '')
+    if (url.origin !== base || !existsSync(path)) {
+      failures.add(url.href)
+      return route.abort()
+    }
+    return route.fulfill({ path })
+  })
+  for (const width of [1360, 1024, 900, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const path of pages) {
+      await page.goto(base + path)
+      await page.evaluate(() => document.fonts.ready)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
+        failures.add(width + path)
+      if (width === 1360) {
+        for (const a of await page
+          .locator('a')
+          .evaluateAll((as) => as.map((a) => a.pathname).filter((x) => x)))
+          if (!pages.includes(a) && (await page.locator('a[href="' + a + '"]').count())) failures.add(a)
+        if (
+          ['/', '/faits/logement/', '/sources/', '/recherche/', '/elus/', '/synthese/'].includes(path)
+        ) {
+          const { violations } = await new AxeBuilder({ page }).analyze()
+          for (const v of violations) failures.add(v.id + ' ' + v.nodes[0].target)
+        }
+      }
+      if (process.env.SHOTS && ['/', '/faits/logement/'].includes(path))
+        await page.screenshot({
+          path: '/tmp/np' + width + (path === '/' ? 'home' : 'fact') + '.png',
+          fullPage: true,
+        })
+    }
+  }
+  await page.goto(base + '/')
+  await page.click('#menu')
+  await page.click('nav a[href="/elus/"]')
+  await page.fill('input', 'gironde')
+  assert.equal(await page.locator('.entry:visible').count(), 1)
+  await page.click('.entry:visible')
+  await page.click('.block button >> nth=0')
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    base + '/faits/fournas/#partie-1',
+  )
+  console.log(pages.length, 'pages, 6 widths', [...failures])
+  assert.equal(failures.size, 0)
+} finally {
+  await browser.close()
+}
