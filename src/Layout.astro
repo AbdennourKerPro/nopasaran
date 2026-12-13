@@ -1,4 +1,5 @@
 ---
+import Lexique from './Lexique.astro'
 import { chapters } from './data/archive'
 import '@fontsource/archivo-black/latin.css'
 import '@fontsource/ibm-plex-mono/latin-600.css'
@@ -73,6 +74,7 @@ const nav = [
     <main id="lecture">
       <slot />
     </main>
+    <Lexique />
     <footer>
       <a href="/" class="brand">
         <img src="/oiseau.svg" alt="" width="34" height="34" />

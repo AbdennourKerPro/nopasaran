@@ -10,6 +10,7 @@ try {
   const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
   const page = await ctx.newPage()
   const base = 'https://test.invalid'
+  const briefs = new Set()
   const passages = new Map()
   const failures = new Set()
   page.on('pageerror', (err) => failures.add(err.message))
@@ -63,6 +64,10 @@ try {
       if (path.startsWith('/faits/')) {
         assert.equal(await page.locator('.reflection').count(), 1, path)
         if (width === 1360) {
+          const brief = await page.locator('.brief p').innerText()
+          assert.ok(brief && !briefs.has(brief), path)
+          briefs.add(brief)
+          if (!(await page.locator('.detail .terme').count())) failures.add('Lexique ' + path)
           const quote = page.locator('#citation blockquote')
           const passage = (await quote.innerText()).replace(/\s+/g, ' ').trim()
           assert.ok(passage, path)
@@ -94,6 +99,34 @@ try {
           fullPage: true,
         })
     }
+  }
+  await page.goto(base + '/')
+  await page.goto(base + '/faits/fournas/')
+  await page
+    .getByRole('button', { name: 'censure avec exclusion temporaire — définition' })
+    .click({ timeout: 3000 })
+  assert.match(await page.locator('#explication').innerText(), /disciplinaire/)
+  await page.keyboard.press('Escape')
+  for (const [id, word] of [
+    ['gollnisch', 'Cour de cassation'],
+    ['emploi', 'priorité nationale'],
+    ['mayotte', 'droit du sol'],
+  ]) {
+    await page.goto(base + '/faits/' + id + '/')
+    const before = page.url()
+    const term = page.locator('.brief .terme').filter({ hasText: word }).first()
+    await term.click({ timeout: 3000 })
+    const dialog = page.getByRole('dialog')
+    assert.ok(await dialog.isVisible())
+    assert.equal((await dialog.locator('h2').innerText()).toLowerCase(), word.toLowerCase())
+    assert.ok(await dialog.locator('p').innerText())
+    if (process.env.SHOTS) await page.screenshot({ path: '/tmp/definition-' + id + '.png' })
+    await page.keyboard.press('Escape')
+    assert.ok(await term.evaluate((el) => document.activeElement === el))
+    await page.keyboard.press('Enter')
+    await dialog.getByText('Fermer').click()
+    assert.equal(page.url(), before)
+    assert.ok(await dialog.isHidden())
   }
   await page.goto(base + '/')
   for (const section of await page.locator('#chapitres details').all()) {
@@ -157,7 +190,7 @@ try {
   await page.fill('input', 'fournas gironde')
   assert.equal(await page.locator('.entry:visible').count(), 1)
   await page.click('.entry:visible')
-  await page.click('.block button >> nth=0')
+  await page.click('.block button[data-copy] >> nth=0')
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
     base + '/faits/fournas/#partie-1',

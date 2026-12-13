@@ -403,7 +403,7 @@ aside span {
   max-width: 66ch;
   font-size: 21px;
 }
-.block button {
+.block button[data-copy] {
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;

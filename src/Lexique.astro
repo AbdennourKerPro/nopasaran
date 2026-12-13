@@ -1,0 +1,130 @@
+<dialog id="lexique" aria-labelledby="mot" aria-describedby="explication">
+  <form method="dialog">
+    <small>Définition</small>
+    <h2 id="mot"></h2>
+    <p id="explication"></p>
+    <button class="cta" autofocus>
+      Fermer
+    </button>
+  </form>
+</dialog>
+<script>
+  import { lexique } from './data/lexique'
+
+  const dialog = document.querySelector<HTMLDialogElement>('#lexique')!
+  const title = dialog.querySelector('#mot')!
+  const text = dialog.querySelector('#explication')!
+  const fold = (s: string) => s.toLowerCase().replaceAll("'", '’').replace(/\s+/gu, ' ')
+  const terms = new Map<string, number>()
+  lexique.forEach(([names], i) => {
+    for (const name of names.split('|')) terms.set(fold(name), i)
+  })
+  // Chercher les expressions longues avant les mots isolés, y compris après une apostrophe.
+  const patterns = [...terms.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map((s) =>
+      s
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        .replaceAll('’', "[’']")
+        .replaceAll(' ', '\\s+'),
+    )
+  const boundary = '[\\p{L}\\p{M}\\p{N}_-]'
+  const pattern = new RegExp(
+    '(?<!' + boundary + ')(' + patterns.join('|') + ')(?!' + boundary + ')',
+    'giu',
+  )
+  const seen = new Set<number>()
+  const blocks = document.querySelectorAll(
+    'main p, .detail .block h2, .results caption strong, .results th abbr',
+  )
+  for (const block of blocks) {
+    if (block.closest('a,button,blockquote,figure,details, [data-item]')) continue
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+    const nodes: Text[] = []
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text)
+    const inBlock = new Set<number>()
+    for (const node of nodes) {
+      if (node.parentElement?.closest('a,button,cite')) continue
+      const value = node.data
+      const fragment = document.createDocumentFragment()
+      let cursor = 0
+      for (const match of value.matchAll(pattern)) {
+        const word = match[0]
+        const id = terms.get(fold(word))!
+        if (inBlock.has(id)) continue
+        inBlock.add(id)
+        // Un élément en ligne préserve les retours à la ligne et la sélection du texte.
+        const term = document.createElement('span')
+        term.className = 'terme'
+        term.setAttribute('role', 'button')
+        term.setAttribute('aria-haspopup', 'dialog')
+        term.setAttribute('aria-controls', 'lexique')
+        term.setAttribute('aria-label', word + ' — définition')
+        term.tabIndex = 0
+        term.textContent = word
+        term.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            if (!e.repeat) term.click()
+          }
+        })
+        term.addEventListener('click', () => {
+          const [names, meaning] = lexique[id]
+          title.textContent = names.split('|')[0]
+          text.textContent = meaning
+          term.focus({ preventScroll: true })
+          dialog.showModal()
+        })
+        seen.add(id)
+        fragment.append(value.slice(cursor, match.index), term)
+        cursor = match.index + word.length
+      }
+      if (cursor) {
+        fragment.append(value.slice(cursor))
+        node.replaceWith(fragment)
+      }
+    }
+  }
+  const hint = document.querySelector<HTMLElement>('.brief .hint')
+  if (hint && seen.size) hint.hidden = false
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close()
+  })
+</script>
+<style>
+  :global(.terme) {
+    cursor: help;
+    text-decoration: underline dotted var(--red) 1.5px;
+    text-underline-offset: 0.18em;
+  }
+  :global(.terme:is(:hover, :focus-visible)) {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  dialog {
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    width: min(92vw, 480px);
+    max-height: 85dvh;
+    border: 0;
+    border-top: 7px solid var(--red);
+  }
+  dialog::backdrop {
+    background: rgb(19 24 42 / 58%);
+  }
+  form {
+    padding: clamp(20px, 5vw, 36px);
+  }
+  h2 {
+    margin: 12px 0;
+    font: clamp(23px, 5vw, 32px)/1.14 var(--head);
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin-bottom: 24px;
+  }
+  button {
+    min-height: 44px;
+  }
+</style>
