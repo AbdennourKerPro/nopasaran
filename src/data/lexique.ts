@@ -496,3 +496,12 @@ export const lexique: [string, string][] = [
     'Interruption volontaire de grossesse. Intervention qui permet de mettre fin à une grossesse à la demande de la personne enceinte.',
   ],
 ]
+
+export function identifiant(terme: string) {
+  return terme
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-$/, '')
+}

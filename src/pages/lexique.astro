@@ -1,0 +1,285 @@
+---
+import Layout from '../Layout.astro'
+import { lexique, identifiant } from '../data/lexique'
+import { exemples } from '../data/exemples'
+import { facts, title, link } from '../data/archive'
+
+const entries = lexique
+  .map(([names, definition]) => {
+    const term = names.split('|')[0]
+    const id = identifiant(term)
+    const articles = exemples[term]?.map((slug) => {
+      const f = facts.find((item) => item.id === slug)
+      if (!f) throw new Error('Article inconnu pour ' + term + ' : ' + slug)
+      return f
+    })
+    if (!articles?.length) throw new Error('Exemple manquant pour ' + term)
+    return { term, id, names, definition, articles, letter: id[0].toUpperCase() }
+  })
+  .sort((a, b) => a.term.localeCompare(b.term, 'fr'))
+const letters = [...new Set(entries.map((e) => e.letter))]
+---
+
+<Layout
+  title="Lexique politique et juridique"
+  description="Des définitions simples pour comprendre les mots de l’enquête, avec des exemples tirés des articles."
+>
+  <section class="heading">
+    <h1>
+      Le <em>lexique</em>
+    </h1>
+    <p>
+      Un mot vous échappe ? Retrouvez sa définition et voyez comment il s’applique dans les articles.
+    </p>
+  </section>
+  <div class="dictionary">
+    <div class="tools">
+      <label for="definition-search">Chercher dans le lexique</label>
+      <div class="lookup">
+        <input
+          type="search"
+          id="definition-search"
+          placeholder="Amendement, asile, RSA…"
+          autocomplete="off"
+        />
+      </div>
+      <div class="alphabet" role="group" aria-label="Filtrer par première lettre">
+        {letters.map((letter) => (
+          <button type="button" aria-pressed="false" aria-label={'Lettre ' + letter}>
+            {letter}
+          </button>
+        ))}
+      </div>
+      <div class="controls">
+        <small id="results" role="status">
+          {entries.length} définitions
+        </small>
+        <button class="under" id="reset" hidden>
+          Tout afficher
+        </button>
+      </div>
+    </div>
+    <div>
+      <p id="empty" hidden>
+        Aucun mot ne correspond. Essayez un autre terme ou une partie du mot.
+      </p>
+      {entries.map(({ term, definition, id, names, articles, letter }) => (
+        <article id={id} data-item={names} data-letter={letter}>
+          <h2>
+            <a href={'#' + id}>{term}</a>
+          </h2>
+          <p>{definition}</p>
+          <ul>
+            {articles.map((f) => (
+              <li>
+                <a href={link(f)}>
+                  {title(f)} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>
+<script>
+  import { identifiant } from '../data/lexique'
+  const field = document.querySelector<HTMLInputElement>('#definition-search')!
+  const reset = document.querySelector<HTMLButtonElement>('#reset')!
+  const alphabet = document.querySelectorAll<HTMLButtonElement>('.alphabet button')
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.dictionary article'), (el) => ({
+    el,
+    names: el.dataset.item!.split('|').map(identifiant),
+    meaning: identifiant(el.querySelector('p')!.textContent!),
+  }))
+  const initial = new URL(location.href)
+  field.value = initial.searchParams.get('q') || ''
+  let letter = initial.searchParams.get('lettre') || ''
+  if (!rows.some(({ el }) => el.dataset.letter === letter)) letter = ''
+  function filter(update = false) {
+    const query = identifiant(field.value.trim())
+    const words = query.split('-').filter(Boolean)
+    const exact = rows.some((row) => row.names.includes(query))
+    let count = 0
+    for (const { el, names, meaning } of rows) {
+      el.hidden =
+        Boolean(letter && el.dataset.letter !== letter) ||
+        (exact
+          ? !names.includes(query)
+          : !words.every((w) => names.some((name) => name.includes(w)) || meaning.includes(w)))
+      if (!el.hidden) count++
+    }
+    for (const button of alphabet)
+      button.setAttribute('aria-pressed', String(button.textContent === letter))
+    document.querySelector('#results')!.textContent = count + ' définition' + (count > 1 ? 's' : '')
+    document.querySelector<HTMLElement>('#empty')!.hidden = count > 0
+    reset.hidden = !field.value && !letter
+    if (update) {
+      const url = new URL(location.href)
+      url.hash = ''
+      for (const [key, value] of [
+        ['q', field.value],
+        ['lettre', letter],
+      ]) {
+        if (value) url.searchParams.set(key, value)
+        else url.searchParams.delete(key)
+      }
+      history.replaceState(null, '', url)
+      const list = document.querySelector('.dictionary')!
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView()
+    }
+  }
+  field.oninput = () => {
+    letter = ''
+    filter(true)
+  }
+  for (const button of alphabet)
+    button.onclick = () => {
+      letter = letter === button.textContent ? '' : button.textContent!
+      field.value = ''
+      filter(true)
+    }
+  reset.onclick = () => {
+    field.value = ''
+    letter = ''
+    filter(true)
+    field.focus()
+  }
+  filter()
+</script>
+<style>
+  h1 em {
+    display: inline;
+  }
+  .dictionary {
+    display: grid;
+    grid-template-columns: minmax(260px, 30%) minmax(0, 1fr);
+    gap: 8%;
+    align-items: start;
+    scroll-margin-top: 24px;
+  }
+  .tools {
+    position: sticky;
+    top: 24px;
+    border-top: 4px solid;
+    padding-top: 20px;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 12px;
+  }
+  input {
+    width: 100%;
+    border: 2px solid;
+    padding: 14px;
+  }
+  .alphabet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 4px;
+    margin: 18px 0;
+  }
+  .alphabet button {
+    height: 42px;
+    font: 18px var(--head);
+  }
+  .alphabet button:hover {
+    background: var(--gold);
+    text-decoration: none;
+  }
+  .alphabet button[aria-pressed='true'] {
+    background: var(--ink);
+    color: white;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #reset {
+    font-weight: bold;
+    font-size: 15px;
+  }
+  article {
+    border-top: 1px solid;
+    padding: 22px 0 32px;
+    scroll-margin-top: 20px;
+  }
+  article:first-of-type {
+    border-top: 4px solid;
+  }
+  article:target h2 a {
+    background: var(--gold);
+  }
+  h2 {
+    font: clamp(25px, 2.4vw, 36px)/1.13 var(--head);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  article p {
+    margin: 12px 0;
+    max-width: 65ch;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li a {
+    display: block;
+    color: var(--red);
+    font: bold 16px/1.45 Arial;
+    padding: 7px 0;
+    max-width: 70ch;
+  }
+  @media (max-height: 520px) {
+    .tools {
+      position: static;
+    }
+  }
+  @media (max-width: 800px) {
+    .dictionary {
+      display: block;
+    }
+    .tools {
+      display: contents;
+    }
+    label {
+      border-top: 4px solid;
+      padding-top: 20px;
+      margin-bottom: 0;
+    }
+    .lookup {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--paper);
+      padding: 10px 0;
+    }
+    .controls {
+      margin-bottom: 24px;
+    }
+    article,
+    li a {
+      scroll-margin-top: 80px;
+    }
+    input {
+      background: var(--paper);
+    }
+    .alphabet {
+      grid-template-columns: repeat(auto-fit, minmax(34px, 1fr));
+      margin: 12px 0;
+    }
+    .alphabet button {
+      height: 36px;
+      font-size: 16px;
+    }
+    article p {
+      font-size: 18px;
+    }
+  }
+</style>

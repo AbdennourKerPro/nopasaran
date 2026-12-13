@@ -100,8 +100,55 @@ nav {
   gap: clamp(14px, 1.55vw, 26px);
   font-size: clamp(14px, 1.14vw, 16px);
 }
-nav a {
-  white-space: nowrap;
+nav details {
+  position: relative;
+}
+nav summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+nav summary::-webkit-details-marker {
+  display: none;
+}
+nav summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+nav details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+nav summary:hover,
+nav details[open] summary,
+nav details:has([aria-current]) summary {
+  color: var(--red);
+}
+nav > a,
+nav summary {
+  padding: 14px 0;
+}
+nav details div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--paper);
+  min-width: 255px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 12px 20px #13182a14;
+  padding: 0 16px;
+}
+nav details a {
+  display: block;
+  padding: 14px 0;
+}
+nav details a + a {
+  border-top: 1px solid #13182a40;
 }
 nav a:hover,
 [aria-current],
@@ -479,7 +526,7 @@ aside a:hover {
     gap: 20px;
   }
 }
-@media (max-width: 1160px) {
+@media (max-width: 800px) {
   #menu {
     display: block;
     padding: 12px 4px;
@@ -504,9 +551,29 @@ aside a:hover {
     padding: 14px 0;
     font-size: 18px;
   }
-  nav a {
+  nav > a,
+  nav summary {
+    padding: 14px 12px;
+  }
+  nav > a {
     display: block;
-    padding: 12px 16px;
+  }
+  nav summary {
+    justify-content: space-between;
+  }
+  nav > * + * {
+    border-top: 1px solid #13182a44;
+  }
+  nav details div {
+    position: static;
+    min-width: 0;
+    padding: 0 10px 6px 26px;
+    border: 0;
+    box-shadow: none;
+    font-size: 16px;
+  }
+  nav details a {
+    padding: 13px 0;
   }
   #menu[aria-expanded='true'] + nav {
     display: block;

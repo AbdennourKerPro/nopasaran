@@ -15,11 +15,20 @@ const {
   description = 'Une enquête sur le Rassemblement national à partir de ses programmes, des votes et des archives.',
 } = Astro.props
 const nav = [
-  ['synthese', 'Synthèse'],
-  ...chapters,
-  ['marine-le-pen', 'Marine Le Pen'],
-  ['sources', 'Sources'],
+  { label: 'Synthèse', url: 'synthese' },
+  { label: 'Dossiers', items: [...chapters.slice(0, 5), ['marine-le-pen', 'Marine Le Pen']] },
+  { label: 'Lexique', url: 'lexique' },
+  {
+    label: 'Ressources',
+    items: [
+      ['lectures', 'Lectures'],
+      ['sources', 'Sources'],
+      ['methode', 'Méthode'],
+      ['rectifications', 'Rectifications'],
+    ],
+  },
 ]
+const current = (slug: string) => (Astro.url.pathname === '/' + slug + '/' ? 'page' : undefined)
 ---
 
 <!doctype html>
@@ -46,15 +55,25 @@ const nav = [
       <button id="menu" aria-controls="nav" aria-expanded="false">
         Menu
       </button>
-      <nav id="nav">
-        {nav.map(([url, label]) => (
-          <a
-            href={'/' + url + '/'}
-            aria-current={Astro.url.pathname === '/' + url + '/' ? 'page' : undefined}
-          >
-            {label}
-          </a>
-        ))}
+      <nav id="nav" aria-label="Navigation principale">
+        {nav.map((group) =>
+          group.items ? (
+            <details name="rubriques">
+              <summary>{group.label}</summary>
+              <div>
+                {group.items.map(([slug, label]) => (
+                  <a href={'/' + slug + '/'} aria-current={current(slug)}>
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <a href={'/' + group.url + '/'} aria-current={current(group.url)}>
+              {group.label}
+            </a>
+          ),
+        )}
       </nav>
       <a class="search" href="/recherche/" aria-label="Rechercher">
         <svg
@@ -81,6 +100,7 @@ const nav = [
         No Pasarán
       </a>
       <a href="/synthese/">Synthèse</a>
+      <a href="/lexique/">Lexique</a>
       <a href="/sources/">Sources</a>
       <a href="/methode/">Méthode</a>
       <a href="/rectifications/">Rectifications</a>
@@ -88,12 +108,26 @@ const nav = [
     </footer>
     <script>
       const menu = document.querySelector<HTMLButtonElement>('#menu')!
+      const header = menu.closest('header')!
+      const groups = header.querySelectorAll('details')
       function toggle(open: boolean) {
         menu.setAttribute('aria-expanded', String(open))
+        if (!open) groups.forEach((group) => (group.open = false))
       }
       menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true')
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      function dismiss(event: Event) {
+        if (!header.contains(event.target as Node)) toggle(false)
+        else for (const group of groups) if (!group.contains(event.target as Node)) group.open = false
+      }
+      document.addEventListener('click', dismiss)
+      document.addEventListener('focusin', dismiss)
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        const group = header.querySelector<HTMLDetailsElement>('details[open]')
+        if (group) {
+          group.open = false
+          group.querySelector('summary')!.focus()
+        } else if (menu.getAttribute('aria-expanded') === 'true') {
           toggle(false)
           menu.focus()
         }

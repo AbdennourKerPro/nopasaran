@@ -30,6 +30,34 @@ try {
       await page.evaluate(() => document.fonts.ready)
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
         failures.add(width + path)
+      if (path === '/lexique/') {
+        const rows = page.locator('.dictionary article')
+        assert.equal(await rows.count(), 128)
+        assert.equal(await rows.evaluateAll((items) => new Set(items.map((item) => item.id)).size), 128)
+        assert.equal(
+          await page.locator('.dictionary article:not(:has(li a[href^="/faits/"]))').count(),
+          0,
+        )
+        if (process.env.SHOTS) await page.screenshot({ path: '/tmp/lex-' + width + '.png' })
+        if (await page.locator('#menu').isVisible()) await page.click('#menu')
+        await page.locator('nav summary').filter({ hasText: 'Dossiers' }).click()
+        assert.ok(await page.locator('nav a[href="/elus/"]').isVisible())
+        if (process.env.SHOTS) await page.screenshot({ path: '/tmp/menu-' + width + '.png' })
+        await page.keyboard.press('Escape')
+        assert.ok(await page.locator('nav a[href="/elus/"]').isHidden())
+        await page.keyboard.press('Escape')
+        await page.fill('#definition-search', 'etat de droit')
+        assert.equal(await page.locator('.dictionary article:visible').count(), 1)
+        await page.fill('#definition-search', 'binationaux')
+        assert.ok(await page.locator('#binational').isVisible())
+        await page.fill('#definition-search', 'zzzzzz')
+        assert.ok(await page.locator('#empty').isVisible())
+        await page.click('[aria-label="Lettre A"]')
+        assert.ok(await page.locator('#amendement').isVisible())
+        assert.ok(await page.locator('#binational').isHidden())
+        await page.click('#reset')
+        assert.equal(await page.locator('.dictionary article:visible').count(), 128)
+      }
       if (width === 1360) {
         for (const a of await page
           .locator('a')
@@ -42,6 +70,7 @@ try {
             '/sources/',
             '/votes/',
             '/lectures/',
+            '/lexique/',
             '/faits/fascisme/',
             '/programme/',
             '/marine-le-pen/',
@@ -129,6 +158,23 @@ try {
     assert.ok(await dialog.isHidden())
   }
   await page.goto(base + '/')
+  await page.goto(base + '/faits/emploi/')
+  await page.locator('.brief .terme').filter({ hasText: 'priorité nationale' }).first().click()
+  await page.click('#exemples')
+  assert.equal(page.url(), base + '/lexique/#priorite-nationale')
+  await page.waitForFunction(
+    () => document.querySelector('#priorite-nationale h2')?.getBoundingClientRect().top < innerHeight,
+  )
+  assert.ok(
+    await page.evaluate(
+      () =>
+        document.querySelector('#priorite-nationale h2').getBoundingClientRect().top >=
+        document.querySelector('#definition-search').getBoundingClientRect().bottom,
+    ),
+  )
+  await page.click('#priorite-nationale a[href="/faits/hlm/"]')
+  assert.equal(page.url(), base + '/faits/hlm/')
+  await page.goto(base + '/')
   for (const section of await page.locator('#chapitres details').all()) {
     await section.locator('summary').click()
     assert.ok(await section.locator('a').first().isVisible())
@@ -186,6 +232,7 @@ try {
   assert.equal(page.url(), base + '/faits/administrateurs-facebook/')
   await page.goto(base + '/')
   await page.click('#menu')
+  await page.locator('nav summary').filter({ hasText: 'Dossiers' }).click()
   await page.click('nav a[href="/elus/"]')
   await page.fill('input', 'fournas gironde')
   assert.equal(await page.locator('.entry:visible').count(), 1)

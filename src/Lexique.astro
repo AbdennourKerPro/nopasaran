@@ -3,13 +3,16 @@
     <small>Définition</small>
     <h2 id="mot"></h2>
     <p id="explication"></p>
+    <a class="under" id="exemples">
+      Voir les exemples du lexique →
+    </a>
     <button class="cta" autofocus>
       Fermer
     </button>
   </form>
 </dialog>
 <script>
-  import { lexique } from './data/lexique'
+  import { lexique, identifiant } from './data/lexique'
 
   const dialog = document.querySelector<HTMLDialogElement>('#lexique')!
   const title = dialog.querySelector('#mot')!
@@ -72,6 +75,8 @@
           const [names, meaning] = lexique[id]
           title.textContent = names.split('|')[0]
           text.textContent = meaning
+          dialog.querySelector<HTMLAnchorElement>('#exemples')!.href =
+            '/lexique/#' + identifiant(names.split('|')[0])
           term.focus({ preventScroll: true })
           dialog.showModal()
         })
@@ -123,6 +128,12 @@
   }
   p {
     margin-bottom: 24px;
+  }
+  #exemples {
+    display: block;
+    font-weight: bold;
+    margin: 0 0 24px;
+    color: var(--red);
   }
   button {
     min-height: 44px;
