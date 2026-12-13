@@ -58,6 +58,8 @@ try {
           for (const v of violations) failures.add(v.id + ' ' + v.nodes[0].target)
         }
       }
+      if (process.env.SHOTS && path === '/faits/emploi/')
+        await page.screenshot({ path: '/tmp/np' + width + 'guide.png' })
       if (path.startsWith('/faits/')) {
         assert.equal(await page.locator('.reflection').count(), 1, path)
         if (width === 1360) {
@@ -94,10 +96,21 @@ try {
     }
   }
   await page.goto(base + '/')
+  for (const section of await page.locator('#chapitres details').all()) {
+    await section.locator('summary').click()
+    assert.ok(await section.locator('a').first().isVisible())
+  }
+  const itinerary = await page.locator('#parcours li a').evaluateAll((as) => as.map((a) => a.href))
   await page.click('.intro .cta')
   for (let i = 1; i <= 6; i++) {
     assert.match(await page.locator('.progress').innerText(), new RegExp(i + ' sur 6'))
-    await page.click('.continue')
+    assert.equal(page.url(), itinerary[i - 1])
+    assert.ok(await page.locator('.brief p').innerText())
+    assert.equal(
+      await page.locator('.advance').getAttribute('href'),
+      await page.locator('.continue').getAttribute('href'),
+    )
+    await page.click(i % 2 ? '.advance' : '.continue')
   }
   assert.equal(page.url(), base + '/synthese/')
   await page.goto(base + '/programme/')

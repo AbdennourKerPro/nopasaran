@@ -635,9 +635,6 @@ aside a:hover {
   .intro .actions .cta {
     width: 100%;
   }
-  .intro .under {
-    display: none;
-  }
   .intro .meta {
     font-size: clamp(10px, 2.8vw, 13px);
   }
@@ -726,11 +723,6 @@ aside a:hover {
   .heritage blockquote {
     font-size: clamp(24px, 6.6vw, 32px);
   }
-}
-.enquetes-heading {
-  margin: 64px 0 30px;
-  font: clamp(28px, 3vw, 40px)/1.15 var(--head);
-  letter-spacing: -0.04em;
 }
 .subject {
   display: block;

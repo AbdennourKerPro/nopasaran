@@ -12,8 +12,9 @@ export function getStaticPaths() {
 const { f } = Astro.props
 const essay = lectures.find((x) => x.id === f.id)
 const reading = lectures.find((x) => x.cas.includes(f.id))
-const step = lecture.findIndex(([id]) => id === f.id)
+const step = lecture.findIndex(({ id }) => id === f.id)
 const next = lecture[step + 1]
+const following = next ? '/faits/' + next.id + '/' : '/synthese/'
 const opening = sources[f.openingSource ?? f.refs[0]]
 const score = (x: typeof f) =>
   x.refs.filter((r) => f.refs.includes(r)).length * 5 +
@@ -31,7 +32,8 @@ const related = facts
       <div class="meta">
         {f.sections.map((i) => (
           <a href={'/' + chapters[i][0] + '/'}>
-            0{i + 1} / {chapters[i][1]}
+            {step < 0 && '0' + (i + 1) + ' / '}
+            {chapters[i][1]}
           </a>
         ))}
       </div>
@@ -45,6 +47,20 @@ const related = facts
       <h1 class:list={{ long: title(f).length > 75 }}>
         {f.title} <em>{f.emphasis}</em>
       </h1>
+      {step >= 0 && (
+        <section class="brief">
+          <h2>En bref</h2>
+          <p>{lecture[step].resume}</p>
+          <div>
+            <a class="under" href="#partie-1">
+              Lire les faits ↓
+            </a>
+            <a class="advance" href={following}>
+              {next ? 'Suite · ' + next.label : 'Lire le résumé'} →
+            </a>
+          </div>
+        </section>
+      )}
       <small>
         {f.date} &nbsp; / &nbsp; {f.person || sources[f.refs[0]][0]}
       </small>
@@ -122,11 +138,11 @@ const related = facts
     </section>
   )}
   {step >= 0 && (
-    <a class="continue" href={next ? '/faits/' + next[0] + '/' : '/synthese/'}>
+    <a class="continue" href={following}>
       <small>
-        {next ? 'Étape 0' + (step + 2) + ' / 06 · ' + next[1] : 'Fin du parcours · La synthèse'}
+        {next ? 'Étape 0' + (step + 2) + ' / 06 · ' + next.label : 'Fin du parcours · La synthèse'}
       </small>
-      <strong>{next?.[2] ?? 'Que retenir de ces six étapes ?'} →</strong>
+      <strong>{next?.question ?? 'Que retenir de ces six étapes ?'} →</strong>
     </a>
   )}
   <section class="related">
@@ -146,6 +162,34 @@ const related = facts
 </Layout>
 
 <style>
+  .brief {
+    margin: 0 0 30px;
+  }
+  .brief h2 {
+    display: inline;
+    background: var(--gold);
+    padding: 2px 6px;
+    font: bold 17px Arial;
+  }
+  .brief p {
+    margin: 14px 0;
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  .brief div {
+    display: flex;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    font-weight: bold;
+  }
+  .brief a {
+    padding: 10px 0;
+  }
+  .advance {
+    color: var(--red);
+  }
+
   .reflection {
     display: block;
     border-top: 3px solid;
