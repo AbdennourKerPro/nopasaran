@@ -1,3 +1,4 @@
+import { bibliotheque, lectures } from './lectures'
 import { pieces, mesures, parcours } from './parcours'
 import { votes, voteSources, type Ballot } from './votes'
 import { documents, enquetes } from './enquetes'
@@ -32,11 +33,18 @@ export const chapters = [
     'Enquêtes collectives, groupes Facebook et décisions de justice',
     'Distinguer ce que rapportent les témoins, ce que sanctionne une assemblée et ce que retient un tribunal.',
   ],
+  [
+    'lectures',
+    'Lectures',
+    'Extrême droite, fascisme et exercice du pouvoir',
+    'Six textes pour distinguer l’extrême droite du fascisme et comprendre comment une démocratie peut perdre ses protections. Chaque lecture revient à une décision, un discours ou un vote.',
+  ],
 ]
 const monde = 'https://www.lemonde.fr/'
 const an = 'https://www.assemblee-nationale.fr/dyn/'
 const seance = an + '16/comptes-rendus/seance/session-ordinaire-de-2022-2023/seance-du-'
 export const sources = {
+  ...bibliotheque,
   ...pieces,
   ...documents,
   ...voteSources,
@@ -162,6 +170,7 @@ export const heritage = {
     'Ce nom « Front National » est porteur d’une histoire épique et glorieuse que personne ne doit renier',
 }
 export const facts: Fact[] = [
+  ...lectures,
   ...enquetes,
   {
     id: 'fondation',

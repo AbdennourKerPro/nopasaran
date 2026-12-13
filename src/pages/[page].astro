@@ -27,7 +27,41 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
   <section class="heading">
     <h1>{label}</h1>
     <p>{desc}</p>
+    {page === 'lectures' && (
+      <p class="note">
+        Les dates sont celles des œuvres. Les rapprochements avec le RN sont ceux de la rédaction.
+      </p>
+    )}
   </section>
+  {index < 5 && (
+    <a
+      class="reading"
+      href={
+        '/faits/' +
+        ['fascisme', 'definir-extreme-droite', 'majorite', 'rhinoceros', 'langue'][index] +
+        '/'
+      }
+    >
+      <small>Lecture associée</small>{' '}
+      {
+        [
+          'Paxton · Qui ouvre les portes du pouvoir ?',
+          'Mudde · Comment définir l’extrême droite ?',
+          'Tocqueville · Une majorité peut-elle tout décider ?',
+          'Ionesco · Que signifie le silence du groupe ?',
+          'Klemperer · Comment les mots deviennent-ils ordinaires ?',
+        ][index]
+      }{' '}
+      →
+    </a>
+  )}
+  {page === 'lectures' && (
+    <div class="jump">
+      <a href="/faits/definir-extreme-droite/">Définir l’extrême droite →</a>
+      <a href="/faits/fascisme/">Comprendre le fascisme →</a>
+      <a href="/faits/alternance/">Examiner les risques →</a>
+    </div>
+  )}
   <Filter />
 
   {(index === 4 || byTheme) && (
@@ -122,7 +156,7 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
           <i>→</i>
         </a>
       ))}
-  {index < chapters.length && (
+  {index < 5 && (
     <a
       class="dossier"
       href={'/marine-le-pen/#' + ['direction', 'textes', 'scrutins', 'direction', 'reponses'][index]}
@@ -143,6 +177,26 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
 </Layout>
 
 <style>
+  .heading .note {
+    font: 16px/1.5 Arial;
+    margin-top: 12px;
+  }
+  .reading,
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    margin: -12px 0 32px;
+    padding: 14px 0;
+    border-block: 1px solid;
+    font-weight: bold;
+  }
+  .jump a:hover,
+  .reading:hover {
+    color: var(--red);
+  }
+
   .excerpt {
     display: -webkit-box;
     -webkit-line-clamp: 2;

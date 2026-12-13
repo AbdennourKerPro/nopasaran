@@ -54,6 +54,22 @@ import { chapters, facts } from '../data/archive'
     <strong>Marine Le Pen, du FN au RN</strong>
     <span>Ses responsabilités, ses propos et ses votes →</span>
   </a>
+  <section class="books">
+    <div>
+      <small>Essais, théâtre et philosophie</small>
+      <h2>
+        À quel moment une démocratie <em>est-elle en danger ?</em>
+      </h2>
+    </div>
+    <div>
+      <a href="/faits/definir-extreme-droite/">Cas Mudde · Que signifie « extrême droite » ? →</a>
+      <a href="/faits/rhinoceros/">Ionesco · Le prix du désaccord →</a>
+      <a href="/faits/fascisme/">Paxton · Comment le fascisme arrive au pouvoir →</a>
+      <a class="under" href="/lectures/">
+        Explorer les six lectures →
+      </a>
+    </div>
+  </section>
   <section id="chapitres" class="contents" aria-label="Sommaire">
     <div class="toc meta">
       <h2>Explorer par thème</h2>
@@ -79,6 +95,36 @@ import { chapters, facts } from '../data/archive'
   </a>
 </Layout>
 <style>
+  .books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    margin: 40px 0 52px;
+  }
+  .books h2 {
+    font: clamp(28px, 3vw, 42px)/1.12 var(--head);
+    letter-spacing: -0.04em;
+    margin-top: 14px;
+  }
+  .books a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid;
+    font: 600 20px/1.3 var(--serif);
+  }
+  .books a:hover {
+    color: var(--red);
+  }
+  .books .under {
+    font: bold 16px Arial;
+  }
+  @media (max-width: 800px) {
+    .books {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+
   #parcours {
     border-top: 4px solid;
     padding-top: 16px;

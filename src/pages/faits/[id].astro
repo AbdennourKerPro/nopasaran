@@ -1,4 +1,5 @@
 ---
+import { lectures } from '../../data/lectures'
 import { lecture } from '../../data/lecture'
 import Layout from '../../Layout.astro'
 import Scrutins from '../../Scrutins.astro'
@@ -8,6 +9,8 @@ export function getStaticPaths() {
   return facts.map((f) => ({ params: { id: f.id }, props: { f } }))
 }
 const { f } = Astro.props
+const essay = lectures.find((x) => x.id === f.id)
+const reading = lectures.find((x) => x.cas.includes(f.id))
 const step = lecture.findIndex(([id]) => id === f.id)
 const next = lecture[step + 1]
 const opening = sources[f.openingSource ?? f.refs[0]]
@@ -92,9 +95,27 @@ const related = facts
       <button class="cta" aria-live="polite" data-copy="">
         Copier le lien de la fiche
       </button>
-      <small>Mis à jour le 12 déc. 2026</small>
+      <small>Mis à jour le {essay ? '13' : '12'} déc. 2026</small>
     </div>
   </article>
+  {reading && (
+    <a class="reflection" href={link(reading)}>
+      <small>Pour réfléchir · {reading.person}</small>
+      <strong>{reading.question} →</strong>
+    </a>
+  )}
+  {essay && (
+    <section class="reflection">
+      <small>Retour aux faits</small>
+      {essay.cas.slice(0, 3).map((id) => {
+        const x = facts.find((item) => item.id === id)!
+        return <a href={link(x)}>{title(x)} →</a>
+      })}
+      <a class="under" href="/lectures/">
+        Toutes les lectures →
+      </a>
+    </section>
+  )}
   {step >= 0 && (
     <a class="continue" href={next ? '/faits/' + next[0] + '/' : '/synthese/'}>
       <small>
@@ -120,6 +141,24 @@ const related = facts
 </Layout>
 
 <style>
+  .reflection {
+    display: block;
+    border-top: 3px solid;
+    margin: 24px 0;
+    padding: 20px 0;
+    max-width: 820px;
+  }
+  .reflection strong,
+  .reflection a {
+    display: block;
+    font: 600 clamp(21px, 2.1vw, 30px)/1.23 var(--serif);
+    margin-top: 12px;
+  }
+  .reflection .under {
+    font: bold 16px Arial;
+    margin-top: 22px;
+  }
+
   .docs {
     display: inline-block;
     margin: 12px 0 0 12px;

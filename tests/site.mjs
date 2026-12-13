@@ -39,6 +39,8 @@ try {
             '/faits/logement/',
             '/sources/',
             '/votes/',
+            '/lectures/',
+            '/faits/fascisme/',
             '/programme/',
             '/marine-le-pen/',
             '/faits/marine-fournee/',
@@ -56,6 +58,7 @@ try {
         }
       }
       if (path.startsWith('/faits/')) {
+        assert.equal(await page.locator('.reflection').count(), 1, path)
         const evidence = page.locator('#partie-1 .evidence')
         const url = await evidence.getAttribute('href')
         assert.ok(

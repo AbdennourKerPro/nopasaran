@@ -479,7 +479,7 @@ aside a:hover {
     gap: 20px;
   }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1160px) {
   #menu {
     display: block;
     padding: 12px 4px;
