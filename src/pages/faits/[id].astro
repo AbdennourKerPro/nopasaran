@@ -1,4 +1,6 @@
 ---
+import { citations } from '../../data/citations'
+import Citation from '../../Citation.astro'
 import { lectures } from '../../data/lectures'
 import { lecture } from '../../data/lecture'
 import Layout from '../../Layout.astro'
@@ -10,7 +12,7 @@ export function getStaticPaths() {
 }
 const { f } = Astro.props
 const essay = lectures.find((x) => x.id === f.id)
-const reading = lectures.find((x) => x.cas.includes(f.id))
+const reading = essay ? undefined : lectures.find((x) => x.person === citations[f.id][0].auteur)
 const step = lecture.findIndex(([id]) => id === f.id)
 const next = lecture[step + 1]
 const opening = sources[f.openingSource ?? f.refs[0]]
@@ -50,6 +52,9 @@ const related = facts
       <a class="docs under" href="#documents">
         Documents cités ({f.refs.length}) ↓
       </a>
+      <a class="docs under" href="#citation">
+        Lire la citation ↓
+      </a>
       {f.vote && (
         <div>
           <a class="under" href="#scrutins">
@@ -75,6 +80,7 @@ const related = facts
           </button>
         </section>
         {i === 0 && f.vote && <Scrutins votes={f.vote} />}
+        {i === f.blocks.length - 1 && <Citation id={f.id} />}
       </>
     ))}
     <aside id="documents">
@@ -95,7 +101,7 @@ const related = facts
       <button class="cta" aria-live="polite" data-copy="">
         Copier le lien de la fiche
       </button>
-      <small>Mis à jour le {essay ? '13' : '12'} déc. 2026</small>
+      <small>Mis à jour le 13 déc. 2026</small>
     </div>
   </article>
   {reading && (

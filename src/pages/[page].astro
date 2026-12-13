@@ -1,4 +1,5 @@
 ---
+import { citations } from '../data/citations'
 import scrutins from '../data/scrutins.json'
 import Layout from '../Layout.astro'
 import Filter from '../Filter.astro'
@@ -108,6 +109,8 @@ if (page === 'racisme-antisemitisme') list.sort((a, b) => a.theme!.localeCompare
           data-topics={byTheme ? f.theme?.replaceAll(' ', '-') : f.topics?.join(' ')}
           data-item={[
             f.blocks.flat(),
+            ...Object.values(citations[f.id][0]),
+            citations[f.id][1],
             f.theme,
             f.person,
             f.vote?.map(([id, label]) => [

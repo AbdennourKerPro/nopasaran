@@ -1,3 +1,4 @@
+import { citations, extraits } from './citations'
 import { bibliotheque, lectures } from './lectures'
 import { pieces, mesures, parcours } from './parcours'
 import { votes, voteSources, type Ballot } from './votes'
@@ -44,6 +45,7 @@ const monde = 'https://www.lemonde.fr/'
 const an = 'https://www.assemblee-nationale.fr/dyn/'
 const seance = an + '16/comptes-rendus/seance/session-ordinaire-de-2022-2023/seance-du-'
 export const sources = {
+  ...extraits,
   ...bibliotheque,
   ...pieces,
   ...documents,
@@ -534,6 +536,10 @@ export const subjects: Record<string, string[]> = {
     'chudeau',
     'grenon',
   ],
+}
+for (const f of facts) {
+  const [quote] = citations[f.id]
+  if (!f.refs.includes(quote.source)) f.refs.push(quote.source)
 }
 for (const f of facts) f.topics = Object.keys(subjects).filter((topic) => subjects[topic].includes(f.id))
 export const link = (f: Fact) => '/faits/' + f.id + '/'

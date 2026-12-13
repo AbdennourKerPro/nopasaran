@@ -1,0 +1,77 @@
+---
+import { citations } from './data/citations'
+import { sources } from './data/archive'
+const { id } = Astro.props
+const [q, note] = citations[id]
+---
+
+<section class="block citation" id="citation">
+  <figure>
+    {q.contexte && <p class="context">{q.contexte}</p>}
+    <blockquote cite={sources[q.source][2]} lang="fr">
+      « {q.texte} »
+    </blockquote>
+    <figcaption>
+      <b>{q.auteur}</b> · <cite>{q.ouvrage}</cite>
+      <br />
+      <a href={sources[q.source][2]}>{q.repere} ↗</a>
+    </figcaption>
+    {q.original && (
+      <details>
+        <summary>Traduction de la rédaction · Original anglais</summary>
+        <p lang="en">{q.original}</p>
+      </details>
+    )}
+  </figure>
+  <h2>Notre lecture</h2>
+  <p>{note}</p>
+  <button data-copy="citation" aria-live="polite">
+    Copier le lien du rapprochement
+  </button>
+</section>
+<style>
+  .citation .context {
+    font: bold 15px/1.35 Arial;
+    margin: 0 0 12px;
+  }
+  .citation {
+    margin-top: 24px;
+    padding: 24px clamp(16px, 3vw, 34px);
+    border-left: 4px solid var(--red);
+    background: #ede8db;
+  }
+  figure {
+    margin: 0;
+  }
+  blockquote {
+    font: italic 540 clamp(23px, 2.4vw, 34px)/1.2 var(--serif);
+    letter-spacing: -0.02em;
+    color: var(--red);
+  }
+  figcaption,
+  details {
+    margin-top: 12px;
+    font: 15px/1.5 Arial;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+  h2 {
+    font:
+      600 14px 'IBM Plex Mono',
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 22px;
+    border-top: 1px solid #13182a44;
+    padding-top: 16px;
+  }
+  .citation p {
+    font-size: 19px;
+  }
+</style>

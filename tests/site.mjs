@@ -59,6 +59,16 @@ try {
       }
       if (path.startsWith('/faits/')) {
         assert.equal(await page.locator('.reflection').count(), 1, path)
+        if (width === 1360) {
+          const quote = page.locator('#citation blockquote')
+          assert.ok(await quote.innerText(), path)
+          assert.equal(
+            await quote.getAttribute('cite'),
+            await page.locator('#citation figcaption a').getAttribute('href'),
+            path,
+          )
+          assert.ok(await page.locator('#citation > p').innerText(), path)
+        }
         const evidence = page.locator('#partie-1 .evidence')
         const url = await evidence.getAttribute('href')
         assert.ok(
