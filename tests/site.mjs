@@ -10,6 +10,7 @@ try {
   const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
   const page = await ctx.newPage()
   const base = 'https://test.invalid'
+  const passages = new Map()
   const failures = new Set()
   page.on('pageerror', (err) => failures.add(err.message))
   await ctx.route('**/*', (route) => {
@@ -61,7 +62,10 @@ try {
         assert.equal(await page.locator('.reflection').count(), 1, path)
         if (width === 1360) {
           const quote = page.locator('#citation blockquote')
-          assert.ok(await quote.innerText(), path)
+          const passage = (await quote.innerText()).replace(/\s+/g, ' ').trim()
+          assert.ok(passage, path)
+          assert.ok(!passages.has(passage), `Citation répétée sur ${path} et ${passages.get(passage)}`)
+          passages.set(passage, path)
           assert.equal(
             await quote.getAttribute('cite'),
             await page.locator('#citation figcaption a').getAttribute('href'),

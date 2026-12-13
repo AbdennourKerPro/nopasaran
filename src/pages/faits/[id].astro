@@ -1,5 +1,4 @@
 ---
-import { citations } from '../../data/citations'
 import Citation from '../../Citation.astro'
 import { lectures } from '../../data/lectures'
 import { lecture } from '../../data/lecture'
@@ -12,7 +11,7 @@ export function getStaticPaths() {
 }
 const { f } = Astro.props
 const essay = lectures.find((x) => x.id === f.id)
-const reading = essay ? undefined : lectures.find((x) => x.person === citations[f.id][0].auteur)
+const reading = lectures.find((x) => x.cas.includes(f.id))
 const step = lecture.findIndex(([id]) => id === f.id)
 const next = lecture[step + 1]
 const opening = sources[f.openingSource ?? f.refs[0]]
@@ -106,7 +105,7 @@ const related = facts
   </article>
   {reading && (
     <a class="reflection" href={link(reading)}>
-      <small>Pour réfléchir · {reading.person}</small>
+      <small>Lecture complémentaire · {reading.person}</small>
       <strong>{reading.question} →</strong>
     </a>
   )}
