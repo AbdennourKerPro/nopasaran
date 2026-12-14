@@ -19,6 +19,10 @@ for (const [mot, texte, attendu] of [
   ['recours', 'Le recours aux tests', false],
 ])
   assert.equal(sensConfirme(mot, texte, texte.indexOf(mot)), attendu, texte)
+const normalizeTerm = (word) => word.toLowerCase().replaceAll("'", '’').replace(/\s+/gu, ' ')
+const definitions = new Map(
+  lexique.flatMap(([names], id) => names.split('|').map((name) => [normalizeTerm(name), id])),
+)
 const pages = readdirSync('dist', { recursive: true })
   .filter((x) => x.endsWith('index.html'))
   .map((x) => '/' + x.slice(0, -10))
@@ -117,6 +121,9 @@ try {
           assert.ok(brief && !briefs.has(brief), path)
           briefs.add(brief)
           const terms = await page.locator('.detail .terme').allTextContents()
+          const ids = terms.map((word) => definitions.get(normalizeTerm(word)))
+          assert.ok(!ids.includes(undefined), path)
+          assert.equal(new Set(ids).size, terms.length, 'Définition répétée sur ' + path)
           assert.ok(!terms.some((word) => /^candidatures?$/i.test(word)), path)
           assert.equal(await page.locator('.hint:visible').count(), terms.length ? 1 : 0, path)
           const quote = page.locator('#citation blockquote')

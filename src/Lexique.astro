@@ -45,7 +45,6 @@
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
     const nodes: Text[] = []
     while (walker.nextNode()) nodes.push(walker.currentNode as Text)
-    const inBlock = new Set<number>()
     for (const node of nodes) {
       if (node.parentElement?.closest('a,button,cite')) continue
       const value = node.data
@@ -54,8 +53,7 @@
       for (const match of value.matchAll(pattern)) {
         const word = match[0]
         const id = terms.get(fold(word))!
-        if (inBlock.has(id) || !sensConfirme(word, value, match.index)) continue
-        inBlock.add(id)
+        if (seen.has(id) || !sensConfirme(word, value, match.index)) continue
         // Un élément en ligne préserve les retours à la ligne et la sélection du texte.
         const term = document.createElement('span')
         term.className = 'terme'
