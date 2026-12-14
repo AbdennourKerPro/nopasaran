@@ -1,7 +1,24 @@
+import { lexique, sensConfirme } from '../src/data/lexique.ts'
+import { exemples } from '../src/data/exemples.ts'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { readdirSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
+assert.deepEqual(Object.keys(exemples).sort(), lexique.map(([names]) => names.split('|')[0]).sort())
+assert.ok(!lexique.some(([names]) => /candidature/i.test(names)))
+for (const [mot, texte, attendu] of [
+  ['faire appel', 'Il peut faire appel à un avocat.', false],
+  ['faire appel', 'Son avocat annonce vouloir faire appel.', true],
+  ['censure', 'Une censure de la presse', false],
+  ['censure', 'Le Conseil constitutionnel censure cet article.', true],
+  ['constitution', 'La constitution du dossier', false],
+  ['première lecture', 'Une première lecture du site', false],
+  ['première lecture', 'Texte adopté en première lecture', true],
+  ['expulsion', 'Une expulsion locative', false],
+  ['parquet', 'Le parquet de la salle', false],
+  ['recours', 'Le recours aux tests', false],
+])
+  assert.equal(sensConfirme(mot, texte, texte.indexOf(mot)), attendu, texte)
 const pages = readdirSync('dist', { recursive: true })
   .filter((x) => x.endsWith('index.html'))
   .map((x) => '/' + x.slice(0, -10))
@@ -32,8 +49,11 @@ try {
         failures.add(width + path)
       if (path === '/lexique/') {
         const rows = page.locator('.dictionary article')
-        assert.equal(await rows.count(), 128)
-        assert.equal(await rows.evaluateAll((items) => new Set(items.map((item) => item.id)).size), 128)
+        assert.equal(await rows.count(), lexique.length)
+        assert.equal(
+          await rows.evaluateAll((items) => new Set(items.map((item) => item.id)).size),
+          lexique.length,
+        )
         assert.equal(
           await page.locator('.dictionary article:not(:has(li a[href^="/faits/"]))').count(),
           0,
@@ -50,13 +70,13 @@ try {
         assert.equal(await page.locator('.dictionary article:visible').count(), 1)
         await page.fill('#definition-search', 'binationaux')
         assert.ok(await page.locator('#binational').isVisible())
-        await page.fill('#definition-search', 'zzzzzz')
+        await page.fill('#definition-search', 'candidature')
         assert.ok(await page.locator('#empty').isVisible())
         await page.click('[aria-label="Lettre A"]')
         assert.ok(await page.locator('#amendement').isVisible())
         assert.ok(await page.locator('#binational').isHidden())
         await page.click('#reset')
-        assert.equal(await page.locator('.dictionary article:visible').count(), 128)
+        assert.equal(await page.locator('.dictionary article:visible').count(), lexique.length)
       }
       if (width === 1360) {
         for (const a of await page
@@ -96,7 +116,9 @@ try {
           const brief = await page.locator('.brief p').innerText()
           assert.ok(brief && !briefs.has(brief), path)
           briefs.add(brief)
-          if (!(await page.locator('.detail .terme').count())) failures.add('Lexique ' + path)
+          const terms = await page.locator('.detail .terme').allTextContents()
+          assert.ok(!terms.some((word) => /^candidatures?$/i.test(word)), path)
+          assert.equal(await page.locator('.hint:visible').count(), terms.length ? 1 : 0, path)
           const quote = page.locator('#citation blockquote')
           const passage = (await quote.innerText()).replace(/\s+/g, ' ').trim()
           assert.ok(passage, path)
@@ -130,6 +152,15 @@ try {
     }
   }
   await page.goto(base + '/')
+  await page.goto(base + '/faits/emploi/')
+  assert.equal(await page.locator('#partie-1 h2 .terme').count(), 0)
+  await page.goto(base + '/methode/')
+  assert.equal(await page.locator('p .terme').filter({ hasText: 'première lecture' }).count(), 1)
+  await page.goto(base + '/synthese/')
+  assert.equal(
+    await page.locator('p .terme').filter({ hasText: 'censure avec exclusion temporaire' }).count(),
+    1,
+  )
   await page.goto(base + '/faits/fournas/')
   await page
     .getByRole('button', { name: 'censure avec exclusion temporaire — définition' })

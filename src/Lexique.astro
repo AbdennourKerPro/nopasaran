@@ -12,7 +12,7 @@
   </form>
 </dialog>
 <script>
-  import { lexique, identifiant } from './data/lexique'
+  import { lexique, identifiant, sensConfirme } from './data/lexique'
 
   const dialog = document.querySelector<HTMLDialogElement>('#lexique')!
   const title = dialog.querySelector('#mot')!
@@ -54,7 +54,7 @@
       for (const match of value.matchAll(pattern)) {
         const word = match[0]
         const id = terms.get(fold(word))!
-        if (inBlock.has(id)) continue
+        if (inBlock.has(id) || !sensConfirme(word, value, match.index)) continue
         inBlock.add(id)
         // Un élément en ligne préserve les retours à la ligne et la sélection du texte.
         const term = document.createElement('span')

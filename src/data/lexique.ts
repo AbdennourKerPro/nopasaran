@@ -118,36 +118,12 @@ export const lexique: [string, string][] = [
     'Mesure ajoutée à un texte de loi sans lien suffisant avec celui-ci. Elle peut être écartée pour ce motif, indépendamment de son contenu.',
   ],
   [
-    'Scrutin|scrutins',
-    'Vote organisé pour choisir des représentants ou décider du sort d’un texte. À l’Assemblée, son numéro permet de retrouver les résultats.',
-  ],
-  [
     'Abstention|abstentions|Abst.',
     'Choix de ne voter ni pour ni contre. À l’Assemblée, cette position est comptée séparément de l’absence de vote.',
   ],
   [
-    'Parlement|Parlement français',
-    'En France, ensemble formé par l’Assemblée nationale et le Sénat. Il vote les lois et contrôle l’action du gouvernement.',
-  ],
-  [
-    'Assemblée nationale',
-    'Partie du Parlement où siègent les députés élus par les citoyens. Ils examinent et votent les lois et contrôlent le gouvernement.',
-  ],
-  [
-    'Député|députés|députée|députées',
-    'Membre de l’Assemblée nationale élu par les citoyens pour les représenter, voter les lois et contrôler le gouvernement.',
-  ],
-  [
     'Sénat',
     'Seconde assemblée du Parlement français. Ses membres, les sénateurs, représentent les collectivités territoriales et participent au vote des lois.',
-  ],
-  [
-    'Parlementaire|parlementaires',
-    'Personne qui siège dans un parlement. En France, il s’agit d’un député ou d’un sénateur.',
-  ],
-  [
-    'Eurodéputé|eurodéputés|député européen|députés européens',
-    'Personne élue au Parlement européen pour représenter les citoyens de l’Union européenne.',
   ],
   [
     'Groupe parlementaire|groupes parlementaires',
@@ -159,14 +135,6 @@ export const lexique: [string, string][] = [
   ],
   ['Non-inscrit|non-inscrits', 'Élu qui n’est rattaché à aucun groupe politique dans son assemblée.'],
   [
-    'Élections législatives|législatives',
-    'Élections qui permettent de choisir les députés de l’Assemblée nationale.',
-  ],
-  [
-    'Élections municipales|municipales',
-    'Élections qui permettent de choisir les membres du conseil municipal. Ce conseil élit ensuite le maire.',
-  ],
-  [
     'Circonscription|circonscriptions',
     'Territoire dont les électeurs choisissent un ou plusieurs représentants. Aux élections législatives françaises, chacun de ces territoires élit un député.',
   ],
@@ -176,23 +144,11 @@ export const lexique: [string, string][] = [
   ],
   [
     'Investiture|investitures',
-    'Soutien officiel d’un parti à une candidature. Un retrait signifie que le parti cesse de soutenir la personne.',
-  ],
-  [
-    'Cadre du parti|cadres du parti|cadres RN|cadre RN',
-    'Personne qui exerce des responsabilités dans un parti, localement ou au niveau national. Elle n’est pas nécessairement élue.',
+    'Décision par laquelle un parti désigne la personne qui le représentera à une élection. Retirer cette investiture revient à lui retirer son soutien officiel.',
   ],
   [
     'Bureau exécutif',
     'Petit groupe de responsables chargé de diriger un parti et de prendre des décisions en son nom.',
-  ],
-  [
-    'Conseil régional|conseils régionaux',
-    'Assemblée élue qui prend des décisions pour une région, par exemple sur les lycées et les transports régionaux.',
-  ],
-  [
-    'Racisme|raciste|racistes',
-    'Idée ou pratique qui classe, dévalorise ou traite des personnes différemment en fonction de leur origine ou de caractéristiques qu’on leur attribue.',
   ],
   [
     'Antisémitisme|antisémite|antisémites',
@@ -207,11 +163,7 @@ export const lexique: [string, string][] = [
     'Dans ces articles, fait de nier ou de minimiser de façon outrancière les crimes commis par les nazis, notamment l’extermination des Juifs.',
   ],
   [
-    'Discrimination|discriminations',
-    'Différence de traitement fondée sur un critère interdit par la loi dans une situation qu’elle protège. Par exemple, refuser une embauche à cause de l’origine supposée d’une personne.',
-  ],
-  [
-    'Laïcité|laïcs',
+    'Laïcité',
     'Principe qui garantit la liberté de croire ou de ne pas croire et impose aux pouvoirs publics de rester neutres à l’égard des religions.',
   ],
   [
@@ -219,7 +171,7 @@ export const lexique: [string, string][] = [
     'Arrestation massive de personnes au cours d’une opération organisée, souvent parce qu’elles appartiennent à un groupe visé.',
   ],
   [
-    'Régime de Vichy|Vichy',
+    'Régime de Vichy',
     'Gouvernement autoritaire dirigé par Philippe Pétain entre 1940 et 1944. Il a collaboré avec l’Allemagne nazie et participé à la persécution des Juifs.',
   ],
   [
@@ -276,14 +228,6 @@ export const lexique: [string, string][] = [
     'Revenu de solidarité active. Aide versée sous conditions pour assurer un minimum de ressources aux personnes qui ont peu ou pas de revenus.',
   ],
   [
-    'Allocations familiales',
-    'Aide financière versée aux familles sous certaines conditions, notamment selon le nombre d’enfants à charge.',
-  ],
-  [
-    'Logement social|logements sociaux|HLM',
-    'Logement dont le loyer est encadré et qui est attribué sous conditions, notamment de ressources.',
-  ],
-  [
     'APL|aide personnalisée au logement',
     'Aide personnalisée au logement. Elle réduit le coût du logement pour les personnes qui remplissent certaines conditions.',
   ],
@@ -300,7 +244,7 @@ export const lexique: [string, string][] = [
     'Quand une décision est annulée sans renvoi, l’affaire ne repart pas devant un autre tribunal pour être rejugée sur ce point.',
   ],
   [
-    'Cour d’appel|en appel|faire appel|fait appel|juge d’appel',
+    'Cour d’appel|en appel|juge d’appel|faire appel',
     'Faire appel, c’est demander à une juridiction de réexaminer une décision de justice. Elle peut la confirmer ou la modifier.',
   ],
   ['Tribunal correctionnel', 'Tribunal chargé de juger les personnes accusées d’un délit.'],
@@ -313,7 +257,7 @@ export const lexique: [string, string][] = [
     'Fait d’attribuer à quelqu’un un fait précis qui porte atteinte à son honneur ou à sa réputation.',
   ],
   [
-    'Injure|injures|injure discriminatoire',
+    'Injure|injure discriminatoire|injure à caractère discriminatoire',
     'Parole ou expression insultante qui ne reproche pas un fait précis. L’injure peut viser par exemple l’origine ou la religion d’une personne.',
   ],
   [
@@ -327,14 +271,6 @@ export const lexique: [string, string][] = [
   [
     'Parquet|ministère public',
     'Magistrats qui représentent les intérêts de la société. Ils peuvent notamment décider d’engager des poursuites pénales.',
-  ],
-  [
-    'Plainte|plaintes',
-    'Signalement à la justice par une personne qui estime avoir subi une infraction. Le dépôt d’une plainte ne prouve pas les faits.',
-  ],
-  [
-    'Délit|délits',
-    'Infraction que juge le tribunal correctionnel. Elle est plus grave qu’une contravention et moins grave qu’un crime.',
   ],
   [
     'Peine encourue',
@@ -366,7 +302,7 @@ export const lexique: [string, string][] = [
     'Acte particulièrement grave, comme la déportation ou l’extermination, commis dans le cadre d’une attaque généralisée ou systématique contre une population civile.',
   ],
   [
-    'Circulaire électorale|circulaire',
+    'Circulaire électorale',
     'Document dans lequel une administration explique à ses services comment appliquer une règle ou organiser une procédure.',
   ],
   [
@@ -378,14 +314,6 @@ export const lexique: [string, string][] = [
     'Terme utilisé ici pour des groupes situés aux marges de l’extrême droite dont certains recourent à la violence politique.',
   ],
   [
-    'Complotisme',
-    'Façon d’expliquer des événements par un plan secret en écartant systématiquement les faits qui contredisent cette explication.',
-  ],
-  [
-    'Homophobie',
-    'Hostilité, préjugés ou discriminations visant les personnes homosexuelles ou supposées telles.',
-  ],
-  [
     'Lobby',
     'Groupe qui essaie d’influencer les décisions publiques. Parler d’un lobby suppose de pouvoir montrer une action organisée, au-delà d’une appartenance commune.',
   ],
@@ -394,30 +322,8 @@ export const lexique: [string, string][] = [
     'Union des droites pour la République, parti allié au Rassemblement national. Les deux formations sont distinctes.',
   ],
   [
-    'Rassemblement national',
-    'Parti politique français qui s’appelait Front national (FN) jusqu’en 2018.',
-  ],
-  ['Front national', 'Nom porté par le parti créé en 1972 et devenu le Rassemblement national en 2018.'],
-
-  [
     'Censure avec exclusion temporaire',
     'Sanction disciplinaire de l’Assemblée nationale qui interdit à un député de participer aux séances pendant une période limitée. Elle ne constitue pas une condamnation pénale.',
-  ],
-  [
-    'Conseil municipal|conseils municipaux',
-    'Assemblée élue qui décide des affaires de la commune, notamment du budget. Ses membres élisent le maire.',
-  ],
-  [
-    'Majorité municipale',
-    'Ensemble des élus qui soutiennent le maire au conseil municipal et disposent de suffisamment de voix pour adopter ses projets.',
-  ],
-  [
-    'Mandat électif|mandat|mandats',
-    'Fonction confiée par les électeurs à un représentant pour une durée donnée. Le mot désigne aussi la période pendant laquelle il exerce cette fonction.',
-  ],
-  [
-    'Candidature|candidatures',
-    'Fait de se présenter à une élection. Une personne peut être candidate sans jamais être élue.',
   ],
   [
     'Appel à la haine|appels à la haine|provocation à la haine|provocation à la haine raciale',
@@ -434,10 +340,6 @@ export const lexique: [string, string][] = [
   [
     'Sanction disciplinaire|sanctions disciplinaires',
     'Mesure prise par une institution contre une personne qui a enfreint ses règles internes. Elle se distingue d’une peine prononcée par un tribunal.',
-  ],
-  [
-    'Élu local|élus locaux|élue locale|élues locales',
-    'Personne choisie par un vote pour représenter les habitants d’une commune, d’un département ou d’une région.',
   ],
   [
     'Arrêt de la Cour de cassation|arrêt d’appel|arrêt de la cour d’appel',
@@ -460,10 +362,6 @@ export const lexique: [string, string][] = [
     'Accord écrit par lequel des États ou des organisations internationales prennent des engagements juridiques.',
   ],
   [
-    'Opposition',
-    'Le mot peut désigner les élus qui contestent la politique du gouvernement ou, pour un vote précis, les personnes qui rejettent le texte.',
-  ],
-  [
     'Statut administratif',
     'Ici, situation d’une personne étrangère au regard des règles qui lui permettent de séjourner dans le pays.',
   ],
@@ -480,16 +378,8 @@ export const lexique: [string, string][] = [
     'Sanction que le juge décide réellement d’appliquer, dans les limites prévues par la loi.',
   ],
   [
-    'Démographie',
-    'Étude des populations et de leur évolution, par exemple à travers les naissances, les décès et les migrations.',
-  ],
-  [
     'Suffrage universel',
     'Principe selon lequel tous les citoyens remplissant les conditions prévues par la loi, notamment l’âge, ont le droit de voter sans condition de fortune.',
-  ],
-  [
-    'Élections présidentielles|élection présidentielle',
-    'Élection qui permet aux citoyens de choisir le président de la République.',
   ],
   [
     'IVG',
@@ -504,4 +394,70 @@ export function identifiant(terme: string) {
     .replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/-$/, '')
+}
+
+// Les variantes du lexique restent recherchables même quand le sens en contexte
+// ne suffit pas pour proposer automatiquement une définition dans un article.
+export function sensConfirme(mot: string, texte: string, position: number) {
+  const avant = texte.slice(0, position).trimEnd()
+  const apres = texte.slice(position + mot.length).trimStart()
+  switch (mot.toLowerCase()) {
+    case 'constitution':
+      return mot === 'Constitution'
+    case 'ss':
+    case 'ame':
+    case 'cmp':
+    case 'apl':
+    case 'rsa':
+    case 'udr':
+    case 'ivg':
+    case 'cedh':
+      return mot === mot.toUpperCase()
+    case 'première lecture':
+      return /\ben$/i.test(avant) || /^·/.test(apres)
+    case 'censure':
+      return /Conseil constitutionnel$/i.test(avant) || /^de l’article \d/i.test(apres)
+    case 'censuré':
+    case 'censurée':
+    case 'censurées':
+      return /Conseil constitutionnel/i.test(texte)
+    case 'faire appel':
+      return !/^(à|aux)\s/i.test(apres) && /avocat|jugement|tribunal|condamn/i.test(texte)
+    case 'en appel':
+      return /juges?|tribunal|condamn|cour|relax|amende/i.test(texte)
+    case 'recours':
+      return !/^(à|aux)\s/i.test(apres) && !/\bavoir$/i.test(avant)
+    case 'dissolution':
+      return /assemblée|élections|candidat|auditions|investi/i.test(texte)
+    case 'parquet':
+      return /plainte|enquête|procureur|investigation|de Paris|d’Albertville/i.test(texte)
+    case 'résolution':
+    case 'résolutions':
+      return /député|assemblée|voix|vote|demande politique|formule une position|propose|souten|adopt|\bRN\b|·/i.test(
+        texte,
+      )
+    case 'rétention':
+    case 'expulsion':
+    case 'expulsions':
+      return /étranger|séjour|territoire|ordre public|éloignement|jours|départ forcé|loi|texte sur la rétention/i.test(
+        texte,
+      )
+    case 'régularisation':
+      return /séjour|papiers|étranger|préfecture/i.test(texte)
+    case 'irrecevable':
+    case 'irrecevabilité':
+      return /cour|requête|tribunal|recours|juges?/i.test(texte)
+    case 'alternance':
+      return /pouvoir|élection|gouvernement|majorité/i.test(texte)
+    case 'injure':
+    case 'outrage':
+      return /tribunal|condamn|relax|délit|juge|preuve|diffamation/i.test(texte)
+    case 'sursis':
+      return /peine|prison|condamn|amende|euros/i.test(texte)
+    case 'investiture':
+    case 'investitures':
+      return /candidat|parti politique|élection|\bRN\b|scrutin|municipale|législative/i.test(texte)
+    default:
+      return true
+  }
 }
