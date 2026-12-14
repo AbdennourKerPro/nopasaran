@@ -1,0 +1,161 @@
+---
+const films = [
+  {
+    id: 'defense',
+    title: 'Quand Marine Le Pen défend son père',
+    duration: '1 min 31',
+    date: '27 mai 2014',
+    source: 'https://www.youtube.com/watch?v=CL6_RbXzEM4&t=790s',
+    article: 'marine-ebola',
+    label: 'Relire les propos de Jean-Marie Le Pen et la réponse de sa fille',
+  },
+  {
+    id: 'logement',
+    title: 'Logement social, qui passe en premier ?',
+    duration: '1 min 11',
+    date: '6 mai 2024',
+    source: 'https://www.youtube.com/watch?v=q9GAahkTLME&t=1277s',
+    article: 'hlm',
+    label: 'Comprendre la préférence nationale',
+  },
+]
+---
+
+<section id="videos" aria-label="Les entretiens en vidéo">
+  {films.map(({ id, title, duration, date, source, article, label }, i) => (
+    <article>
+      <div class="meta">
+        <span>{i ? 'À voir aussi' : 'À la une en vidéo'}</span>
+        {duration}
+      </div>
+      <div class="screen">
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={'/videos/' + id + '.jpg'}
+          aria-labelledby={'film-' + id}
+          src={'/videos/' + id + '.mp4'}
+        >
+          <track kind="captions" label="Français" srclang="fr" src={'/videos/' + id + '.vtt'} />
+        </video>
+        <button hidden type="button" aria-label={'Lire la vidéo — ' + title}>
+          <span aria-hidden="true">▶</span>
+        </button>
+      </div>
+      <h2 id={'film-' + id}>{title}</h2>
+      <a class="broadcast" href={source}>
+        BFMTV · {date} ↗
+      </a>
+      <a class="under" href={'/faits/' + article + '/'}>
+        {label} →
+      </a>
+    </article>
+  ))}
+  <div class="credit">
+    Extraits de BFMTV sous-titrés · Commentaires sur image fixe lus par une voix de synthèse
+    (ElevenLabs).
+  </div>
+</section>
+<script>
+  const players = document.querySelectorAll<HTMLVideoElement>('#videos video')
+  for (const player of players) {
+    const button = player.parentElement!.querySelector('button')!
+    player.controls = false
+    button.hidden = false
+    button.onclick = async () => {
+      button.hidden = true
+      player.controls = true
+      player.focus()
+      try {
+        await player.play()
+      } catch {
+        // Les commandes natives restent accessibles si la lecture est bloquée.
+      }
+    }
+    player.onplay = () => {
+      for (const other of players) if (other !== player) other.pause()
+    }
+  }
+</script>
+<style>
+  #videos {
+    border-top: 4px solid;
+    padding-top: 22px;
+    display: grid;
+    grid-template-columns: 1.94fr 1fr;
+    gap: 24px 4%;
+    margin-bottom: 48px;
+    scroll-margin-top: 16px;
+  }
+  .meta {
+    margin-bottom: 12px;
+  }
+  .meta span {
+    color: var(--red);
+  }
+  .screen {
+    position: relative;
+    background: black;
+  }
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+  button {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    background: rgb(8 11 22 / 40%);
+  }
+  button span {
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 6vw, 82px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--gold);
+    font: 26px Arial;
+    padding-left: 4px;
+  }
+  button:hover span,
+  button:focus-visible span {
+    background: white;
+  }
+  h2 {
+    margin: 16px 0 10px;
+    font: 400 clamp(26px, 3vw, 44px)/1.07 var(--head);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  article + article h2 {
+    font-size: clamp(23px, 2.1vw, 30px);
+  }
+  .broadcast,
+  .credit {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .credit {
+    grid-column: 1/-1;
+  }
+  .under {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+  @media (max-width: 800px) {
+    #videos {
+      grid-template-columns: 100%;
+      gap: 24px;
+    }
+    article + article {
+      border-top: 1px solid;
+      padding-top: 20px;
+    }
+  }
+</style>
