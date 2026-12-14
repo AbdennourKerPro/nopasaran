@@ -2,7 +2,7 @@ import { lexique, sensConfirme } from '../src/data/lexique.ts'
 import { exemples } from '../src/data/exemples.ts'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
-import { readdirSync, existsSync } from 'node:fs'
+import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 assert.deepEqual(Object.keys(exemples).sort(), lexique.map(([names]) => names.split('|')[0]).sort())
 assert.ok(!lexique.some(([names]) => /candidature/i.test(names)))
@@ -41,6 +41,19 @@ try {
     if (url.origin !== base || !existsSync(path)) {
       failures.add(url.href)
       return route.abort()
+    }
+    // Chrome doit pouvoir avancer jusqu'à la fin des deux extraits.
+    const range = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/)
+    if (path.endsWith('.mp4') && range) {
+      const file = readFileSync(path)
+      const start = Number(range[1])
+      const end = range[2] ? Math.min(Number(range[2]), file.length - 1) : file.length - 1
+      return route.fulfill({
+        status: 206,
+        contentType: 'video/mp4',
+        headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${file.length}` },
+        body: file.subarray(start, end + 1),
+      })
     }
     return route.fulfill({ path })
   })
@@ -158,7 +171,32 @@ try {
         })
     }
   }
-  await page.goto(base + '/')
+  for (const width of [1250, 375]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(base + '/')
+    const strip = page.locator('#videos')
+    await strip.scrollIntoViewIfNeeded()
+    const playing = (id) => page.waitForFunction((id) => {
+      const v = document.querySelector('#videos article:not([inert]) video')
+      return v && v.src.endsWith(id + '.mp4') && v.muted && !v.paused && v.currentTime > 0
+    }, id, { timeout: 6000 })
+    await playing('defense')
+    if (process.env.SHOTS) await strip.screenshot({path: '/tmp/films-' + width + '.png'})
+    for (const next of ['logement', 'defense']) {
+      await strip.locator('article:not([inert]) video').evaluate(v => v.currentTime = v.duration - 0.3)
+      await playing(next)
+    }
+    await strip.getByRole('button', { name: 'Vidéo suivante' }).click()
+    await playing('logement')
+    await strip.getByRole('button', { name: 'Vidéo précédente' }).click()
+    await playing('defense')
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await page.waitForFunction(() => [...document.querySelectorAll('video')].every(v => v.paused))
+    await strip.scrollIntoViewIfNeeded()
+    await playing('defense')
+  }
+  await page.setViewportSize({ width: 320, height: 900 })
   await page.goto(base + '/faits/emploi/')
   assert.equal(await page.locator('#partie-1 h2 .terme').count(), 0)
   await page.goto(base + '/methode/')

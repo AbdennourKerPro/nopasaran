@@ -22,117 +22,173 @@ const films = [
 ---
 
 <section id="videos" aria-label="Les entretiens en vidéo">
-  {films.map(({ id, title, duration, date, source, article, label }, i) => (
-    <article>
-      <div class="meta">
-        <span>{i ? 'À voir aussi' : 'À la une en vidéo'}</span>
-        {duration}
-      </div>
-      <div class="screen">
-        <video
-          controls
-          playsinline
-          preload="none"
-          poster={'/videos/' + id + '.jpg'}
-          aria-labelledby={'film-' + id}
-          src={'/videos/' + id + '.mp4'}
-        >
-          <track kind="captions" label="Français" srclang="fr" src={'/videos/' + id + '.vtt'} />
-        </video>
-        <button hidden type="button" aria-label={'Lire la vidéo — ' + title}>
-          <span aria-hidden="true">▶</span>
-        </button>
-      </div>
-      <h2 id={'film-' + id}>{title}</h2>
-      <a class="broadcast" href={source}>
-        BFMTV · {date} ↗
-      </a>
-      <a class="under" href={'/faits/' + article + '/'}>
-        {label} →
-      </a>
-    </article>
-  ))}
+  <div class="bar">
+    <span class="meta">Les archives en vidéo</span>
+    <div class="switch" hidden>
+      <button type="button" aria-label="Vidéo précédente">
+        ←
+      </button>
+      <span class="meta" aria-live="polite">
+        01 / 02
+      </span>
+      <button type="button" aria-label="Vidéo suivante">
+        →
+      </button>
+    </div>
+  </div>
+  <div class="window">
+    <div class="strip">
+      {films.map(({ id, title, duration, date, source, article, label }) => (
+        <article>
+          <video
+            controls
+            playsinline
+            muted
+            preload="none"
+            poster={'/videos/' + id + '.jpg'}
+            aria-labelledby={'film-' + id}
+            src={'/videos/' + id + '.mp4'}
+          >
+            <track kind="captions" label="Français" srclang="fr" src={'/videos/' + id + '.vtt'} />
+          </video>
+          <div class="copy">
+            <small>{duration}</small>
+            <h2 id={'film-' + id}>{title}</h2>
+            <a class="broadcast" href={source}>
+              BFMTV · {date} ↗
+            </a>
+            <a class="under" href={'/faits/' + article + '/'}>
+              {label} →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
   <div class="credit">
     Extraits de BFMTV sous-titrés · Commentaires sur image fixe lus par une voix de synthèse
     (ElevenLabs).
   </div>
 </section>
 <script>
-  const players = document.querySelectorAll<HTMLVideoElement>('#videos video')
-  for (const player of players) {
-    const button = player.parentElement!.querySelector('button')!
-    player.controls = false
-    button.hidden = false
-    button.onclick = async () => {
-      button.hidden = true
-      player.controls = true
-      player.focus()
-      try {
-        await player.play()
-      } catch {
-        // Les commandes natives restent accessibles si la lecture est bloquée.
-      }
-    }
-    player.onplay = () => {
-      for (const other of players) if (other !== player) other.pause()
+  const strip = document.querySelector<HTMLElement>('#videos .strip')!
+  const slides = Array.from(strip.querySelectorAll('article'))
+  const players = slides.map((slide) => slide.querySelector('video')!)
+  const controls = document.querySelector<HTMLElement>('#videos .switch')!
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let current = 0
+  let visible = false
+  let resume = !reduced.matches
+
+  function sync() {
+    const video = players[current]
+    if (!visible || document.hidden) {
+      if (!video.paused) video.pause()
+    } else if (resume) {
+      // Si le navigateur refuse la lecture automatique, les commandes restent disponibles.
+      video.play().catch(() => {})
     }
   }
+
+  function change(direction: number) {
+    const previous = players[current]
+    previous.pause()
+    current = (current + direction + slides.length) % slides.length
+    const next = players[current]
+    next.muted = previous.muted
+    next.volume = previous.volume
+    next.currentTime = 0
+    slides.forEach((slide, i) => (slide.inert = i !== current))
+    strip.style.transform = 'translateX(-' + current * 100 + '%)'
+    controls.querySelector('span')!.textContent = '0' + (current + 1) + ' / 02'
+    resume = true
+    sync()
+  }
+
+  players.forEach((video, i) => {
+    slides[i].inert = i !== current
+    video.muted = true
+    video.onplay = () => {
+      if (i === current) resume = true
+    }
+    video.onpause = () => {
+      if (i === current && visible && !document.hidden && !video.ended && video.paused) resume = false
+    }
+    video.onended = () => {
+      if (i === current) change(1)
+    }
+  })
+  strip.classList.add('ready')
+  controls.hidden = false
+  controls.querySelectorAll('button').forEach((button, i) => (button.onclick = () => change(i ? 1 : -1)))
+  document.addEventListener('visibilitychange', sync)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  }).observe(strip.parentElement!)
 </script>
 <style>
   #videos {
     border-top: 4px solid;
-    padding-top: 22px;
-    display: grid;
-    grid-template-columns: 1.94fr 1fr;
-    gap: 24px 4%;
     margin-bottom: 48px;
     scroll-margin-top: 16px;
   }
-  .meta {
-    margin-bottom: 12px;
+  .bar,
+  .switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  .meta span {
+  .bar {
+    padding: 10px 0;
     color: var(--red);
   }
-  .screen {
-    position: relative;
-    background: black;
+  .switch {
+    color: var(--ink);
+    gap: 10px;
+  }
+  button {
+    width: 44px;
+    height: 44px;
+    font: 26px Arial;
+  }
+  button:hover {
+    background: var(--gold);
+    text-decoration: none;
+  }
+  .window {
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .ready {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  article {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 63% 37%;
+    align-items: center;
   }
   video {
     display: block;
     width: 100%;
     aspect-ratio: 16/9;
+    background: black;
   }
-  button {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    background: rgb(8 11 22 / 40%);
+  .copy {
+    padding: clamp(20px, 2.5vw, 36px);
   }
-  button span {
-    display: grid;
-    place-items: center;
-    width: clamp(56px, 6vw, 82px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--gold);
-    font: 26px Arial;
-    padding-left: 4px;
-  }
-  button:hover span,
-  button:focus-visible span {
-    background: white;
+  small {
+    color: var(--gold);
   }
   h2 {
-    margin: 16px 0 10px;
-    font: 400 clamp(26px, 3vw, 44px)/1.07 var(--head);
+    margin: 14px 0;
+    font: 400 clamp(24px, 2.65vw, 38px)/1.07 var(--head);
     letter-spacing: -0.04em;
     text-wrap: balance;
-  }
-  article + article h2 {
-    font-size: clamp(23px, 2.1vw, 30px);
   }
   .broadcast,
   .credit {
@@ -140,22 +196,39 @@ const films = [
     line-height: 1.5;
   }
   .credit {
-    grid-column: 1/-1;
+    margin-top: 10px;
   }
   .under {
     display: block;
-    margin-top: 12px;
+    margin-top: 24px;
     font-weight: bold;
     line-height: 1.5;
+    color: var(--gold);
   }
-  @media (max-width: 800px) {
-    #videos {
+  .window :focus-visible {
+    outline-color: var(--gold);
+  }
+  video:focus-visible {
+    outline-offset: -4px;
+  }
+  @media (max-width: 850px) {
+    article {
       grid-template-columns: 100%;
-      gap: 24px;
+      align-content: start;
     }
-    article + article {
-      border-top: 1px solid;
-      padding-top: 20px;
+    .under {
+      margin-top: 14px;
+    }
+    .switch {
+      gap: 2px;
+    }
+    .bar .meta {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ready {
+      transition: none;
     }
   }
 </style>
