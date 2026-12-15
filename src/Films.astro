@@ -24,6 +24,7 @@ const films = [
 <section id="videos" aria-label="Les entretiens en vidéo">
   <div class="bar">
     <span class="meta">Les archives en vidéo</span>
+    <button class="audio" type="button" hidden>Couper le son</button>
     <div class="switch" hidden>
       <button type="button" aria-label="Vidéo précédente">
         ←
@@ -43,7 +44,6 @@ const films = [
           <video
             controls
             playsinline
-            muted
             preload="none"
             poster={'/videos/' + id + '.jpg'}
             aria-labelledby={'film-' + id}
@@ -65,28 +65,47 @@ const films = [
       ))}
     </div>
   </div>
-  <div class="credit">
-    Extraits de BFMTV sous-titrés · Commentaires sur image fixe lus par une voix de synthèse
-    (ElevenLabs).
-  </div>
+  <div class="credit">Extraits de BFMTV sous-titrés</div>
 </section>
 <script>
   const strip = document.querySelector<HTMLElement>('#videos .strip')!
   const slides = Array.from(strip.querySelectorAll('article'))
   const players = slides.map((slide) => slide.querySelector('video')!)
   const controls = document.querySelector<HTMLElement>('#videos .switch')!
+  const audio = document.querySelector<HTMLButtonElement>('#videos .audio')!
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let current = 0
   let visible = false
   let resume = !reduced.matches
 
-  function sync() {
+  function updateAudio() {
+    const video = players[current]
+    audio.textContent = video.muted || !video.volume ? 'Activer le son' : 'Couper le son'
+  }
+
+  audio.hidden = false
+  audio.onclick = () => {
+    const video = players[current]
+    video.muted = !video.muted && video.volume > 0
+    if (!video.volume) video.volume = 1
+    updateAudio()
+  }
+
+  async function sync() {
     const video = players[current]
     if (!visible || document.hidden) {
       if (!video.paused) video.pause()
     } else if (resume) {
-      // Si le navigateur refuse la lecture automatique, les commandes restent disponibles.
-      video.play().catch(() => {})
+      try {
+        await video.play()
+      } catch (error) {
+        if (!(error instanceof DOMException) || error.name !== 'NotAllowedError') return
+        if (video !== players[current] || video.muted || !visible || document.hidden || !resume) return
+        video.muted = true
+        updateAudio()
+        // Si même la lecture muette est bloquée, laisser la main au lecteur natif.
+        await video.play().catch(() => {})
+      }
     }
   }
 
@@ -97,6 +116,7 @@ const films = [
     const next = players[current]
     next.muted = previous.muted
     next.volume = previous.volume
+    updateAudio()
     next.currentTime = 0
     slides.forEach((slide, i) => (slide.inert = i !== current))
     strip.style.transform = 'translateX(-' + current * 100 + '%)'
@@ -107,7 +127,7 @@ const films = [
 
   players.forEach((video, i) => {
     slides[i].inert = i !== current
-    video.muted = true
+    video.onvolumechange = updateAudio
     video.onplay = () => {
       if (i === current) resume = true
     }
@@ -138,6 +158,25 @@ const films = [
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+  .audio {
+    margin-left: auto;
+    margin-right: 12px;
+    width: auto;
+    padding: 0 12px;
+    font: bold 14px Arial;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 600px) {
+    .bar:has(.audio:not([hidden])) > .meta {
+      display: none;
+    }
+    .audio {
+      margin: 0;
+      padding: 0 4px;
+    }
   }
   .bar {
     padding: 10px 0;

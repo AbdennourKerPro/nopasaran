@@ -26,7 +26,7 @@ const definitions = new Map(
 const pages = readdirSync('dist', { recursive: true })
   .filter((x) => x.endsWith('index.html'))
   .map((x) => '/' + x.slice(0, -10))
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'], channel: process.env.CHROME_CHANNEL || 'chrome' })
 try {
   const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
   const page = await ctx.newPage()
@@ -171,24 +171,40 @@ try {
         })
     }
   }
+  await page.addInitScript(() => {
+    if (innerWidth !== 375 || location.pathname !== '/') return
+    let blocked = true
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.muted && blocked) {
+        blocked = false
+        return Promise.reject(new DOMException('Autoplay', 'NotAllowedError'))
+      }
+      return play.call(this)
+    }
+  })
   for (const width of [1250, 375]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(base + '/')
     const strip = page.locator('#videos')
     await strip.scrollIntoViewIfNeeded()
-    const playing = (id) => page.waitForFunction((id) => {
+    const playing = (id, muted = false) => page.waitForFunction(({ id, muted }) => {
       const v = document.querySelector('#videos article:not([inert]) video')
-      return v && v.src.endsWith(id + '.mp4') && v.muted && !v.paused && v.currentTime > 0
-    }, id, { timeout: 6000 })
+      return v && v.src.endsWith(id + '.mp4') && v.muted === muted && !v.paused && v.currentTime > 0
+    }, { id, muted }, { timeout: 6000 })
+    await playing('defense', width === 375)
+    if (width === 375) await strip.getByRole('button', { name: 'Activer le son' }).click()
     await playing('defense')
     if (process.env.SHOTS) await strip.screenshot({path: '/tmp/films-' + width + '.png'})
     for (const next of ['logement', 'defense']) {
       await strip.locator('article:not([inert]) video').evaluate(v => v.currentTime = v.duration - 0.3)
       await playing(next)
     }
+    await strip.getByRole('button', { name: 'Couper le son' }).click()
     await strip.getByRole('button', { name: 'Vidéo suivante' }).click()
-    await playing('logement')
+    await playing('logement', true)
+    await strip.getByRole('button', { name: 'Activer le son' }).click()
     await strip.getByRole('button', { name: 'Vidéo précédente' }).click()
     await playing('defense')
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
