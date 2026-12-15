@@ -1,11 +1,23 @@
 ---
 const films = [
   {
+    id: 'preference',
+    vertical: true,
+    title: 'De la « préférence » à la « priorité nationale »',
+    duration: '1 min 20',
+    intro: 'En 1985, Jean-Marie Le Pen propose de séparer les services sociaux entre Français et étrangers. En 2024, sa fille explique qui passerait en premier pour obtenir un logement social.',
+    sources: [
+      ['INA · Franceinfo', 'https://www.youtube.com/watch?v=8hljIxSzIxI&t=95s'],
+      ['BFMTV · 6 mai 2024', 'https://www.youtube.com/watch?v=q9GAahkTLME&t=1342s'],
+    ],
+    article: 'preference',
+    label: 'Suivre cette idée du FN au RN',
+  },
+  {
     id: 'defense',
     title: 'Quand Marine Le Pen défend son père',
     duration: '1 min 31',
-    date: '27 mai 2014',
-    source: 'https://www.youtube.com/watch?v=CL6_RbXzEM4&t=790s',
+    sources: [['BFMTV · 27 mai 2014', 'https://www.youtube.com/watch?v=CL6_RbXzEM4&t=790s']],
     article: 'marine-ebola',
     label: 'Relire les propos de Jean-Marie Le Pen et la réponse de sa fille',
   },
@@ -13,15 +25,14 @@ const films = [
     id: 'logement',
     title: 'Logement social, qui passe en premier ?',
     duration: '1 min 11',
-    date: '6 mai 2024',
-    source: 'https://www.youtube.com/watch?v=q9GAahkTLME&t=1277s',
+    sources: [['BFMTV · 6 mai 2024', 'https://www.youtube.com/watch?v=q9GAahkTLME&t=1277s']],
     article: 'hlm',
     label: 'Comprendre la préférence nationale',
   },
 ]
 ---
 
-<section id="videos" aria-label="Les entretiens en vidéo">
+<section id="videos" aria-label="Les archives en vidéo">
   <div class="bar">
     <span class="meta">Les archives en vidéo</span>
     <button class="audio" type="button" hidden>Couper le son</button>
@@ -30,7 +41,7 @@ const films = [
         ←
       </button>
       <span class="meta" aria-live="polite">
-        01 / 02
+        01 / {String(films.length).padStart(2, '0')}
       </span>
       <button type="button" aria-label="Vidéo suivante">
         →
@@ -39,8 +50,8 @@ const films = [
   </div>
   <div class="window">
     <div class="strip">
-      {films.map(({ id, title, duration, date, source, article, label }) => (
-        <article>
+      {films.map(({ id, title, duration, sources, article, label, vertical, intro }) => (
+        <article class:list={[{ vertical }]}>
           <video
             controls
             playsinline
@@ -52,11 +63,12 @@ const films = [
             <track kind="captions" label="Français" srclang="fr" src={'/videos/' + id + '.vtt'} />
           </video>
           <div class="copy">
-            <small>{duration}</small>
+            <small>{vertical && 'À la une · '}{duration}</small>
             <h2 id={'film-' + id}>{title}</h2>
-            <a class="broadcast" href={source}>
-              BFMTV · {date} ↗
-            </a>
+            {intro && <p>{intro}</p>}
+            <div class="broadcast">
+              {sources.map(([name, url]) => <a href={url}>{name} ↗</a>)}
+            </div>
             <a class="under" href={'/faits/' + article + '/'}>
               {label} →
             </a>
@@ -65,7 +77,7 @@ const films = [
       ))}
     </div>
   </div>
-  <div class="credit">Extraits de BFMTV sous-titrés</div>
+  <div class="credit">Archives sous-titrées · INA, Franceinfo et BFMTV</div>
 </section>
 <script>
   const strip = document.querySelector<HTMLElement>('#videos .strip')!
@@ -120,7 +132,9 @@ const films = [
     next.currentTime = 0
     slides.forEach((slide, i) => (slide.inert = i !== current))
     strip.style.transform = 'translateX(-' + current * 100 + '%)'
-    controls.querySelector('span')!.textContent = '0' + (current + 1) + ' / 02'
+    fit()
+    controls.querySelector('span')!.textContent = [current + 1, slides.length]
+      .map(value => String(value).padStart(2, '0')).join(' / ')
     resume = true
     sync()
   }
@@ -139,6 +153,13 @@ const films = [
     }
   })
   strip.classList.add('ready')
+  // Seul le film affiché détermine la hauteur du bandeau.
+  const fit = () => {
+    strip.style.height = slides[current].offsetHeight + 'px'
+  }
+  const resize = new ResizeObserver(fit)
+  slides.forEach(slide => resize.observe(slide))
+  fit()
   controls.hidden = false
   controls.querySelectorAll('button').forEach((button, i) => (button.onclick = () => change(i ? 1 : -1)))
   document.addEventListener('visibilitychange', sync)
@@ -202,7 +223,8 @@ const films = [
   }
   .ready {
     display: flex;
-    transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1);
+    align-items: flex-start;
+    transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1), height .55s ease;
   }
   article {
     flex: 0 0 100%;
@@ -216,6 +238,28 @@ const films = [
     width: 100%;
     aspect-ratio: 16/9;
     background: black;
+  }
+  .vertical {
+    grid-template-columns: min(36%, 368px, 45svh) 1fr;
+  }
+  .vertical video {
+    aspect-ratio: 9/16;
+  }
+  .vertical .copy {
+    padding-inline: clamp(32px, 5vw, 78px);
+  }
+  .vertical h2 {
+    font-size: clamp(32px, 4vw, 55px);
+  }
+  .copy p {
+    max-width: 46ch;
+    margin: 20px 0;
+    text-wrap: pretty;
+  }
+  .broadcast {
+    display: flex;
+    gap: 6px 20px;
+    flex-wrap: wrap;
   }
   .copy {
     padding: clamp(20px, 2.5vw, 36px);
@@ -251,7 +295,7 @@ const films = [
     outline-offset: -4px;
   }
   @media (max-width: 850px) {
-    article {
+    article:not(.vertical) {
       grid-template-columns: 100%;
       align-content: start;
     }
@@ -263,6 +307,24 @@ const films = [
     }
     .bar .meta {
       font-size: 12px;
+    }
+  }
+  @media (max-width: 700px) {
+    .vertical {
+      grid-template-columns: 100%;
+    }
+    .vertical video {
+      max-width: 44svh;
+      margin-inline: auto;
+    }
+    .vertical .copy {
+      padding: 20px;
+    }
+    .vertical h2 {
+      font-size: clamp(25px, 6vw, 32px);
+    }
+    .copy p {
+      font-size: 18px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
