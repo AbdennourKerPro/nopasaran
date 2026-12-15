@@ -93,6 +93,17 @@ footer {
   white-space: nowrap;
   margin-right: auto;
 }
+header .brand {
+  font-size: clamp(25px, 3vw, 31px);
+  line-height: 1;
+}
+header .brand img {
+  width: clamp(46px, 5.4vw, 56px);
+  height: auto;
+}
+header .wordmark > span {
+  font-size: 1.16em;
+}
 .brand:hover {
   text-decoration: none;
 }
