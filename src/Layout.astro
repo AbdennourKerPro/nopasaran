@@ -1,4 +1,5 @@
 ---
+import RhaiNe from './RhaiNe.astro'
 import Lexique from './Lexique.astro'
 import { chapters } from './data/archive'
 import '@fontsource/archivo-black/latin.css'
@@ -50,7 +51,7 @@ const current = (slug: string) => (Astro.url.pathname === '/' + slug + '/' ? 'pa
     <header>
       <a class="brand" href="/">
         <img src="/oiseau.svg" width="46" height="46" alt="" />
-        RhaiNe
+        <RhaiNe />
       </a>
       <button id="menu" aria-controls="nav" aria-expanded="false">
         Menu
@@ -97,7 +98,7 @@ const current = (slug: string) => (Astro.url.pathname === '/' + slug + '/' ? 'pa
     <footer>
       <a href="/" class="brand">
         <img src="/oiseau.svg" alt="" width="34" height="34" />
-        RhaiNe
+        <RhaiNe />
       </a>
       <a href="/synthese/">Synthèse</a>
       <a href="/lexique/">Lexique</a>
