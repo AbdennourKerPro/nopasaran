@@ -1,4 +1,4 @@
-# No Pasarán — proposition éditoriale et graphique
+# RhaiNe — proposition éditoriale et graphique
 
 Version du 12 décembre 2026 à valider avant développement. Nom de travail tiré du dossier local. [Accueil](accueil.png) · [Mobile](mobile.png) · [Fiche](fiche.png)
 
